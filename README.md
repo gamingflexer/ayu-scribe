@@ -53,7 +53,7 @@ pnpm dev
 
 ![Timings from one run of the sample consult](docs/timings.svg)
 
-From one run of the 73-second sample consult in the browser (`e2e/scribe.e2e.mjs demo`). The first text showed 12.5 s after Play. The prescription was complete 3.5 s after the audio ended.
+From one browser run of an earlier 73-second test consult (`e2e/scribe.e2e.mjs demo`). The first text showed 12.5 s after Play. The prescription was complete 3.5 s after the audio ended.
 
 ## Project layout
 

@@ -88,6 +88,7 @@ export function checkMedicines(meds: Medicine[]): Medicine[] {
       // The catalogue name carries the strength ("DOLO 650"); a misheard one ("651 mg") must not ride along.
       strength: /\d/.test(hit.item.name) ? undefined : m.strength,
       form: m.form || hit.item.form,
+      composition: hit.item.composition,
       catalogueMatch: hit.match,
     };
   });
@@ -96,4 +97,31 @@ export function checkMedicines(meds: Medicine[]): Medicine[] {
 /** The compact list sent to the model as "the doctor's usual medicines". */
 export function catalogueForPrompt(): string {
   return CATALOGUE.map((c) => c.name).join("; ");
+}
+
+const GENERIC = /\b(medication|medications|medicine|medicines|tablets?|drugs?|pills?|treatment)\b/i;
+
+/**
+ * Tidy a draft's medicines in plain code:
+ * - a row with no real drug name ("BP medication", from "continue your BP tablets")
+ *   becomes an advice line, never a row on the prescription;
+ * - a molecule row ("Metformin 500") folds into the brand row with that molecule ("GLYCOMET 500").
+ */
+export function tidyMedicines(meds: Medicine[]): { medicines: Medicine[]; advice: string[] } {
+  const advice: string[] = [];
+  const named = meds.filter((m) => {
+    if (m.catalogueMatch === "none" && GENERIC.test(m.name) && !/\d/.test(m.name)) {
+      advice.push(`Continue ${m.name.replace(/^continue\s+/i, "")}`);
+      return false;
+    }
+    return true;
+  });
+  const molecule = (m: Medicine) => (m.heard || m.name).toLowerCase().replace(/\b(tab(let)?|cap(sule)?|syp|syrup|inj(ection)?)\b\.?/g, "").replace(/[^a-z]/g, " ").trim().split(/\s+/)[0] || "";
+  const medicines = named.filter((m) => {
+    if (m.catalogueMatch !== "none") return true;
+    const word = molecule(m);
+    if (word.length < 4) return true;
+    return !named.some((o) => o !== m && o.catalogueMatch !== "none" && (o.composition || "").toLowerCase().includes(word));
+  });
+  return { medicines, advice };
 }

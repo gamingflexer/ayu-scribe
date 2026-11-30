@@ -13,6 +13,7 @@ export interface Medicine {
   duration?: string;
   instructions?: string;
   quote?: string; // the words in the transcript this row comes from
+  composition?: string; // from the catalogue, when the name matched
   catalogueMatch?: "exact" | "close" | "none";
 }
 

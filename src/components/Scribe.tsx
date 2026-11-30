@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { emptyNote, hasContent, medicineKey, mergeDraft, toNote, type Note, type PadField } from "@/lib/note";
 import Pad from "./Pad";
-import { checkMedicines, CATALOGUE } from "@/lib/medicines";
+import { checkMedicines, CATALOGUE, tidyMedicines } from "@/lib/medicines";
 import { renderPrescription } from "@/lib/pdf";
 
 type Mode = "demo" | "own";
@@ -194,7 +194,9 @@ export default function Scribe() {
         noteBudget(data);
         if (!ok) throw new Error(String(data.error));
         const draft = toNote(data.note);
-        draft.medicines = checkMedicines(draft.medicines);
+        const tidy = tidyMedicines(checkMedicines(draft.medicines));
+        draft.medicines = tidy.medicines;
+        draft.advice = [...draft.advice, ...tidy.advice.filter((a) => !draft.advice.some((x) => x.toLowerCase() === a.toLowerCase()))];
         draft.medicines = draft.medicines.filter((m) => !removed.current.has(medicineKey(m.name)));
         const merged = mergeDraft(noteRef.current, draft, typed.current);
         noteRef.current = merged;
