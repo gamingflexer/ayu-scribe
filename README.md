@@ -1,29 +1,14 @@
 # Ayu Scribe
 
-An ambient clinical scribe for busy outpatient clinics in India.
+An ambient scribe for busy outpatient clinics. Talk through a consultation, in any mix of Marathi, Hindi, English or Kannada, and the prescription fills itself while you talk.
 
-Ayu Scribe listens to a doctor–patient consultation and turns it into a structured note and a draft prescription while the consult is still going. The doctor stays with the patient and only reviews and signs.
+**Live demo:** <https://flow.ayuapp.com>
 
-> **Status: early.** This repository holds the plan and, soon, a small app you can run. Some sections below describe the target and are marked *planned*.
+The left side records and shows the live transcript. The right side is the prescription PDF, re-drawn every time a new draft lands. Press Stop and one final pass finishes the note. The doctor reviews it and signs; nothing is final before that.
 
-## What it does
+## Run it
 
-1. **Capture.** The browser records the consult and cuts the audio at natural pauses into short chunks.
-2. **Transcribe.** Each chunk is sent to a speech-to-text model as it arrives, and the text shows up live on screen.
-3. **Draft.** At pauses, and again at Stop, a language model pulls the clinical facts from the transcript so far: complaints, history, vitals, findings, diagnosis, medicines, tests, advice and follow-up.
-4. **Check.** Medicine names are matched against a catalogue in plain code, so a misheard brand is corrected or flagged and never invented.
-5. **Review.** The doctor edits the draft and saves it. Nothing is final until the doctor saves it.
-
-### Design goals
-
-- **Code-mixed speech.** Consults switch between Marathi, Hindi, English and Kannada, often in the same sentence.
-- **Real clinic rooms.** Several people speak, phones ring, and there is fan or AC noise. Facts about someone else in the room must not land on this patient's note.
-- **Medicine names first.** Each doctor uses a few hundred medicines again and again. That list is given to the system, and every medicine on the note links back to what was said.
-- **Doctor in control.** Ayu fills empty fields and offers changes. It never overwrites what the doctor typed.
-
-## Quick start *(planned)*
-
-You need Docker. No API keys are needed to start.
+You need Docker. No keys are needed to start.
 
 ```bash
 git clone https://github.com/gamingflexer/ayu-scribe.git
@@ -31,41 +16,76 @@ cd ayu-scribe
 docker compose up
 ```
 
-Then open <http://localhost:8000>.
+Open <http://localhost:3000>. The app asks how to run:
 
-The app starts and shows its main screen without any keys. A feature that needs a key shows **"key not set"** instead of failing.
+- **Use my own keys.** Paste a [Sarvam](https://dashboard.sarvam.ai) key (speech) and a [Gemini](https://aistudio.google.com/apikey) key (note). They stay in your browser and pass through the app server with each request. They are never stored. A missing key shows **"key not set"** and nothing breaks.
+- **Try the demo.** Uses the hosted demo, with a small shared budget, until 3 Dec 2026. It works only where the server has `AYU_DEMO_KEY` set, as on the live demo. Elsewhere it shows "Demo key not set on this server".
 
-## Configuration *(planned)*
+No microphone? Press **Play a sample consult**. It plays a 73-second code-mixed consult through the same pipeline.
 
-All keys are optional. Put them in a `.env` file next to `docker-compose.yml`.
+Without Docker, with Node 22 and pnpm:
 
-| Variable | Used for | Without it |
-|---|---|---|
-| `SARVAM_API_KEY` | Speech-to-text for Indian languages | Transcription shows "key not set" |
-| `GEMINI_API_KEY` | Drafting the note | Drafting shows "key not set" |
+```bash
+pnpm install
+pnpm dev
+```
 
-Never commit `.env`. It is listed in `.gitignore`.
+## How it works
 
-## Stack *(planned)*
+![Architecture](docs/architecture.svg)
 
-- **Backend:** Django, with Celery workers on Redis for the speech and drafting jobs, and Postgres for sessions, notes and the medicine catalogue.
-- **Frontend:** a single web page that records, shows the live transcript and edits the draft note.
-- **Live updates:** WebSockets.
+1. **Cut at pauses.** The browser records 16 kHz audio and cuts a chunk after about half a second of quiet: never before 5 s, never after 28 s. Pure silence is never sent.
+2. **Transcribe each chunk** as it arrives, so the text is only a second or two behind the speech.
+3. **Draft while talking.** Once 12 new words have come in and 20 s have passed since the last draft, the whole transcript so far becomes a structured note: complaints, history, vitals, findings, diagnosis, medicines, tests, advice and follow-up.
+4. **Check medicines in plain code.** Each name is matched to the doctor's usual medicines by spelling and by sound ("Wellgut" finds VELGUT). A confident match fixes the spelling. Anything else is marked "verify name". The model never picks a drug by itself.
+5. **Merge, add-only.** A later draft can update a row but never removes one, so a medicine heard early stays on the pad.
+6. **Stop runs one final pass**, and the PDF is ready to download.
 
-## Project layout *(planned)*
+![Ambient timeline](docs/ambient-flow.svg)
+
+### What the note keeps apart
+
+- **Denied symptoms** ("no cough") go to history, never to complaints.
+- **Someone else in the room** (a spouse, a parent) gets their own box, never this patient's prescription.
+- **Medicines discussed** are kept apart from medicines prescribed.
+
+## Measured
+
+![Timings from one run of the sample consult](docs/timings.svg)
+
+From one run of the sample consult in the browser (`e2e/scribe.e2e.mjs demo`). Times count from pressing Play.
+
+## Project layout
 
 ```
-ayu-scribe/
-├── docker-compose.yml   # web, worker, redis, postgres
-├── backend/             # Django app, Celery tasks
-├── frontend/            # recorder + note editor
-└── docs/                # design notes
+src/
+  app/page.tsx            the screen
+  app/api/transcribe      speech for one chunk
+  app/api/draft           transcript so far -> note
+  app/api/demo            is the hosted demo open?
+  components/Scribe.tsx   recorder, live transcript, PDF panel
+  lib/recorder.ts         pause cutting and WAV encoding
+  lib/medicines.ts        catalogue matching
+  lib/note.ts             note shape and the add-only merge
+  lib/pdf.ts              the prescription PDF
+  data/medicines.json     demo catalogue, 25-30 medicines per letter
+e2e/scribe.e2e.mjs        browser test
 ```
+
+## Tests
+
+```bash
+pnpm build && pnpm start          # http://localhost:3000
+APP_URL=http://localhost:3000 node e2e/scribe.e2e.mjs nokeys
+SARVAM_KEY=... GEMINI_KEY=... APP_URL=http://localhost:3000 node e2e/scribe.e2e.mjs own
+```
+
+The browser test needs a Chrome. Set `CDP_URL` to attach to one that is already running.
 
 ## Privacy
 
-Consult audio and notes are health data. This project is for development and demos. Use your own test recordings, not real patient data, unless you have the patient's consent and the right setup to store it.
+Consultation audio and notes are health data. Use test conversations only. This demo stores nothing on a server.
 
 ## License
 
-To be decided.
+Not decided yet. Until then, all rights reserved.

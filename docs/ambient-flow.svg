@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Ambient timeline: speech is cut at pauses into chunks, each chunk is transcribed, a draft runs every 20 seconds or so, and Stop runs one final pass">
+  <style>
+    .bg { fill: #ffffff; }
+    .lane { fill: #f6f8f9; }
+    .t { fill: #16181d; font-size: 13px; font-weight: 600; }
+    .s { fill: #5b636d; font-size: 11.5px; }
+    .speech { fill: #9fd8cd; }
+    .chunk { fill: #0d7a6a; }
+    .draft { fill: #d08a1d; }
+    .final { fill: #a1261d; }
+    .tick { stroke: #c4cbd2; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .lane { fill: #161b22; }
+      .t { fill: #e6edf3; }
+      .s { fill: #9aa4ae; }
+      .speech { fill: #1f5a50; }
+      .chunk { fill: #2bb39d; }
+      .draft { fill: #e0a04a; }
+      .final { fill: #f28b82; }
+      .tick { stroke: #30363d; }
+    }
+  </style>
+  <rect class="bg" width="880" height="300" rx="14"/>
+  <text class="t" x="24" y="34">One consultation, left to right</text>
+
+  <rect class="lane" x="130" y="52" width="726" height="40" rx="6"/>
+  <rect class="lane" x="130" y="104" width="726" height="40" rx="6"/>
+  <rect class="lane" x="130" y="156" width="726" height="40" rx="6"/>
+  <rect class="lane" x="130" y="208" width="726" height="40" rx="6"/>
+  <text class="t" x="24" y="77">Talking</text>
+  <text class="t" x="24" y="129">Chunks</text>
+  <text class="t" x="24" y="181">Text</text>
+  <text class="t" x="24" y="233">Prescription</text>
+
+  <!-- speech with pauses -->
+  <rect class="speech" x="140" y="62" width="110" height="20" rx="4"/>
+  <rect class="speech" x="262" y="62" width="150" height="20" rx="4"/>
+  <rect class="speech" x="424" y="62" width="90" height="20" rx="4"/>
+  <rect class="speech" x="526" y="62" width="170" height="20" rx="4"/>
+  <rect class="speech" x="708" y="62" width="110" height="20" rx="4"/>
+
+  <!-- chunks cut at pauses -->
+  <rect class="chunk" x="250" y="114" width="12" height="20" rx="3"/>
+  <rect class="chunk" x="412" y="114" width="12" height="20" rx="3"/>
+  <rect class="chunk" x="514" y="114" width="12" height="20" rx="3"/>
+  <rect class="chunk" x="696" y="114" width="12" height="20" rx="3"/>
+  <rect class="chunk" x="818" y="114" width="12" height="20" rx="3"/>
+
+  <!-- text arriving ~1-2 s later -->
+  <rect class="chunk" x="268" y="166" width="12" height="20" rx="3" opacity="0.7"/>
+  <rect class="chunk" x="430" y="166" width="12" height="20" rx="3" opacity="0.7"/>
+  <rect class="chunk" x="532" y="166" width="12" height="20" rx="3" opacity="0.7"/>
+  <rect class="chunk" x="714" y="166" width="12" height="20" rx="3" opacity="0.7"/>
+  <rect class="chunk" x="836" y="166" width="12" height="20" rx="3" opacity="0.7"/>
+
+  <!-- drafts -->
+  <rect class="draft" x="436" y="218" width="44" height="20" rx="4"/>
+  <rect class="draft" x="720" y="218" width="44" height="20" rx="4"/>
+  <rect class="final" x="842" y="218" width="12" height="20" rx="3"/>
+
+  <line class="tick" x1="830" y1="48" x2="830" y2="254"/>
+  <text class="s" x="808" y="268">Stop</text>
+
+  <text class="s" x="140" y="286">A pause of about half a second cuts a chunk (5–28 s long). Each chunk is transcribed on its own.</text>
+  <text class="s" x="140" y="270">Orange: a live draft once there are enough new words. Red: one final pass at Stop.</text>
+</svg>

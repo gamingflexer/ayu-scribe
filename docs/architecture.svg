@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: the browser records and cuts audio, the app server routes speech and drafting calls to your keys or the hosted demo, and the browser checks medicines and renders the PDF">
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f6f8f9; stroke: #d5dbe0; }
+    .hl { fill: #e7f5f2; stroke: #0d7a6a; }
+    .alt { fill: #fff6e8; stroke: #d08a1d; }
+    .t { fill: #16181d; font-size: 15px; font-weight: 600; }
+    .s { fill: #5b636d; font-size: 12.5px; }
+    .lbl { fill: #5b636d; font-size: 11.5px; }
+    .arr { stroke: #7b848e; stroke-width: 1.6; fill: none; }
+    .head { fill: #7b848e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .box { fill: #161b22; stroke: #30363d; }
+      .hl { fill: #0f2a26; stroke: #2bb39d; }
+      .alt { fill: #2a2010; stroke: #e0a04a; }
+      .t { fill: #e6edf3; }
+      .s, .lbl { fill: #9aa4ae; }
+      .arr { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" width="880" height="420" rx="14"/>
+
+  <!-- Browser -->
+  <rect class="hl" x="24" y="24" width="300" height="372" rx="12"/>
+  <text class="t" x="44" y="54">Browser</text>
+  <rect class="box" x="44" y="72" width="260" height="64" rx="9"/>
+  <text class="t" x="60" y="98" font-size="13.5">Recorder</text>
+  <text class="s" x="60" y="118">mic → cut at pauses → 16 kHz WAV chunks</text>
+  <rect class="box" x="44" y="152" width="260" height="64" rx="9"/>
+  <text class="t" x="60" y="178" font-size="13.5">Medicine check</text>
+  <text class="s" x="60" y="198">plain code, A–Z catalogue, no model</text>
+  <rect class="box" x="44" y="232" width="260" height="64" rx="9"/>
+  <text class="t" x="60" y="258" font-size="13.5">Merge</text>
+  <text class="s" x="60" y="278">add-only: a draft never removes a row</text>
+  <rect class="box" x="44" y="312" width="260" height="64" rx="9"/>
+  <text class="t" x="60" y="338" font-size="13.5">Prescription PDF</text>
+  <text class="s" x="60" y="358">re-rendered after every draft</text>
+
+  <!-- App server -->
+  <rect class="box" x="374" y="110" width="200" height="200" rx="12"/>
+  <text class="t" x="394" y="140">App server</text>
+  <text class="s" x="394" y="160">Next.js route handlers</text>
+  <text class="s" x="394" y="196">/api/transcribe</text>
+  <text class="s" x="394" y="218">/api/draft</text>
+  <text class="s" x="394" y="240">/api/demo</text>
+  <text class="lbl" x="394" y="282">keys pass through,</text>
+  <text class="lbl" x="394" y="298">never stored</text>
+
+  <!-- Providers -->
+  <rect class="box" x="624" y="40" width="232" height="150" rx="12"/>
+  <text class="t" x="644" y="70">Your keys</text>
+  <text class="s" x="644" y="98">Speech: Sarvam (Indian languages,</text>
+  <text class="s" x="644" y="116">code-mixed)</text>
+  <text class="s" x="644" y="142">Note: Gemini Flash-Lite,</text>
+  <text class="s" x="644" y="160">JSON out</text>
+
+  <rect class="alt" x="624" y="230" width="232" height="150" rx="12"/>
+  <text class="t" x="644" y="260">Hosted demo</text>
+  <text class="s" x="644" y="288">Same two steps on Ayu's</text>
+  <text class="s" x="644" y="306">servers, one shared budget,</text>
+  <text class="s" x="644" y="324">for the hackathon only</text>
+
+  <!-- Arrows -->
+  <path class="arr" d="M304 104 H340 V170 H372" marker-end="url(#a)"/>
+  <text class="lbl" x="312" y="96">chunk</text>
+  <path class="arr" d="M372 250 H340 V184 H304" marker-end="url(#a)"/>
+  <text class="lbl" x="318" y="268">note JSON</text>
+  <path class="arr" d="M574 170 H600 V115 H622" marker-end="url(#a)"/>
+  <path class="arr" d="M574 250 H600 V305 H622" marker-end="url(#a)"/>
+  <text class="lbl" x="582" y="94">or</text>
+  <path class="arr" d="M174 216 V230" marker-end="url(#a)"/>
+  <path class="arr" d="M174 296 V310" marker-end="url(#a)"/>
+</svg>
