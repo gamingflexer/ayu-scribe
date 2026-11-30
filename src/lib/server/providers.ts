@@ -14,7 +14,7 @@ export class ProviderError extends Error {
 }
 
 const SARVAM_URL = "https://api.sarvam.ai/speech-to-text";
-const SARVAM_MODELS = ["saaras:v3", "saarika:v2.5"]; // tried in order; v3 handles code-mixed speech
+const SARVAM_MODELS = ["saaras:v4", "saaras:v3"]; // latest first; v3 only if v4 rejects the request (400/422)
 
 export async function sarvamTranscribe(key: string, wav: Blob): Promise<{ text: string; language?: string }> {
   if (!key) throw new KeyNotSetError("sarvam");
