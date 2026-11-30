@@ -7,7 +7,7 @@ const A4: [number, number] = [595.28, 841.89];
 const M = 42; // margin
 const INK = rgb(0.11, 0.12, 0.14);
 const MUTED = rgb(0.42, 0.45, 0.5);
-const ACCENT = rgb(0.05, 0.45, 0.4);
+const ACCENT = rgb(0.2, 0.184, 0.235); // charcoal #332F3C
 const LINE = rgb(0.85, 0.87, 0.89);
 
 // The standard PDF fonts only cover Latin text; anything else is dropped.

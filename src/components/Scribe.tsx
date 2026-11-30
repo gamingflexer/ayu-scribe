@@ -2,7 +2,23 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PauseRecorder, type Chunk } from "@/lib/recorder";
-import { emptyNote, hasContent, mergeDraft, toNote, type Note } from "@/lib/note";
+import {
+  AlertTriangle,
+  AudioLines,
+  Download,
+  FileText,
+  KeyRound,
+  Loader2,
+  Mic,
+  PlayCircle,
+  Printer,
+  Settings2,
+  Sparkles,
+  Square,
+  X,
+} from "lucide-react";
+import { emptyNote, hasContent, medicineKey, mergeDraft, toNote, type Note, type PadField } from "@/lib/note";
+import Pad from "./Pad";
 import { checkMedicines, CATALOGUE } from "@/lib/medicines";
 import { renderPrescription } from "@/lib/pdf";
 
@@ -77,12 +93,15 @@ export default function Scribe() {
   const [error, setError] = useState("");
   const [stats, setStats] = useState({ chunks: 0, drafts: 0, lastDraftMs: 0 });
   const [drafting, setDrafting] = useState(false);
+  const [today, setToday] = useState("");
 
   const recorder = useRef<PauseRecorder | null>(null);
   const sampleRef = useRef<HTMLAudioElement | null>(null);
   const texts = useRef<string[]>([]);
   const pending = useRef<Set<Promise<void>>>(new Set());
   const noteRef = useRef<Note>(emptyNote());
+  const typed = useRef<Set<PadField>>(new Set());
+  const removed = useRef<Set<string>>(new Set());
   const draftState = useRef({ running: false, lastAt: 0, wordsAtLast: 0, again: false });
   const modeRef = useRef<Mode>("demo");
   const keysRef = useRef<Keys>({ sarvam: "", gemini: "" });
@@ -91,6 +110,7 @@ export default function Scribe() {
     // Settings live in this browser; read them after hydration so server and client HTML match.
     const s = load();
     /* eslint-disable react-hooks/set-state-in-effect */
+    setToday(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }));
     if (s.mode) setMode(s.mode);
     if (s.keys) setKeys(s.keys);
     if (!s.mode) setShowSettings(true); // first visit: ask how to run it
@@ -175,7 +195,8 @@ export default function Scribe() {
         if (!ok) throw new Error(String(data.error));
         const draft = toNote(data.note);
         draft.medicines = checkMedicines(draft.medicines);
-        const merged = mergeDraft(noteRef.current, draft);
+        draft.medicines = draft.medicines.filter((m) => !removed.current.has(medicineKey(m.name)));
+        const merged = mergeDraft(noteRef.current, draft, typed.current);
         noteRef.current = merged;
         setNote(merged);
         await renderPdf(merged, !final);
@@ -226,7 +247,33 @@ export default function Scribe() {
     [headers, maybeDraft],
   );
 
+
+  // The doctor's own edits: a typed field is never changed by a later draft, a removed medicine never comes back.
+  const editNote = (field: PadField, value: string) => {
+    typed.current.add(field);
+    const n: Note = { ...noteRef.current, vitals: { ...noteRef.current.vitals } };
+    const split = (v: string, sep: RegExp) => v.split(sep).map((x) => x.trim()).filter(Boolean);
+    if (field.startsWith("vitals.")) n.vitals[field.slice(7) as keyof Note["vitals"]] = value.trim() || undefined;
+    else if (field === "advice" || field === "findings") n[field] = split(value, /\n/);
+    else if (field === "followUp" || field === "referredTo" || field === "notes") n[field] = value.trim() || undefined;
+    else n[field as "complaints" | "diagnosis" | "history" | "familyHistory" | "tests"] = split(value, /[,;\n]/);
+    noteRef.current = n;
+    setNote(n);
+    renderPdf(n, phase === "recording");
+  };
+  const removeMedicine = (index: number) => {
+    const m = noteRef.current.medicines[index];
+    if (!m) return;
+    removed.current.add(medicineKey(m.name));
+    const n = { ...noteRef.current, medicines: noteRef.current.medicines.filter((_, i) => i !== index) };
+    noteRef.current = n;
+    setNote(n);
+    renderPdf(n, phase === "recording");
+  };
+
   const reset = () => {
+    typed.current = new Set();
+    removed.current = new Set();
     texts.current = [];
     noteRef.current = emptyNote();
     draftState.current = { running: false, lastAt: Date.now(), wordsAtLast: 0, again: false };
@@ -252,7 +299,7 @@ export default function Scribe() {
     try {
       let sample: HTMLAudioElement | undefined;
       if (useSample) {
-        sample = new Audio("/sample-consult.wav");
+        sample = new Audio("/sample-consult.m4a");
         sample.crossOrigin = "anonymous";
         sampleRef.current = sample;
         sample.addEventListener("ended", () => stop(), { once: true });
@@ -291,147 +338,152 @@ export default function Scribe() {
 
   const transcript = segments.filter(Boolean);
   const recording = phase === "recording";
+  const busy = recording || phase === "finishing";
+  const fillLead = recording ? "Filling as you talk…" : phase === "finishing" ? "Final pass…" : phase === "done" ? "Filled from the recording" : "Ready";
+  const fillText =
+    phase === "idle"
+      ? "Press Start and talk. Ayu fills this pad at each pause."
+      : `${stats.chunks} piece${stats.chunks === 1 ? "" : "s"} heard · ${stats.drafts} draft${stats.drafts === 1 ? "" : "s"}${
+          stats.lastDraftMs ? ` · last ${(stats.lastDraftMs / 1000).toFixed(1)} s` : ""
+        }`;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)]">
-      <header className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent)] text-sm font-bold text-white">A</span>
-          <div>
-            <h1 className="text-base font-semibold leading-tight">Ayu Scribe</h1>
-            <p className="text-xs text-[var(--muted)]">Ambient prescription, filled while you talk</p>
-          </div>
+    <div className="flex h-dvh flex-col bg-offwhite text-charcoal">
+      {/* Header: title, the one next step, keys and download. */}
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-2.5">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gray/70 px-3 py-1.5 text-shortnote font-semibold text-charcoal">
+          <FileText size={15} /> Prescription
+          <span className="font-medium text-charcoal/50">· draft</span>
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-headline font-semibold">Demo Patient</p>
+          <p className="text-body text-charcoal/50">{today} · Ayu Scribe demo</p>
         </div>
-        <div className="flex items-center gap-2 text-xs">
-          <span className="rounded-full border border-[var(--line)] px-2.5 py-1" data-testid="mode-badge">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gray/70 px-3 py-1.5 text-description font-semibold text-charcoal/70" data-testid="mode-badge">
+            {mode === "demo" ? <Sparkles size={13} /> : <KeyRound size={13} />}
             {mode === "demo"
               ? `Demo${typeof demo?.left_rupees === "number" ? ` · ₹${demo.left_rupees.toFixed(2)} left` : ""}`
               : "Your keys"}
           </span>
           <button
             onClick={() => setShowSettings(true)}
-            disabled={phase === "recording" || phase === "finishing"}
-            className="rounded-full border border-[var(--line)] px-3 py-1 hover:bg-[var(--soft)] disabled:opacity-50"
+            disabled={busy}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-shortnote font-semibold text-charcoal/60 hover:bg-gray/60 disabled:opacity-40"
           >
-            Keys
+            <Settings2 size={15} /> Keys
           </button>
+          <button
+            onClick={download}
+            disabled={!hasContent(note)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-shortnote font-semibold text-charcoal ring-1 ring-charcoal/15 hover:bg-offwhite disabled:opacity-40"
+          >
+            <Download size={15} /> PDF
+          </button>
+          {!recording && phase !== "finishing" && (
+            <button
+              onClick={() => start(true)}
+              className="inline-flex items-center gap-1.5 rounded-[32px] bg-white px-4 py-2 text-shortnote font-semibold text-charcoal ring-1 ring-charcoal/15 hover:bg-offwhite"
+              data-testid="sample"
+            >
+              <PlayCircle size={16} /> Sample consult
+            </button>
+          )}
+          {recording ? (
+            <button onClick={stop} className="inline-flex items-center gap-1.5 rounded-[32px] bg-charcoal px-4 py-2 text-shortnote font-semibold text-white hover:opacity-90" data-testid="stop">
+              <Square size={14} fill="currentColor" /> Stop
+            </button>
+          ) : (
+            <button
+              onClick={() => start(false)}
+              disabled={phase === "finishing"}
+              className="inline-flex items-center gap-1.5 rounded-[32px] bg-coral px-4 py-2 text-shortnote font-semibold text-white hover:opacity-90 disabled:opacity-60"
+              data-testid="start"
+            >
+              {phase === "finishing" ? <Loader2 size={16} className="animate-spin" /> : <Mic size={16} />}
+              {phase === "finishing" ? "Finishing…" : "Start transcribing"}
+            </button>
+          )}
         </div>
       </header>
 
-      <main className="grid flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(320px,2fr)_3fr]">
-        <section className="flex min-h-0 flex-col gap-4">
-          <div className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <p className="text-sm text-[var(--muted)]">
-              Press Start and talk through a consultation in any mix of Marathi, Hindi, English or Kannada. Ayu cuts the
-              audio at natural pauses, transcribes each piece, and fills the prescription on the right as you go. Press Stop
-              for the final pass.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              {recording ? (
-                <button onClick={stop} className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700" data-testid="stop">
-                  Stop
-                </button>
-              ) : (
-                <button
-                  onClick={() => start(false)}
-                  disabled={phase === "finishing"}
-                  className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
-                  data-testid="start"
-                >
-                  {phase === "finishing" ? "Finishing…" : "Start transcribing"}
-                </button>
-              )}
-              {!recording && phase !== "finishing" && (
-                <button
-                  onClick={() => start(true)}
-                  className="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm hover:bg-[var(--soft)]"
-                  data-testid="sample"
-                >
-                  Play a sample consult
-                </button>
-              )}
-            </div>
-            {missing && (
-              <p className="mt-3 rounded-lg bg-[var(--warn-bg)] px-3 py-2 text-sm text-[var(--warn)]" data-testid="key-missing">
-                {missing}. <button className="underline" onClick={() => setShowSettings(true)}>Set keys</button>
+      <main className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:overflow-hidden">
+        {/* Left: the software, the prescription pad. */}
+        <section className="min-h-0 p-4 md:overflow-y-auto" aria-label="Prescription editor">
+          <div className="flex flex-col gap-3 pb-6">
+            <div className="flex min-h-10 items-center gap-2 rounded-[16px] bg-white py-1.5 pl-3 pr-2" role="status" data-testid="rx-fill-strip">
+              <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${recording ? "bg-coral motion-safe:animate-pulse" : "bg-charcoal/30"}`} />
+              <p className="min-w-0 flex-1 truncate text-description font-semibold tracking-[-0.03em] text-charcoal">
+                <span className="text-charcoal/50">{fillLead}</span> · {fillText}
               </p>
-            )}
+              {drafting && <Loader2 size={14} className="shrink-0 animate-spin text-charcoal/40" />}
+              {phase === "done" && <span className="shrink-0 rounded-full bg-green-light px-2.5 py-1 text-description font-semibold text-green-dark">Final pass done</span>}
+              <span className="sr-only">
+                <span data-testid="chunks">{stats.chunks}</span>
+                <span data-testid="drafts">{stats.drafts}</span>
+              </span>
+            </div>
+
             {recording && (
-              <div className="mt-4">
-                <div className="h-2 overflow-hidden rounded-full bg-[var(--soft)]">
-                  <div className="h-full bg-[var(--accent)] transition-[width] duration-100" style={{ width: `${Math.round(level * 100)}%` }} />
+              <div className="flex items-center gap-3 rounded-[16px] bg-white px-3 py-2">
+                <Mic size={14} className={silent ? "text-alert" : "text-charcoal/50"} />
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray/70">
+                  <div className="h-full rounded-full bg-coral transition-[width] duration-100" style={{ width: `${Math.round(level * 100)}%` }} />
                 </div>
-                {silent && <p className="mt-2 text-sm text-[var(--warn)]">Ayu can&apos;t hear you. Check the microphone.</p>}
+                {silent && <span className="text-description font-semibold text-alert">Ayu can&apos;t hear you</span>}
               </div>
+            )}
+
+            {missing && (
+              <p className="flex items-center gap-2 rounded-[16px] bg-amber-light px-4 py-2.5 text-shortnote font-semibold text-amber-dark" data-testid="key-missing">
+                <KeyRound size={15} className="shrink-0" />
+                <span className="flex-1">{missing}.</span>
+                <button className="underline" onClick={() => setShowSettings(true)}>
+                  Set keys
+                </button>
+              </p>
             )}
             {error && (
-              <p className="mt-3 rounded-lg bg-[var(--err-bg)] px-3 py-2 text-sm text-[var(--err)]" data-testid="error">
-                {error}
+              <p className="flex items-center gap-2 rounded-[16px] bg-pink px-4 py-2.5 text-shortnote font-semibold text-alert" data-testid="error">
+                <AlertTriangle size={15} className="shrink-0" />
+                <span className="flex-1">{error}</span>
+                <button onClick={() => setError("")} aria-label="Dismiss" className="text-alert/60 hover:text-alert">
+                  <X size={14} />
+                </button>
               </p>
             )}
-            <dl className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-[var(--muted)]">
-              <div className="rounded-lg bg-[var(--soft)] py-2">
-                <dt>Chunks</dt>
-                <dd className="text-base font-semibold text-[var(--ink)]" data-testid="chunks">{stats.chunks}</dd>
-              </div>
-              <div className="rounded-lg bg-[var(--soft)] py-2">
-                <dt>Drafts</dt>
-                <dd className="text-base font-semibold text-[var(--ink)]" data-testid="drafts">{stats.drafts}</dd>
-              </div>
-              <div className="rounded-lg bg-[var(--soft)] py-2">
-                <dt>Last draft</dt>
-                <dd className="text-base font-semibold text-[var(--ink)]">{stats.lastDraftMs ? `${(stats.lastDraftMs / 1000).toFixed(1)} s` : "–"}</dd>
-              </div>
-            </dl>
-          </div>
 
-          <div className="flex min-h-[200px] flex-1 flex-col rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Live transcript</h2>
-              {drafting && <span className="text-xs text-[var(--accent)]">Drafting…</span>}
-              {phase === "done" && <span className="text-xs text-[var(--muted)]">Final pass done</span>}
-            </div>
-            <div className="flex-1 space-y-2 overflow-y-auto text-sm leading-relaxed" data-testid="transcript">
-              {transcript.length ? (
-                transcript.map((t, i) => <p key={i}>{t}</p>)
-              ) : (
-                <p className="text-[var(--muted)]">The transcript appears here, a few seconds behind the speech.</p>
-              )}
-            </div>
-            {note.otherPeople.length > 0 && (
-              <div className="mt-3 rounded-lg bg-[var(--soft)] p-3 text-xs">
-                <p className="font-semibold">Others in the room (kept off this prescription)</p>
-                {note.otherPeople.map((o, i) => (
-                  <p key={i}>{o}</p>
-                ))}
+            <Pad note={note} onEdit={editNote} onRemoveMedicine={removeMedicine} />
+
+            <details className="rounded-[16px] bg-white px-4 py-3" open={transcript.length > 0}>
+              <summary className="flex cursor-pointer items-center gap-2 text-shortnote font-semibold text-charcoal/70">
+                <AudioLines size={15} /> Heard so far
+                <span className="font-medium text-charcoal/40">· {transcript.length ? `${transcript.length} pieces` : "nothing yet"}</span>
+              </summary>
+              <div className="mt-2 max-h-56 space-y-1.5 overflow-y-auto text-description leading-relaxed text-charcoal/80" data-testid="transcript">
+                {transcript.length ? transcript.map((t, i) => <p key={i}>{t}</p>) : <p className="text-charcoal/40">The transcript appears here, a few seconds behind the speech.</p>}
               </div>
-            )}
+            </details>
+
+            <p className="px-1 text-body text-charcoal/40">
+              Demo only. Use test conversations, not real patient data. {CATALOGUE.length} medicines in the demo catalogue.{" "}
+              <span data-testid="med-count">{note.medicines.length} medicines</span> on this pad.
+            </p>
           </div>
         </section>
 
-        <section className="flex min-h-[70vh] flex-col rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3">
-          <div className="mb-2 flex items-center justify-between px-2">
-            <h2 className="text-sm font-semibold">Prescription {phase === "recording" ? "(live draft)" : ""}</h2>
-            <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
-              <span data-testid="med-count">
-                {note.medicines.length} medicine{note.medicines.length === 1 ? "" : "s"}
-              </span>
-              <button onClick={download} disabled={!hasContent(note)} className="rounded-full border border-[var(--line)] px-3 py-1 hover:bg-[var(--soft)] disabled:opacity-40">
-                Download PDF
-              </button>
-            </div>
-          </div>
+        {/* Right: the patient's paper. */}
+        <section className="flex min-h-[70vh] flex-col bg-paper p-3 md:min-h-0" aria-label="The patient's paper">
+          <p className="mb-2 flex items-center gap-1.5 px-1 text-description font-semibold text-charcoal/50">
+            <Printer size={14} /> The patient&apos;s paper {recording && <span className="text-coral">· updating</span>}
+          </p>
           {pdfUrl ? (
-            <iframe title="Prescription PDF" src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} className="h-full min-h-[65vh] w-full flex-1 rounded-xl border border-[var(--line)] bg-white" data-testid="pdf" />
+            <iframe title="Prescription PDF" src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} className="min-h-[60vh] w-full flex-1 rounded-[12px] bg-white shadow-sm" data-testid="pdf" />
           ) : (
-            <div className="grid flex-1 place-items-center text-sm text-[var(--muted)]">Preparing…</div>
+            <div className="grid flex-1 place-items-center text-shortnote text-charcoal/40">Preparing…</div>
           )}
         </section>
       </main>
-
-      <footer className="px-6 pb-4 text-xs text-[var(--muted)]">
-        Demo only. Use test conversations, not real patient data. {CATALOGUE.length} medicines in the demo catalogue.
-      </footer>
 
       {showSettings && (
         <Settings
@@ -469,22 +521,22 @@ function Settings(props: {
         : props.demo.reason || "The demo budget is used up.";
   return (
     <div className="fixed inset-0 z-10 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="How should Ayu Scribe run?">
-      <div className="w-full max-w-md rounded-2xl bg-[var(--card)] p-5 shadow-xl">
+      <div className="w-full max-w-md rounded-[20px] bg-white p-5 shadow-xl">
         <h2 className="text-lg font-semibold">How should it run?</h2>
         <div className="mt-4 space-y-3">
-          <label className={`block cursor-pointer rounded-xl border p-4 ${mode === "demo" ? "border-[var(--accent)]" : "border-[var(--line)]"}`}>
+          <label className={`block cursor-pointer rounded-[16px] border p-4 ${mode === "demo" ? "border-coral" : "border-line"}`}>
             <div className="flex items-center gap-2">
               <input type="radio" name="mode" checked={mode === "demo"} onChange={() => setMode("demo")} data-testid="mode-demo" />
               <span className="font-medium">Try the demo</span>
             </div>
-            <p className="mt-1 text-sm text-[var(--muted)]">{demoNote}</p>
+            <p className="mt-1 text-sm text-charcoal/50">{demoNote}</p>
           </label>
-          <label className={`block cursor-pointer rounded-xl border p-4 ${mode === "own" ? "border-[var(--accent)]" : "border-[var(--line)]"}`}>
+          <label className={`block cursor-pointer rounded-[16px] border p-4 ${mode === "own" ? "border-coral" : "border-line"}`}>
             <div className="flex items-center gap-2">
               <input type="radio" name="mode" checked={mode === "own"} onChange={() => setMode("own")} data-testid="mode-own" />
               <span className="font-medium">Use my own keys</span>
             </div>
-            <p className="mt-1 text-sm text-[var(--muted)]">Kept in this browser only and sent with each request. Never stored on a server.</p>
+            <p className="mt-1 text-sm text-charcoal/50">Kept in this browser only and sent with each request. Never stored on a server.</p>
             {mode === "own" && (
               <div className="mt-3 space-y-2">
                 <input
@@ -492,7 +544,7 @@ function Settings(props: {
                   placeholder="Sarvam API key"
                   value={keys.sarvam}
                   onChange={(e) => setKeys({ ...keys, sarvam: e.target.value.trim() })}
-                  className="w-full rounded-lg border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
+                  className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
                   autoComplete="off"
                   data-testid="sarvam-key"
                 />
@@ -501,7 +553,7 @@ function Settings(props: {
                   placeholder="Gemini API key"
                   value={keys.gemini}
                   onChange={(e) => setKeys({ ...keys, gemini: e.target.value.trim() })}
-                  className="w-full rounded-lg border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
+                  className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
                   autoComplete="off"
                   data-testid="gemini-key"
                 />
@@ -510,10 +562,10 @@ function Settings(props: {
           </label>
         </div>
         <div className="mt-5 flex justify-end gap-2">
-          <button onClick={props.onClose} className="rounded-lg px-4 py-2 text-sm hover:bg-[var(--soft)]">
+          <button onClick={props.onClose} className="rounded-[32px] px-4 py-2 text-shortnote font-semibold hover:bg-gray/60">
             Cancel
           </button>
-          <button onClick={() => props.onSave(mode, keys)} className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white" data-testid="save-settings">
+          <button onClick={() => props.onSave(mode, keys)} className="rounded-[32px] bg-coral px-4 py-2 text-shortnote font-semibold text-white" data-testid="save-settings">
             Continue
           </button>
         </div>

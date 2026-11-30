@@ -8,6 +8,7 @@ The speech is often code-mixed: Marathi, Hindi, English and Kannada in one sente
 
 Write every field in English. Rules:
 - Only write what was said in this consultation. Never guess a diagnosis, a dose or a medicine.
+- Family history ("father has diabetes") goes in family_history.
 - A symptom the patient denies ("no cough", "खांसी नहीं") goes in history as "No cough", never in complaints.
 - A complaint about someone else in the room (wife, son, mother) goes in other_people, never in this patient's fields.
 - Medicines: only those the doctor orders or continues in this consult, not ones merely discussed or that the patient
@@ -24,6 +25,7 @@ Return JSON only, with this shape:
  "findings":[], "diagnosis":[],
  "medicines":[{"name":"Tablet DOLO 650","form":"Tablet","strength":"650 mg","morning":"1","afternoon":"1","night":"1",
    "frequency":"","duration":"5 days","instructions":"After food","quote":"Dolo 650 दिन में तीन बार पाँच दिन"}],
+ "family_history":["Father: diabetes"],
  "tests":["CBC"], "advice":["Drink plenty of water"], "follow_up":"After 5 days", "other_people":["Wife: cough for 3 days"]}`;
 
 export function draftUserMessage(transcript: string, catalogue: string, isFinal: boolean): string {

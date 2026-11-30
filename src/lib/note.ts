@@ -36,8 +36,25 @@ export interface Note {
   tests: string[];
   advice: string[];
   followUp?: string;
+  familyHistory: string[];
+  referredTo?: string;
+  notes?: string;
   otherPeople: string[]; // complaints of someone else in the room; never on this patient's paper
 }
+
+/** Pad fields the doctor can type in. A field he has typed in is never changed by a later draft. */
+export type PadField =
+  | "complaints"
+  | "diagnosis"
+  | "history"
+  | "familyHistory"
+  | "findings"
+  | "tests"
+  | "advice"
+  | "followUp"
+  | "referredTo"
+  | "notes"
+  | `vitals.${keyof Vitals}`;
 
 export function emptyNote(): Note {
   return {
@@ -50,6 +67,7 @@ export function emptyNote(): Note {
     medicines: [],
     tests: [],
     advice: [],
+    familyHistory: [],
     otherPeople: [],
   };
 }
@@ -67,8 +85,12 @@ export function medicineKey(name: string): string {
  * but a draft that comes back empty for a section never wipes it.
  * Medicines are add-only: a later draft can update a row, never remove one.
  */
-export function mergeDraft(current: Note, draft: Note): Note {
-  const pick = (a: string[], b: string[]) => (b.length ? b : a);
+export function mergeDraft(current: Note, draft: Note, typed: Set<PadField> = new Set()): Note {
+  const pick = (a: string[], b: string[], field?: PadField) => (field && typed.has(field) ? a : b.length ? b : a);
+  const vitals = { ...current.vitals };
+  for (const [k, v] of Object.entries(draft.vitals) as [keyof Vitals, string | undefined][]) {
+    if (v && !typed.has(`vitals.${k}`)) vitals[k] = v;
+  }
   const meds = [...current.medicines];
   for (const m of draft.medicines) {
     const k = medicineKey(m.name);
@@ -78,15 +100,18 @@ export function mergeDraft(current: Note, draft: Note): Note {
   }
   return {
     patient: { ...current.patient, ...Object.fromEntries(Object.entries(draft.patient).filter(([, v]) => v)) },
-    complaints: pick(current.complaints, draft.complaints),
-    history: pick(current.history, draft.history),
-    vitals: { ...current.vitals, ...Object.fromEntries(Object.entries(draft.vitals).filter(([, v]) => v)) },
-    findings: pick(current.findings, draft.findings),
-    diagnosis: pick(current.diagnosis, draft.diagnosis),
+    complaints: pick(current.complaints, draft.complaints, "complaints"),
+    history: pick(current.history, draft.history, "history"),
+    vitals,
+    findings: pick(current.findings, draft.findings, "findings"),
+    diagnosis: pick(current.diagnosis, draft.diagnosis, "diagnosis"),
     medicines: meds,
-    tests: pick(current.tests, draft.tests),
-    advice: pick(current.advice, draft.advice),
-    followUp: draft.followUp || current.followUp,
+    tests: pick(current.tests, draft.tests, "tests"),
+    advice: pick(current.advice, draft.advice, "advice"),
+    followUp: typed.has("followUp") ? current.followUp : draft.followUp || current.followUp,
+    familyHistory: pick(current.familyHistory, draft.familyHistory, "familyHistory"),
+    referredTo: current.referredTo,
+    notes: current.notes,
     otherPeople: pick(current.otherPeople, draft.otherPeople),
   };
 }
@@ -134,6 +159,7 @@ export function toNote(raw: unknown): Note {
     tests: arr(r.tests),
     advice: arr(r.advice),
     followUp: s(r.follow_up ?? r.followUp),
+    familyHistory: arr(r.family_history ?? r.familyHistory),
     otherPeople: arr(r.other_people ?? r.otherPeople),
   };
 }

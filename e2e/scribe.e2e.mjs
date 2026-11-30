@@ -57,10 +57,10 @@ try {
     const t0 = Date.now();
     await page.getByTestId("sample").click();
     await page.getByTestId("stop").waitFor({ timeout: 10000 });
-    console.log("INFO  sample consult playing (73 s)");
+    console.log("INFO  sample consult playing (about 230 s)");
     let firstMedAt = 0;
     let firstTextAt = 0;
-    while (Date.now() - t0 < 180000) {
+    while (Date.now() - t0 < 360000) {
       const meds = Number((await page.getByTestId("med-count").innerText()).split(" ")[0]);
       const text = await page.getByTestId("transcript").innerText();
       if (!firstTextAt && !/appears here/.test(text)) firstTextAt = Date.now() - t0;
@@ -78,8 +78,8 @@ try {
     check(chunks >= 4, `audio cut into ${chunks} chunks at pauses`);
     check(transcript.length > 100, `transcript has ${transcript.length} characters`);
     check(drafts >= 2, `${drafts} drafts (live + final)`);
-    check(meds >= 3, `${meds} medicines on the prescription (sample names 3)`);
-    console.log(`TIME  first text ${(firstTextAt / 1000).toFixed(1)} s · first medicine ${(firstMedAt / 1000).toFixed(1)} s · final note ${(doneAt / 1000).toFixed(1)} s (audio 73 s)`);
+    check(meds >= 1, `${meds} medicines on the prescription`);
+    console.log(`TIME  first text ${(firstTextAt / 1000).toFixed(1)} s · first medicine ${(firstMedAt / 1000).toFixed(1)} s · final note ${(doneAt / 1000).toFixed(1)} s (audio 230 s)`);
     const badge = await page.getByTestId("mode-badge").innerText();
     console.log(`INFO  ${badge}`);
     await page.screenshot({ path: `${shots}/${mode}.png` });

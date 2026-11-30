@@ -21,7 +21,7 @@ Open <http://localhost:3000>. The app asks how to run:
 - **Use my own keys.** Paste a [Sarvam](https://dashboard.sarvam.ai) key (speech) and a [Gemini](https://aistudio.google.com/apikey) key (note). They stay in your browser and pass through the app server with each request. They are never stored. A missing key shows **"key not set"** and nothing breaks.
 - **Try the demo.** Uses the hosted demo, with a small shared budget, until 3 Dec 2026. It works only where the server has `AYU_DEMO_KEY` set, as on the live demo. Elsewhere it shows "Demo key not set on this server".
 
-No microphone? Press **Play a sample consult**. It plays a 73-second code-mixed consult through the same pipeline.
+No microphone? Press **Sample consult**. It plays a recorded mock consultation (about 4 minutes, acted, no real patient) through the same pipeline.
 
 Without Docker, with Node 22 and pnpm:
 

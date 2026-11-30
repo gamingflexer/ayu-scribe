@@ -1,41 +1,64 @@
 @import "tailwindcss";
 
+/* Ayu doctor dashboard tokens (light only, like the dashboard). */
+@theme {
+  --color-charcoal: #332f3c;
+  --color-offwhite: #faf7f5;
+  --color-coral: #f15c3e;
+  --color-gray: #e6e6e6;
+  --color-pink: #ffe5e2;
+  --color-pink-dark: #ffcac4;
+  --color-mint: #b1eac8;
+  --color-blue: #b9d2f6;
+  --color-blue-light: #d4e2f3;
+  --color-amber: #ebb305;
+  --color-amber-light: #fff4d6;
+  --color-amber-dark: #7a5500;
+  --color-alert: #a50000;
+  --color-green-dark: #1d6b46;
+  --color-green-light: #e4efeb;
+  --color-paper: #ececec;
+  --color-line: #e6e2dd;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-title3: 20px;
+  --text-title3--line-height: 24px;
+  --text-headline: 16px;
+  --text-headline--line-height: 19px;
+  --text-subhead: 15px;
+  --text-subhead--line-height: 18px;
+  --text-shortnote: 14px;
+  --text-shortnote--line-height: 17px;
+  --text-description: 13px;
+  --text-description--line-height: 15px;
+  --text-body: 12px;
+  --text-body--line-height: 14px;
+}
+
 :root {
-  --bg: #f6f7f8;
-  --card: #ffffff;
-  --ink: #16181d;
-  --muted: #646b75;
-  --line: #e2e5e9;
-  --soft: #f0f2f4;
-  --accent: #0d7a6a;
-  --warn: #8a5300;
-  --warn-bg: #fff4e0;
-  --err: #a1261d;
-  --err-bg: #fdecea;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1113;
-    --card: #171a1d;
-    --ink: #eceef0;
-    --muted: #9aa1a9;
-    --line: #2a2e33;
-    --soft: #1f2327;
-    --accent: #2bb39d;
-    --warn: #f2b45c;
-    --warn-bg: #2d2312;
-    --err: #f28b82;
-    --err-bg: #2d1614;
-  }
-}
-
-@theme inline {
-  --font-sans: var(--font-inter);
+  color-scheme: light;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--color-offwhite);
+  color: var(--color-charcoal);
   font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.rx-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--color-charcoal) 45%, transparent);
+}
+
+@keyframes rx-fill {
+  from { background-color: rgba(241, 92, 62, 0.18); }
+  to { background-color: transparent; }
+}
+.rx-filled {
+  animation: rx-fill 1.6s ease-out;
 }
