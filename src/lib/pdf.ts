@@ -134,7 +134,9 @@ export async function renderPrescription(note: Note, meta: PdfMeta): Promise<Uin
     y -= 14;
   }
   note.medicines.forEach((m, idx) => {
-    const name = `${idx + 1}. ${m.name}${m.strength && !m.name.includes(m.strength.replace(/\s/g, "")) ? ` ${m.strength}` : ""}`;
+    const strengthNum = (m.strength || "").match(/\d+(\.\d+)?/)?.[0];
+    const showStrength = m.strength && !(strengthNum && m.name.includes(strengthNum));
+    const name = `${idx + 1}. ${m.name}${showStrength ? ` ${m.strength}` : ""}`;
     const nameLines = wrap(name, bold, 10, 200);
     const dose =
       m.morning || m.afternoon || m.night

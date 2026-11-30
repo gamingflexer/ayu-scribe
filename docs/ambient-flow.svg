@@ -60,7 +60,7 @@
   <rect class="final" x="842" y="218" width="12" height="20" rx="3"/>
 
   <line class="tick" x1="830" y1="48" x2="830" y2="254"/>
-  <text class="s" x="808" y="268">Stop</text>
+  <text class="s" x="838" y="44">Stop</text>
 
   <text class="s" x="140" y="286">A pause of about half a second cuts a chunk (5–28 s long). Each chunk is transcribed on its own.</text>
   <text class="s" x="140" y="270">Orange: a live draft once there are enough new words. Red: one final pass at Stop.</text>

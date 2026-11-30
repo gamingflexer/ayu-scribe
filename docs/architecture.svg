@@ -69,7 +69,7 @@
   <path class="arr" d="M304 104 H340 V170 H372" marker-end="url(#a)"/>
   <text class="lbl" x="312" y="96">chunk</text>
   <path class="arr" d="M372 250 H340 V184 H304" marker-end="url(#a)"/>
-  <text class="lbl" x="318" y="268">note JSON</text>
+  <text class="lbl" x="346" y="268">note</text>
   <path class="arr" d="M574 170 H600 V115 H622" marker-end="url(#a)"/>
   <path class="arr" d="M574 250 H600 V305 H622" marker-end="url(#a)"/>
   <text class="lbl" x="582" y="94">or</text>

@@ -10,7 +10,8 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { transcript?: string; final?: boolean };
   const transcript = String(body.transcript || "").trim().slice(-MAX_TRANSCRIPT);
   if (!transcript) return Response.json({ error: "transcript is required" }, { status: 400 });
-  const catalogue = catalogueForPrompt();
+  // The full list goes with the final pass only; live drafts rely on the code check, which keeps them cheap.
+  const catalogue = body.final ? catalogueForPrompt() : "";
 
   if (mode === "demo") {
     return demoFetch("/hackathon/draft", req, {

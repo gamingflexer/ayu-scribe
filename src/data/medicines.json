@@ -1,140 +1,2260 @@
 {
- "source": "starter list; run scripts/fetch-medicines.mjs to refresh from the demo API",
+ "source": "demo catalogue, 25-30 per letter",
  "items": [
   {
-   "name": "Tablet AUGMENTIN 625 DUO",
-   "form": "Tablet",
-   "composition": "Amoxicillin 500mg + Clavulanic Acid 125mg"
-  },
-  {
-   "name": "Tablet AZITHRAL 500",
+   "name": "Tablet AABAZ 500mg",
    "form": "Tablet",
    "composition": "Azithromycin 500mg"
   },
   {
-   "name": "Tablet ALLEGRA 120",
+   "name": "Tablet AARLEVO 500mg",
    "form": "Tablet",
-   "composition": "Fexofenadine 120mg"
+   "composition": "Levofloxacin 500mg"
   },
   {
-   "name": "Tablet AMLONG 5",
+   "name": "Tablet AARPIK 20mg",
+   "form": "Tablet",
+   "composition": "Atorvastatin 20mg"
+  },
+  {
+   "name": "Tablet AAMIN 5mg",
    "form": "Tablet",
    "composition": "Amlodipine 5mg"
   },
   {
-   "name": "Tablet BRUFEN 400",
+   "name": "Tablet AALP 0.25mg",
    "form": "Tablet",
-   "composition": "Ibuprofen 400mg"
+   "composition": "Alprazolam 0.25mg"
   },
   {
-   "name": "Tablet BECOSULES",
+   "name": "Tablet AALURIC 100mg",
    "form": "Tablet",
-   "composition": "Vitamin B complex"
+   "composition": "Allopurinol 100mg"
   },
   {
-   "name": "Tablet CALPOL 650",
-   "form": "Tablet",
-   "composition": "Paracetamol 650mg"
-  },
-  {
-   "name": "Tablet CETZINE 10",
-   "form": "Tablet",
-   "composition": "Cetirizine 10mg"
-  },
-  {
-   "name": "Tablet CIPLOX 500",
-   "form": "Tablet",
-   "composition": "Ciprofloxacin 500mg"
-  },
-  {
-   "name": "Tablet DOLO 650",
-   "form": "Tablet",
-   "composition": "Paracetamol 650mg"
-  },
-  {
-   "name": "Tablet DOMSTAL 10",
-   "form": "Tablet",
-   "composition": "Domperidone 10mg"
-  },
-  {
-   "name": "Tablet ECOSPRIN 75",
-   "form": "Tablet",
-   "composition": "Aspirin 75mg"
-  },
-  {
-   "name": "Tablet ELTROXIN 50",
-   "form": "Tablet",
-   "composition": "Levothyroxine 50mcg"
-  },
-  {
-   "name": "Tablet FEBUGET 40",
-   "form": "Tablet",
-   "composition": "Febuxostat 40mg"
-  },
-  {
-   "name": "Tablet GLYCOMET 500",
-   "form": "Tablet",
-   "composition": "Metformin 500mg"
-  },
-  {
-   "name": "Tablet GLUCONORM SR 500",
-   "form": "Tablet",
-   "composition": "Metformin 500mg"
-  },
-  {
-   "name": "Tablet HCQS 200",
-   "form": "Tablet",
-   "composition": "Hydroxychloroquine 200mg"
-  },
-  {
-   "name": "Tablet IVERMECTOL 12",
-   "form": "Tablet",
-   "composition": "Ivermectin 12mg"
-  },
-  {
-   "name": "Tablet JANUVIA 100",
-   "form": "Tablet",
-   "composition": "Sitagliptin 100mg"
-  },
-  {
-   "name": "Tablet KETOROL DT",
-   "form": "Tablet",
-   "composition": "Ketorolac 10mg"
-  },
-  {
-   "name": "Tablet LEVOCET 5",
+   "name": "Tablet AA 5",
    "form": "Tablet",
    "composition": "Levocetirizine 5mg"
   },
   {
-   "name": "Tablet LIMCEE 500",
+   "name": "Tablet AARCLO AS",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 500mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Syrup AAZ 200mg",
+   "form": "Syrup",
+   "composition": "Albendazole 200mg"
+  },
+  {
+   "name": "Solution AASIMAR 5%",
+   "form": "Solution",
+   "composition": "Minoxidil 50mg"
+  },
+  {
+   "name": "Tablet AANFLAM 400mg/325mg",
+   "form": "Tablet",
+   "composition": "Ibuprofen 400mg + paracetamol 325mg"
+  },
+  {
+   "name": "AALCETAMOL 1000mg INFUSION",
+   "form": "",
+   "composition": "Paracetamol 1000mg"
+  },
+  {
+   "name": "Injection AARCIN 100mg",
+   "form": "Injection",
+   "composition": "Amikacin 100mg"
+  },
+  {
+   "name": "Syrup AA M",
+   "form": "Syrup",
+   "composition": "Levocetirizine 2.5mg/5ml + montelukast 4mg/5ml"
+  },
+  {
+   "name": "Tablet AA-M",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg + montelukast 10mg"
+  },
+  {
+   "name": "Syrup AARO",
+   "form": "Syrup",
+   "composition": "Ondansetron 2mg"
+  },
+  {
+   "name": "Syrup AA HA",
+   "form": "Syrup",
+   "composition": "Bromhexine (na) + dextromethorphan hydrobromide (na) + phenylephrine (na)"
+  },
+  {
+   "name": "Tablet AARAM",
+   "form": "Tablet",
+   "composition": "Alprazolam 0.25mg"
+  },
+  {
+   "name": "Syrup AAGNIL",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg/5ml + simethicone 20mg/5ml"
+  },
+  {
+   "name": "Syrup AARCID",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg + simethicone 20mg"
+  },
+  {
+   "name": "Syrup AARCOF",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg/5ml + guaifenesin 50mg/5ml + menthol 1.5mg/5ml + terbutaline 1.25mg/5ml"
+  },
+  {
+   "name": "Tablet AARPAM",
+   "form": "Tablet",
+   "composition": "Clonazepam 0.5mg + escitalopram 10mg"
+  },
+  {
+   "name": "Syrup AARSIL",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg + simethicone 20mg"
+  },
+  {
+   "name": "Syrup AARTUS",
+   "form": "Syrup",
+   "composition": "Cyproheptadine 2mg + tricholine citrate 275mg"
+  },
+  {
+   "name": "Tablet AALLEAM",
+   "form": "Tablet",
+   "composition": "Levocetirizine (na) + ambroxol (na)"
+  },
+  {
+   "name": "Syrup AANAV-D",
+   "form": "Syrup",
+   "composition": "Ammonium chloride 60mg + chlorpheniramine maleate 2.5mg + dextromethorphan hydrobromide 5mg + guaifenesin 50mg"
+  },
+  {
+   "name": "Tablet AAROVIT",
+   "form": "Tablet",
+   "composition": "Biotin 150mg + cholecalciferol 400iu + folic acid 1mg + grape seed extract 50mg + vitamin A 3000iu + vitamin B1 10mg + vitamin B12 7.5mcg + vitamin B2 10mg + vitamin B3 15mg + vitamin B5 10mg + vitamin B6 2mg + vitamin C 75mg + vitamin E 15mg"
+  },
+  {
+   "name": "Tablet AAROX-O",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg + ornidazole 500mg"
+  },
+  {
+   "name": "Tablet AART LA",
+   "form": "Tablet",
+   "composition": "Artemether (na) + lumefantrine (na)"
+  },
+  {
+   "name": "Syrup AERODIL LS",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg /5ml + guaifenesin 50mg /5ml + levosalbutamol 0.5mg /5ml"
+  },
+  {
+   "name": "Tablet BACTILOC CV 200mg/125mg",
+   "form": "Tablet",
+   "composition": "Cefpodoxime proxetil 200mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Syrup BACTILOC CV DRY",
+   "form": "Syrup",
+   "composition": "Cefpodoxime 50mg + clavulanic acid 31.25mg"
+  },
+  {
+   "name": "Tablet Baclofen",
+   "form": "Tablet",
+   "composition": "Baclofen 5mg"
+  },
+  {
+   "name": "Tablet BACTRIM DS",
+   "form": "Tablet",
+   "composition": "Sulfamethoxazole 800mg + trimethoprim 160mg"
+  },
+  {
+   "name": "Syrup BACANVIT",
+   "form": "Syrup",
+   "composition": "Ambroxol + guaifenesin + menthol + terbutaline"
+  },
+  {
+   "name": "Suspension BANDY-PLUS",
+   "form": "Suspension",
+   "composition": "Ivermectin 1.5mg + albendazole 200mg"
+  },
+  {
+   "name": "Tablet BACTOGARD 200mg",
+   "form": "Tablet",
+   "composition": "Cefpodoxime proxetil 200mg"
+  },
+  {
+   "name": "Drops BABYGESIC 100mg/ML",
+   "form": "Drops",
+   "composition": "Paracetamol 100mg/ml"
+  },
+  {
+   "name": "BASUGINE 100iu DISPOSABLE PEN",
+   "form": "",
+   "composition": "Insulin glargine 100iu"
+  },
+  {
+   "name": "Injection BASALOG 100iu/ML",
+   "form": "Injection",
+   "composition": "Insulin glargine 100iu/ml"
+  },
+  {
+   "name": "Syrup BAR",
+   "form": "Syrup",
+   "composition": "Ibuprofen 50mg"
+  },
+  {
+   "name": "Syrup BAPT",
+   "form": "Syrup",
+   "composition": "Anise oil + caraway oil + dill oil + fungal diastase + pepsin + yeast"
+  },
+  {
+   "name": "Syrup BAXOF",
+   "form": "Syrup",
+   "composition": "Phenylephrine 5mg/5ml + chlorpheniramine maleate 2mg/5ml + dextromethorphan hydrobromide 10mg/5ml"
+  },
+  {
+   "name": "Tablet BAZOL",
+   "form": "Tablet",
+   "composition": "Fluconazole 150mg"
+  },
+  {
+   "name": "Tablet BA 300",
+   "form": "Tablet",
+   "composition": "Ursodeoxycholic acid 300mg"
+  },
+  {
+   "name": "Syrup BABKOF",
+   "form": "Syrup",
+   "composition": "Levosalbutamol 1mg/5ml + ambroxol 30mg/5ml + guaifenesin 50mg/5ml"
+  },
+  {
+   "name": "Tablet BENGREAT 4",
+   "form": "Tablet",
+   "composition": "Benidipine 4mg"
+  },
+  {
+   "name": "Capsule BEPLEX LZ",
+   "form": "Capsule",
+   "composition": "Biotin 260mg + elemental zinc 22.5mg + folic acid 1.5mg + nicotinic acid 25mg + vitamin B1 10mg + vitamin B12 15mcg + vitamin B2 10mg + vitamin B3 75mg + vitamin B5 50mg + vitamin B6 3mg + vitamin C 150mg + vitamin E 25mg"
+  },
+  {
+   "name": "Syrup BENTAMIN-L",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 2mg + levodropropizine 30mg"
+  },
+  {
+   "name": "Syrup BENTAMIN AP",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg/5ml + chlorpheniramine 2mg/5ml + guaifenesin 50mg/5ml + menthol 1mg/5ml + phenylephrine 5mg/5ml"
+  },
+  {
+   "name": "Tablet BETNESOL FORTE",
+   "form": "Tablet",
+   "composition": "Betamethasone 1mg"
+  },
+  {
+   "name": "Tablet BENADON 40mg",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg + omeprazole 20mg"
+  },
+  {
+   "name": "Tablet BETAVERT 16mg",
+   "form": "Tablet",
+   "composition": "Betahistine 16mg"
+  },
+  {
+   "name": "Tablet BECOZYM C FORTE",
+   "form": "Tablet",
+   "composition": "Thiamine mononitrate 10mg + riboflavin 10mg + nicotinamide 50mg + pyridoxine hydrochloride 3mg + calcium pantothenate 16.3mg + cyanocobalamin 10mcg + ascorbic acid 150mg + biotin 0.15mg"
+  },
+  {
+   "name": "Solution BETADINE 1000ml",
+   "form": "Solution",
+   "composition": "Povidone-iodine 1000ml"
+  },
+  {
+   "name": "Tablet BETNESOL 1mg FORTE",
+   "form": "Tablet",
+   "composition": "Betamethasone 1mg"
+  },
+  {
+   "name": "Syrup BEVON",
+   "form": "Syrup",
+   "composition": "Multivitamin + multimineral + antioxidant"
+  },
+  {
+   "name": "Capsule BECELAC",
+   "form": "Capsule",
+   "composition": "Biotin 100mcg + cyanocobalamin 15mcg"
+  },
+  {
+   "name": "Capsule BECOSULES",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet BELATIN M",
+   "form": "Tablet",
+   "composition": "Bilastine 20mg + montelukast 10mg"
+  },
+  {
+   "name": "Tablet CALPOL 500mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 500mg"
+  },
+  {
+   "name": "Suspension CALPOL PEAD 250mg",
+   "form": "Suspension",
+   "composition": "Paracetamol 250mg"
+  },
+  {
+   "name": "Capsule CALDIKIND PLUS",
+   "form": "Capsule",
+   "composition": "Calcitriol 0.25mcg + calcium carbonate 500mg + docosahexaenoic acid 60mg + eicosapentaenoic acid (epa) 90mg + elemental boron 1.5mg + folic acid 400mcg + mecobalamin 1500mcg"
+  },
+  {
+   "name": "Tablet CAREDOT",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Suspension CALPOL PEAD 120mg",
+   "form": "Suspension",
+   "composition": "Paracetamol 120mg"
+  },
+  {
+   "name": "Capsule CALDAY D3",
+   "form": "Capsule",
+   "composition": "Cholecalciferol"
+  },
+  {
+   "name": "Capsule CARVIDON OD",
+   "form": "Capsule",
+   "composition": "Trimetazidine 60mg"
+  },
+  {
+   "name": "Tablet CALPOL 650mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Tablet CALPOL 1000mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 1000mg"
+  },
+  {
+   "name": "Tablet CALTEN D-500",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet CARDIVAS 3.125",
+   "form": "Tablet",
+   "composition": "Carvedilol 3.125mg"
+  },
+  {
+   "name": "Tablet CATASPA",
+   "form": "Tablet",
+   "composition": "Diclofenac 50mg + dicyclomine 20mg"
+  },
+  {
+   "name": "Tablet CARON XT",
+   "form": "Tablet",
+   "composition": "Ferrous ascorbate 100mg + folic acid 1.5mg + zinc 22.5mg"
+  },
+  {
+   "name": "Capsule CARVIC 25mg",
+   "form": "Capsule",
+   "composition": "Carvedilol 25mg"
+  },
+  {
+   "name": "Capsule CANDIFORCE 100",
+   "form": "Capsule",
+   "composition": "Itraconazole 100mg"
+  },
+  {
+   "name": "Capsule CANDITRAL 200mg",
+   "form": "Capsule",
+   "composition": "Itraconazole 200mg"
+  },
+  {
+   "name": "Tablet CALPOL T",
+   "form": "Tablet",
+   "composition": "Paracetamol/acetaminophen 325mg + tramadol 37.5mg"
+  },
+  {
+   "name": "Tablet CARTIPIL",
+   "form": "Tablet",
+   "composition": "Diacerein 50mg + glucosamine 750mg + methylsulfonylmethane 250mg"
+  },
+  {
+   "name": "Tablet CALMIN D3",
+   "form": "Tablet",
+   "composition": "Calcium citrate 1000mg + copper sulphate 1mg + elemental manganese 1.8mg + elemental zinc 4mg"
+  },
+  {
+   "name": "Tablet CALCIJOINT",
+   "form": "Tablet",
+   "composition": "Elemental boron 250mcg + elemental calcium 500mg + elemental copper 1mcg + elemental magnesium 40mg"
+  },
+  {
+   "name": "Tablet CALGROW-AS",
+   "form": "Tablet",
+   "composition": "Calcium aspartate anhydrous 1120mg"
+  },
+  {
+   "name": "Tablet CALIMED D3",
+   "form": "Tablet",
+   "composition": "Nebivolol 2.5mg"
+  },
+  {
+   "name": "Tablet CARCA 10mg",
+   "form": "Tablet",
+   "composition": "Carvedilol 10mg"
+  },
+  {
+   "name": "Tablet CARDACE 5mg",
+   "form": "Tablet",
+   "composition": "Ramipril 5mg"
+  },
+  {
+   "name": "Tablet CALINTA FRAC",
+   "form": "Tablet",
+   "composition": "Cissus quadrangularis extract 500mg + elemental calcium 500mg + vitamin K2-7 45mcg"
+  },
+  {
+   "name": "Syrup CALPOL 250mg",
+   "form": "Syrup",
+   "composition": "Paracetamol 250mg"
+  },
+  {
+   "name": "Tablet CADELTRO 25mg",
+   "form": "Tablet",
+   "composition": "Eltrombopag 25mg"
+  },
+  {
+   "name": "Syrup CAFOHIT 100ml",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet CARBOPHAGE G1",
+   "form": "Tablet",
+   "composition": "Glimepiride 1mg + metformin 500mg"
+  },
+  {
+   "name": "Tablet CELIN 500mg",
    "form": "Tablet",
    "composition": "Vitamin C 500mg"
   },
   {
-   "name": "Tablet MONTAIR LC",
+   "name": "Tablet DAZIT",
    "form": "Tablet",
-   "composition": "Montelukast 10mg + Levocetirizine 5mg"
+   "composition": "Desloratadine 5mg"
   },
   {
-   "name": "Tablet METROGYL 400",
-   "form": "Tablet",
-   "composition": "Metronidazole 400mg"
+   "name": "Syrup DASLIN NF",
+   "form": "Syrup",
+   "composition": "Ambroxol 30mg /5ml + guaifenesin 50mg /5ml + loratadine 5mg /5ml"
   },
   {
-   "name": "Tablet NEUROBION FORTE",
-   "form": "Tablet",
-   "composition": "Vitamin B complex"
+   "name": "Sachet DAROLAC FORTE 2g",
+   "form": "Sachet",
+   "composition": "Lactobacillus 200mg"
   },
   {
-   "name": "Tablet OFLOX 200",
+   "name": "Tablet DAPANORM TRIO STRIP OF 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPANORM",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Tablet DAFLON 500mg",
+   "form": "Tablet",
+   "composition": "Micronized flavonoid fraction 500mg"
+  },
+  {
+   "name": "Tablet DAPLO M 10mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg"
+  },
+  {
+   "name": "Tablet DAPATURN SM",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Capsule DABIGO 110mg",
+   "form": "Capsule",
+   "composition": "Dabigatran etexilate 110mg"
+  },
+  {
+   "name": "Tablet DAPAONE 10mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Tablet DAJIO 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Syrup DALACIN C",
+   "form": "Syrup",
+   "composition": "Clindamycin 75mg"
+  },
+  {
+   "name": "Tablet DAPARYL 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Tablet DAPACARE 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Tablet DAPAFORD 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Tablet DAPAHENZ 10",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg"
+  },
+  {
+   "name": "Syrup DASLIN CD 100ml",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 4mg + codeine phosphate 10mg /5ml"
+  },
+  {
+   "name": "Tablet DAPARYL L 5/10mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + linagliptin 5mg"
+  },
+  {
+   "name": "Tablet DAPAHENZ SM 500mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPAMAC TRIO 1000mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 1000mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPANORM TRIO FORTE",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 1000mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPLO SM 10/100/500",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPATURN S 5mg/100mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 5mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DAPLO SM 10/100/1000",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 1000mg + sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet DABUR HONITUS DAY AND NIGHT",
+   "form": "Tablet",
+   "composition": "Ayurvedic -"
+  },
+  {
+   "name": "Tablet DAPAHENZ-SM 10mg/1000mg/100mg",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 1000mg + sitagliptin 100mg"
+  },
+  {
+   "name": "DAPANORM M 10/500mg",
+   "form": "",
+   "composition": "Dapagliflozin 10mg + metformin 500mg"
+  },
+  {
+   "name": "DAPANORM 10mg",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "DAPANORM M 10/1000mg",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Gel DAC",
+   "form": "Gel",
+   "composition": "Diclofenac (na)"
+  },
+  {
+   "name": "Capsule EASY 100mg/200mg",
+   "form": "Capsule",
+   "composition": "Clindamycin 100mg + clotrimazole 200mg"
+  },
+  {
+   "name": "Syrup EASE",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg + simethicone 20mg"
+  },
+  {
+   "name": "Syrup EATS",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Powder EASUM",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Suspension EASYL",
+   "form": "Suspension",
+   "composition": "Milk of magnesia 11.25ml + liquid paraffin 3.75ml"
+  },
+  {
+   "name": "Syrup EASCOF",
+   "form": "Syrup",
+   "composition": "Bromhexine na, salbutamol na, guaifenesin na"
+  },
+  {
+   "name": "Tablet EASYGO",
+   "form": "Tablet",
+   "composition": "Prucalopride 2mg"
+  },
+  {
+   "name": "Tablet EATCAL",
+   "form": "Tablet",
+   "composition": "Calcium carbonate + cholecalciferol vit d3"
+  },
+  {
+   "name": "Syrup EATFUL",
+   "form": "Syrup",
+   "composition": "Cyproheptadine 2mg + tricholine citrate 275mg"
+  },
+  {
+   "name": "Tablet EARLTAC",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg"
+  },
+  {
+   "name": "Tablet EASE-NP",
+   "form": "Tablet",
+   "composition": "Nimesulide 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet EASE-TH",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + thiocolchicoside 4mg"
+  },
+  {
+   "name": "Syrup EASECOF",
+   "form": "Syrup",
+   "composition": "Phenylephrine 5mg + chlorpheniramine maleate 2mg + dextromethorphan hydrobromide 10mg"
+  },
+  {
+   "name": "Tablet EASYLAX",
+   "form": "Tablet",
+   "composition": "Liquid paraffin 3.75mg + magnesium hydroxide 11.25 mhg"
+  },
+  {
+   "name": "Tablet EATCURE",
+   "form": "Tablet",
+   "composition": "Pancreatin 192mg + bile constituents 25mg + simethicone 40mg"
+  },
+  {
+   "name": "Tablet EAUFLEX",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet EAZMUNE",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup EAZYCID",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg + simethicone 20mg"
+  },
+  {
+   "name": "Capsule EACHRAPY",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet EACNAC P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 500mg"
+  },
+  {
+   "name": "Syrup EARL-VIT",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet EASENECT",
+   "form": "Tablet",
+   "composition": "Flupenthixol 0.5mg + melitracen 10mg"
+  },
+  {
+   "name": "Syrup EASY 5mg",
+   "form": "Syrup",
+   "composition": "Sodium picosulfate 5mg"
+  },
+  {
+   "name": "Syrup EASYCOLD",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine maleate 2mg/5ml + paracetamol 250mg/5ml + phenylephrine 5mg/5ml"
+  },
+  {
+   "name": "Sachet EASYNISE",
+   "form": "Sachet",
+   "composition": "Nimesulide 100mg"
+  },
+  {
+   "name": "Syrup EASYPLEX",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet EAZYPALM",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup EASID MPS",
+   "form": "Syrup",
+   "composition": "Aluminium hydroxide 250mg + magnesium 250mg + simethicone 20mg"
+  },
+  {
+   "name": "Syrup EASKOF-LA",
+   "form": "Syrup",
+   "composition": "Ambroxol 30mg + levosalbutamol 1mg + guaifenesin 50mg"
+  },
+  {
+   "name": "Capsule EECID",
+   "form": "Capsule",
+   "composition": "Omeprazole 20mg"
+  },
+  {
+   "name": "Tablet FAMTAC 40mg",
+   "form": "Tablet",
+   "composition": "Famotidine 40mg"
+  },
+  {
+   "name": "Tablet FARONEM 200mg",
+   "form": "Tablet",
+   "composition": "Faropenem 200mg"
+  },
+  {
+   "name": "Gel FACECLIN",
+   "form": "Gel",
+   "composition": "Clindamycin 1% w/w + nicotinamide 4% w/w"
+  },
+  {
+   "name": "Syrup FATE",
+   "form": "Syrup",
+   "composition": "Sucralfate 1000mg/10ml"
+  },
+  {
+   "name": "Tablet FA XT",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Capsule FANTY",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FARAM",
+   "form": "Tablet",
+   "composition": "Faropenem 200mg"
+  },
+  {
+   "name": "Syrup FATUZ",
+   "form": "Syrup",
+   "composition": "Cyproheptadine 2mg + tricholine citrate 275mg + sorbitol 3.575g"
+  },
+  {
+   "name": "Tablet FAX A",
+   "form": "Tablet",
+   "composition": "Alprazolam (na) + fluoxetine (na)"
+  },
+  {
+   "name": "Tablet FA 5mg",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FAA 20",
+   "form": "Tablet",
+   "composition": "Iron 30mg + zinc 10mg + folic acid 1.5mg + vitamin B12 15mcg"
+  },
+  {
+   "name": "Tablet FAB 12",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FAB-LM",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg + montelukast 10mg"
+  },
+  {
+   "name": "Tablet FABCAL",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FABCUT",
+   "form": "Tablet",
+   "composition": "Ayurvedic -"
+  },
+  {
+   "name": "Syrup FABFER",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FEXOLIFE 120mg",
+   "form": "Tablet",
+   "composition": "Fexofenadine 120mg"
+  },
+  {
+   "name": "Syrup FERRADOL",
+   "form": "Syrup",
+   "composition": "Cholecalciferol 62.5mcg + elemental calcium 80mg + elemental iron 32mg + elemental zinc 5mg + vitamin A 27.5mg + vitamin B1 22mg + vitamin B3 224mg"
+  },
+  {
+   "name": "Tablet FEBUHELP 40mg",
+   "form": "Tablet",
+   "composition": "Febuxostat 40mg"
+  },
+  {
+   "name": "Tablet FEXAGON PLUS",
+   "form": "Tablet",
+   "composition": "Fexofenadine 60mg + paracetamol 325mg + phenylephrine 10mg"
+  },
+  {
+   "name": "Tablet FERRONOMIC PLUS",
+   "form": "Tablet",
+   "composition": "Disodium guanosine 5 monophosphate 5mg + elemental iron 30mg + folic acid 0.2mg + lactoferrin 50mg"
+  },
+  {
+   "name": "Tablet FEXOTRUST 180mg",
+   "form": "Tablet",
+   "composition": "Fexofenadine 180mg"
+  },
+  {
+   "name": "Tablet FEXAIR M 10mg/120mg",
+   "form": "Tablet",
+   "composition": "Fexofenadine 120mg + montelukast 10mg"
+  },
+  {
+   "name": "Tablet FEPANIL",
+   "form": "Tablet",
+   "composition": "Paracetamol 500mg"
+  },
+  {
+   "name": "Tablet FESTAL N",
+   "form": "Tablet",
+   "composition": "Pancreatin 212.5mg"
+  },
+  {
+   "name": "Tablet FEBREX PLUS",
+   "form": "Tablet",
+   "composition": "Chlorpheniramine maleate 2mg + paracetamol 500mg + phenylephrine 10mg"
+  },
+  {
+   "name": "Tablet FERISOME",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet FEBUTAZ 40",
+   "form": "Tablet",
+   "composition": "Febuxostat 40mg"
+  },
+  {
+   "name": "Tablet FERTISURE M",
+   "form": "Tablet",
+   "composition": "Astaxanthin 8mg + coenzyme q10 50mg + elemental zinc 5mg + levocarnitine 340mg + lycopene 2.5mg"
+  },
+  {
+   "name": "Tablet FEBUCIP 40mg",
+   "form": "Tablet",
+   "composition": "Febuxostat 40mg"
+  },
+  {
+   "name": "Syrup GAVISCON",
+   "form": "Syrup",
+   "composition": "Calcium carbonate 80mg + sodium alginate 250mg + sodium bicarbonate 133.5mg"
+  },
+  {
+   "name": "Capsule GANATON OD 150mg",
+   "form": "Capsule",
+   "composition": "Itopride 150mg"
+  },
+  {
+   "name": "Tablet GABATOR NT 200",
+   "form": "Tablet",
+   "composition": "Gabapentin 200mg + nortriptyline 10mg"
+  },
+  {
+   "name": "Tablet GANATON",
+   "form": "Tablet",
+   "composition": "Itopride 50mg"
+  },
+  {
+   "name": "Syrup GASTRACID 200ml",
+   "form": "Syrup",
+   "composition": "Calcium carbonate 400mg + magnesium hydroxide 120mg + simethicone 5mg"
+  },
+  {
+   "name": "Capsule GABAPIN 300",
+   "form": "Capsule",
+   "composition": "Gabapentin 300mg"
+  },
+  {
+   "name": "Suspension GAVIRAFT",
+   "form": "Suspension",
+   "composition": "Alginic acid 250mg + calcium carbonate 80mg + sodium bicarbonate 133.50mg"
+  },
+  {
+   "name": "Tablet GASTROPAN 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet GABAFIX NT",
+   "form": "Tablet",
+   "composition": "Methylcobalamin 1500mcg + nortriptyline 10mg + pregabalin 75mg"
+  },
+  {
+   "name": "Tablet GABAPIN NT",
+   "form": "Tablet",
+   "composition": "Gabapentin 400mg + nortriptyline 10mg"
+  },
+  {
+   "name": "Tablet GATE 200mg",
+   "form": "Tablet",
+   "composition": "Gatifloxacin 200mg"
+  },
+  {
+   "name": "Tablet GABAPIN 100",
+   "form": "Tablet",
+   "composition": "Gabapentin 100mg"
+  },
+  {
+   "name": "Tablet GALVUS 50mg",
+   "form": "Tablet",
+   "composition": "Vildagliptin 50mg"
+  },
+  {
+   "name": "Tablet GABAPIN NT 300mg",
+   "form": "Tablet",
+   "composition": "Gabapentin 300mg + nortriptyline 10mg"
+  },
+  {
+   "name": "Tablet GABANEURON NT 100",
+   "form": "Tablet",
+   "composition": "Gabapentin 100mg + nortriptyline 10mg"
+  },
+  {
+   "name": "Tablet GABANYL 300mg/500mg",
+   "form": "Tablet",
+   "composition": "Gabapentin 300mg, methylcobalamin 500mg"
+  },
+  {
+   "name": "Tablet GABAPRATE NT 100mg/10mg",
+   "form": "Tablet",
+   "composition": "Gabapentin 100mg + nortriptyline 10mg"
+  },
+  {
+   "name": "Eye drops GANFORT",
+   "form": "Eye drops",
+   "composition": "Bimatoprost 0.3mg/ml + timolol 5mg/ml"
+  },
+  {
+   "name": "Eye drops GATIQUIN P 0.3% W/V/1% W/V",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin 0.3% w/v, prednisolone 1% w/v"
+  },
+  {
+   "name": "Eye drops GATILOX 0.3%",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin 0.3 %"
+  },
+  {
+   "name": "Eye drops GATIQUIN 0.3% W/V",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin topical 0.3% w/v"
+  },
+  {
+   "name": "Ointment GATIQUIN 0.3% EYE",
+   "form": "Ointment",
+   "composition": "Gatifloxacin topical 0.3% w/v"
+  },
+  {
+   "name": "Ointment GANCIGEL 1.5mg EYE",
+   "form": "Ointment",
+   "composition": "Ganciclovir topical 1.5mg"
+  },
+  {
+   "name": "Eye drops GATIKIND 0.3%",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin topical 0.3% w/v"
+  },
+  {
+   "name": "Eye drops GATE P 3mg/10mg",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin topical 3mg, prednisolone 10mg"
+  },
+  {
+   "name": "Eye drops GATIQUIN HS 0.5%",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin 0.50%"
+  },
+  {
+   "name": "Eye drops GATICON-F",
+   "form": "Eye drops",
+   "composition": "Flurbiprofen 0.03% w/v + gatifloxacin 0.3% w/v"
+  },
+  {
+   "name": "GATILOX HS",
+   "form": "",
+   "composition": "Gatifloxacin 0.5% e/d"
+  },
+  {
+   "name": "Drops GASTICA 15ml",
+   "form": "Drops",
+   "composition": "Simethicone 40mg /ml"
+  },
+  {
+   "name": "Eye drops GATE PD 3mg/10mg",
+   "form": "Eye drops",
+   "composition": "Gatifloxacin topical 3mg, prednisolone 10mg"
+  },
+  {
+   "name": "Capsule HARTY D",
+   "form": "Capsule",
+   "composition": "Cholecalciferol 1000iu + chromium picolinate 200mcg + docosahexaenoic acid 60mg + eicosapentaenoic acid (epa) 90mg + elemental selenium 200mcg + elemental zinc 20mg + grape seed extract 50mg"
+  },
+  {
+   "name": "Tablet HAPIGUT 550",
+   "form": "Tablet",
+   "composition": "Rifaximin 550mg"
+  },
+  {
+   "name": "Cream HALOX",
+   "form": "Cream",
+   "composition": "Halobetasol 0.05% w/w"
+  },
+  {
+   "name": "Ointment HALOVATE 0.05%",
+   "form": "Ointment",
+   "composition": "Halobetasol (topical) 0.05%"
+  },
+  {
+   "name": "Tablet Haloperidol 5mg",
+   "form": "Tablet",
+   "composition": "Haloperidol 5mg"
+  },
+  {
+   "name": "Syrup HAAS",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet HADDI",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet HALLS",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Capsule HAPID",
+   "form": "Capsule",
+   "composition": "Aflapin 100mg + undenatured type 2 collagen peptide 40mg"
+  },
+  {
+   "name": "Tablet HAPPI",
+   "form": "Tablet",
+   "composition": "Rabeprazole 10mg"
+  },
+  {
+   "name": "Syrup HARRY",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Capsule HARTY",
+   "form": "Capsule",
+   "composition": "Docosahexaenoic acid 60mg + eicosapentaenoic acid (epa) 90mg + elemental chromium 200mcg + grape seed extract 50g"
+  },
+  {
+   "name": "Tablet HARUE",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet HAV 9",
+   "form": "Tablet",
+   "composition": "Methylcobalamin 1500mcg + l-methylfolate calcium 1mg + pyridoxal-5-phosphate 0.5mg"
+  },
+  {
+   "name": "Tablet HADJOD",
+   "form": "Tablet",
+   "composition": "Ayurvedic -"
+  },
+  {
+   "name": "Capsule HAEMAX",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Syrup HAEMOL",
+   "form": "Syrup",
+   "composition": "Iron + folic acid + methylcobalamin + zinc"
+  },
+  {
+   "name": "Tablet HAEMOM",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Solution HAGAIN",
+   "form": "Solution",
+   "composition": "Minoxidil 5% w/v"
+  },
+  {
+   "name": "Tablet HAIR X",
+   "form": "Tablet",
+   "composition": "Beta-carotene 10mg + biotin 30mcg + dibasic calcium phosphate 135mg + elemental iron 15mg"
+  },
+  {
+   "name": "Syrup HAPENZ",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet HARACT",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup HATRIC",
+   "form": "Syrup",
+   "composition": "Levocetirizine 2.5mg/5ml"
+  },
+  {
+   "name": "Tablet HAVGLO",
+   "form": "Tablet",
+   "composition": "Alpha lipoic acid 50mg + glutathione 500mg + grape seed extract 50mg + vitamin C 100mg + vitamin E 10mg"
+  },
+  {
+   "name": "Syrup HAVMOR",
+   "form": "Syrup",
+   "composition": "Cyproheptadine -"
+  },
+  {
+   "name": "Syrup HAYXIL",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + guaifenesin 50mg + menthol 1mg + terbutaline 1.25mg"
+  },
+  {
+   "name": "Syrup HAZMIN",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg/5ml + simethicone 20mg/5ml"
+  },
+  {
+   "name": "Tablet HETRAZAN 100",
+   "form": "Tablet",
+   "composition": "Diethylcarbamazine 100mg"
+  },
+  {
+   "name": "Syrup HEALTH OK",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Sachet HEALTH OK 5g",
+   "form": "Sachet",
+   "composition": "Caffeine 50mg + elemental zinc 10mg + folic acid 0.2mg + ginseng 100mg + inositol 50mg + levocarnitine 250mg + mecobalamin 0.1mg + taurine 500mg + vitamin B3 20mg + vitamin B6 1.5mg /5g"
+  },
+  {
+   "name": "IAZ",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IAMTOP",
+   "form": "Tablet",
+   "composition": "Topiramate 2.5mg"
+  },
+  {
+   "name": "Powder IAFA AF-7",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IATRO COLD",
+   "form": "Tablet",
+   "composition": "Itraconazole 100mg"
+  },
+  {
+   "name": "Tablet IATRO 100mg",
+   "form": "Tablet",
+   "composition": "Itraconazole 100mg"
+  },
+  {
+   "name": "Capsule IAFA AMLA VEG",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IATROCORT 6mg",
+   "form": "Tablet",
+   "composition": "Deflazacort 6mg"
+  },
+  {
+   "name": "Capsule IAFA DURVA VEG",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule IATROMOX 250mg",
+   "form": "Capsule",
+   "composition": "Amoxycillin 250mg"
+  },
+  {
+   "name": "Capsule IATROMOX 500mg",
+   "form": "Capsule",
+   "composition": "Amoxycillin 500mg"
+  },
+  {
+   "name": "Tablet IATROPOD 200mg",
+   "form": "Tablet",
+   "composition": "Cefpodoxime proxetil 200mg"
+  },
+  {
+   "name": "Tablet IAFA SKIN DETOX",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Powder IAFA BHOOMI AMLA",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Capsule IAFA CHANGERI VEG",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule IAFA INSUNORM VEG",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Syrup IATROCEF 50mg DRY",
+   "form": "Syrup",
+   "composition": "Cefixime 50mg"
+  },
+  {
+   "name": "Capsule IACNE 10mg SOFTGEL",
+   "form": "Capsule",
+   "composition": "Isotretinoin 10mg"
+  },
+  {
+   "name": "Powder IAFA SHIRISH CHHAL",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IATROMOX KID 250mg",
+   "form": "Tablet",
+   "composition": "Amoxycillin 250mg"
+  },
+  {
+   "name": "Powder IAYUR AMLA EXTRACT",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Powder IAYUR TULSI EXTRACT",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Capsule IAFA BHOOMI AMLA VEG",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IAFA GANDHAK RASAYAN",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup IAFA TRIPHALA SWARAS",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Powder IAYUR GARLIC EXTRACT",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IAFA KAISHORE GUGGULU",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IAFA SHWASKUTHAR RASA",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet IAFA SINHANAD GUGGULU",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Powder IAYUR MORINGA EXTRACT",
+   "form": "Powder",
+   "composition": ""
+  },
+  {
+   "name": "Syrup IENPTAM",
+   "form": "Syrup",
+   "composition": "Piracetam 500mg"
+  },
+  {
+   "name": "Tablet JALRA 100mg",
+   "form": "Tablet",
+   "composition": "Vildagliptin 100mg"
+  },
+  {
+   "name": "Tablet JARDIANCE 25mg",
+   "form": "Tablet",
+   "composition": "Empagliflozin 25mg"
+  },
+  {
+   "name": "Tablet JALRA M 50 / 500mg 10'S",
+   "form": "Tablet",
+   "composition": "Metformin 500mg + vildagliptin 50mg"
+  },
+  {
+   "name": "Tablet JALRA TRIO",
+   "form": "Tablet",
+   "composition": "Dapagliflozin 10mg + metformin 500mg + vildagliptin 100mg"
+  },
+  {
+   "name": "Tablet JALRA M 50mg/500mg",
+   "form": "Tablet",
+   "composition": "Metformin 500mg + vildagliptin 50mg"
+  },
+  {
+   "name": "Tablet JALRA",
+   "form": "Tablet",
+   "composition": "Vildagliptin 50mg"
+  },
+  {
+   "name": "Tablet JANUVIA 100mg",
+   "form": "Tablet",
+   "composition": "Sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet JARDIANCE 10mg",
+   "form": "Tablet",
+   "composition": "Empagliflozin 10mg"
+  },
+  {
+   "name": "JALRA DP 10/100mg",
+   "form": "",
+   "composition": "Dapagliflozin 10mg + vildagliptin 100mg"
+  },
+  {
+   "name": "JALRA OD",
+   "form": "",
+   "composition": "Vildagliptin 100mg"
+  },
+  {
+   "name": "Syrup JACOF",
+   "form": "Syrup",
+   "composition": "Terbutaline (na) + ambroxol (na)"
+  },
+  {
+   "name": "Syrup JASMO",
+   "form": "Syrup",
+   "composition": "Ammonium chloride 50mg + bromhexine 4mg + dextromethorphan 5mg"
+  },
+  {
+   "name": "Tablet JAC-UP",
+   "form": "Tablet",
+   "composition": "Glucosamine 750mg + diacerein 50mg + methyl sulfonyl methane 250mg"
+  },
+  {
+   "name": "Tablet JACK-T",
+   "form": "Tablet",
+   "composition": "Tofacitinib 5mg"
+  },
+  {
+   "name": "Tablet JACOLD",
+   "form": "Tablet",
+   "composition": "Caffeine 30mg + chlorpheniramine maleate 2mg + paracetamol 325mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet JAICAL",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet JAKBIC",
+   "form": "Tablet",
+   "composition": "Tofacitinib 5mg"
+  },
+  {
+   "name": "Syrup JAKFER",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet JAKNAT",
+   "form": "Tablet",
+   "composition": "Tofacitinib citrate 5mg"
+  },
+  {
+   "name": "Syrup JAKOFF",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + guaifenesin 50mg + menthol 1mg + terbutaline 1.25mg"
+  },
+  {
+   "name": "Syrup JAKOLD",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine maleate 1mg + paracetamol 125mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Capsule JAKVIT",
+   "form": "Capsule",
+   "composition": "Benfotiamine 1.5mg + biotin 100mcg + calcium ascorbate 45mg + choline 20mg + citrus bioflavonoids 20mg"
+  },
+  {
+   "name": "Syrup JALDOS",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine maleate 2mg/5ml + phenylephrine 5mg/5ml"
+  },
+  {
+   "name": "Syrup JANCID",
+   "form": "Syrup",
+   "composition": "Aluminium hydroxide 250mg/5ml + simethicone 50mg/5ml + milk of magnesia 250mg/5ml"
+  },
+  {
+   "name": "Syrup JANVIT",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Syrup JAPTOX",
+   "form": "Syrup",
+   "composition": "Bromhexine 4mg + guaifenesin 50mg + menthol 2.5mg + terbutaline 1.25mg"
+  },
+  {
+   "name": "Capsule JARDOM",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet JETTA 12mg",
+   "form": "Tablet",
+   "composition": "Ivermectin 12mg"
+  },
+  {
+   "name": "Injection JENVAC 0.025mcg/5.0mcg",
+   "form": "Injection",
+   "composition": "Inactivated japanese encephalitis virus protein 0.025mcg, thiomersal 5.0mcg"
+  },
+  {
+   "name": "Tablet JEST",
+   "form": "Tablet",
+   "composition": "Caffeine 30mg + chlorpheniramine maleate 2mg + paracetamol 500mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet KABVIE 20",
+   "form": "Tablet",
+   "composition": "Vonoprazan 20mg"
+  },
+  {
+   "name": "Capsule KARVOL PLUS",
+   "form": "Capsule",
+   "composition": "Camphor 25mg + chlorothymol 5mg + eucalyptus oil 125mg + menthol 55mg + terpineol 120mg"
+  },
+  {
+   "name": "KAISHORE GUGGUL",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Tablet KAP",
+   "form": "Tablet",
+   "composition": "Cetirizine 5mg + paracetamol 500mg + pseudoephedrine 60mg"
+  },
+  {
+   "name": "Tablet KABU",
+   "form": "Tablet",
+   "composition": "Phenylpropanolamine 25mg + chlorpheniramine maleate 2mg + guaifenesin 100mg + paracetamol 450mg + bromhexine 8mg"
+  },
+  {
+   "name": "Tablet KAMI",
+   "form": "Tablet",
+   "composition": "Etizolam 0.5mg + escitalopram oxalate 10mg"
+  },
+  {
+   "name": "Syrup KAFAM",
+   "form": "Syrup",
+   "composition": "Bromhexine 4mg/5ml + guaifenesin 50mg/5ml + menthol 1mg/5ml + terbutaline 1.25mg/5ml"
+  },
+  {
+   "name": "Tablet KAFEX",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup KAFGO",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Syrup KAFNO",
+   "form": "Syrup",
+   "composition": "Terbutaline 1.25mg + ambroxol 15mg + guaifenesin 50mg + flavoured mentholated base 2.5mg"
+  },
+  {
+   "name": "Tablet KALEN",
+   "form": "Tablet",
+   "composition": "Calcitriol 0.25mcg + elemental calcium 200mg"
+  },
+  {
+   "name": "Capsule KALME",
+   "form": "Capsule",
+   "composition": "Calcitriol 0.25mcg + calcium citrate 750mg + elemental zinc 7.5mg + magnesium hydroxide 100mg"
+  },
+  {
+   "name": "Capsule KALVO",
+   "form": "Capsule",
+   "composition": "Calcitriol 0.25mcg + calcium carbonate 500mg + docosahexaenoic acid 60mg + eicosapentaenoic acid (epa) 90mg + elemental boron 1.5mg + folic acid 400mcg + methylcobalamin 1500mcg"
+  },
+  {
+   "name": "Tablet KALZA",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet KANDY",
+   "form": "Tablet",
+   "composition": "Calcium 1250mg + cholecalciferol 250iu"
+  },
+  {
+   "name": "Tablet KAROT",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup KAYAM",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Tablet KACIUM",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup KACY M",
+   "form": "Syrup",
+   "composition": "Levocetirizine + montelukast"
+  },
+  {
+   "name": "Syrup KAFBAN",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + guaifenesin 50mg + menthol 1mg + terbutaline 1.5mg"
+  },
+  {
+   "name": "Syrup KAIGEL",
+   "form": "Syrup",
+   "composition": "Magaldrate 400mg + simethicone 20mg + oxetacaine 10mg"
+  },
+  {
+   "name": "Syrup KAISYP",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg/5ml + guaifenesin 50mg/5ml + menthol 2.5mg/5ml + terbutaline 1.25mg/5ml"
+  },
+  {
+   "name": "Capsule KAL-CZ",
+   "form": "Capsule",
+   "composition": "Calcium citrate 500mg + elemental magnesium 50mg + elemental zinc 7.5mg + vitamin D3 2000iu"
+  },
+  {
+   "name": "Sachet KAL4ME",
+   "form": "Sachet",
+   "composition": "Cholecalciferol vitamin D3 60000iu"
+  },
+  {
+   "name": "Tablet KALD 3",
+   "form": "Tablet",
+   "composition": "Calcium carbonate + cholecalciferol vit d3"
+  },
+  {
+   "name": "Syrup KALLIT",
+   "form": "Syrup",
+   "composition": "Disodium hydrogen citrate 1.38g"
+  },
+  {
+   "name": "Tablet KALSID",
+   "form": "Tablet",
+   "composition": "Calcium carbonate 1250mg + vitamin D3 2000iu + methylcobalamin 1500mcg + l-methyl folate calcium 1mg + pyridoxal-5-phosphate 20mg"
+  },
+  {
+   "name": "Tablet KAMONT",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg + montelukast 10mg"
+  },
+  {
+   "name": "Syrup KESOL",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Syrup KEFLOR 125mg 30ml",
+   "form": "Syrup",
+   "composition": "Cefaclor 125mg"
+  },
+  {
+   "name": "Tablet LASILACTONE",
+   "form": "Tablet",
+   "composition": "Furosemide 20mg, spironolactone 50mg"
+  },
+  {
+   "name": "Tablet LAZ 500mg",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Syrup LACTIHEP",
+   "form": "Syrup",
+   "composition": "Lactitol monohydrate 66.67 %"
+  },
+  {
+   "name": "Tablet LABETAMAC",
+   "form": "Tablet",
+   "composition": "Labetalol 100mg"
+  },
+  {
+   "name": "Tablet LACRIGARD",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet LACTOVIT PLUS",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet LANOL ER 650mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Syrup LACTOVIT DS DRY",
+   "form": "Syrup",
+   "composition": "Cyanocobalamin 2mcg + folic acid 100mcg + lactobacillus 40 million spores + vitamin B1 1.5mg + vitamin B2 1.5mg + vitamin B3 50mg + zinc sulphate 13.75mg"
+  },
+  {
+   "name": "Tablet LANOL ER",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Tablet LASMA LC KID",
+   "form": "Tablet",
+   "composition": "Levocetirizine 2.5mg + montelukast 4mg"
+  },
+  {
+   "name": "Syrup LACTIHEP PLUS",
+   "form": "Syrup",
+   "composition": "Liquid paraffin 1.25ml + magnesium hydroxide 3.75ml + sodium picosulfate 3.33mg"
+  },
+  {
+   "name": "Tablet LAMETEC 100 DT",
+   "form": "Tablet",
+   "composition": "Lamotrigine 100mg"
+  },
+  {
+   "name": "Tablet LANOXIN 0.25mg",
+   "form": "Tablet",
+   "composition": "Digoxin 0.25mg"
+  },
+  {
+   "name": "Suspension LASMA LC KID 60ml",
+   "form": "Suspension",
+   "composition": "Levocetirizine 2.5mg/5ml + montelukast 4mg/5ml"
+  },
+  {
+   "name": "Tablet LASIX",
+   "form": "Tablet",
+   "composition": "Furosemide 40mg"
+  },
+  {
+   "name": "Tablet LAVETA A",
+   "form": "Tablet",
+   "composition": "Ambroxol 75mg + levocetirizine 5mg"
+  },
+  {
+   "name": "Tablet LARIAGO DS",
+   "form": "Tablet",
+   "composition": "Chloroquine 500mg"
+  },
+  {
+   "name": "Tablet LAMIVIR 150mg",
+   "form": "Tablet",
+   "composition": "Lamivudine 150mg"
+  },
+  {
+   "name": "Syrup LACTIHEP 200ml",
+   "form": "Syrup",
+   "composition": "Lactitol monohydrate 66.67mg"
+  },
+  {
+   "name": "Tablet LASILACTONE 20",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Syrup LACTIFIBER 180ml",
+   "form": "Syrup",
+   "composition": "Lactitol monohydrate 10g /15ml"
+  },
+  {
+   "name": "Tablet LAMITOR OD 200mg",
+   "form": "Tablet",
+   "composition": "Lamotrigine 200mg"
+  },
+  {
+   "name": "Tablet LANZOL JUNIOR 15",
+   "form": "Tablet",
+   "composition": "Lansoprazole 15mg"
+  },
+  {
+   "name": "LACRIGEL OCULAR LUBRICANT",
+   "form": "",
+   "composition": "Hydroxypropylmethylcellulose 2% w/v"
+  },
+  {
+   "name": "Gel LACRYL PF 2%W/V EYE",
+   "form": "Gel",
+   "composition": "Hydroxypropylmethylcellulose 2% w/v"
+  },
+  {
+   "name": "Eye drops LATOPROST RT BKC FREE",
+   "form": "Eye drops",
+   "composition": "Latanoprost 0.005% w/v"
+  },
+  {
+   "name": "Gel LACRYL 2% EYE",
+   "form": "Gel",
+   "composition": "Hydroxypropylmethylcellulose 2%"
+  },
+  {
+   "name": "Eye drops LATAPROST RT",
+   "form": "Eye drops",
+   "composition": "Latanoprost 0.005%"
+  },
+  {
+   "name": "Gel LACRYL PF EYE",
+   "form": "Gel",
+   "composition": "Hydroxypropylmethylcellulose 2% w/w"
+  },
+  {
+   "name": "LACRIGEL OINTMENT 5g",
+   "form": "",
+   "composition": "Potassium chloride 0.075 % w/w + sodium chloride 0.49 % w/w"
+  },
+  {
+   "name": "Tablet MACUGOLD PLUS",
+   "form": "Tablet",
+   "composition": "Astaxanthin 2mg + lutein 10mg + melatonin 3mg + n-acetylcysteine 20mg"
+  },
+  {
+   "name": "Tablet MACUGOLD PLUS 3mg",
+   "form": "Tablet",
+   "composition": "Melatonin 3mg"
+  },
+  {
+   "name": "Capsule MAC RD",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg, rabeprazole 20mg"
+  },
+  {
+   "name": "Suspension MACBATE",
+   "form": "Suspension",
+   "composition": "Magaldrate 540mg + oxetacaine 10mg + simethicone 50mg"
+  },
+  {
+   "name": "Capsule MACUSHIELD",
+   "form": "Capsule",
+   "composition": "Astaxanthin 4mg + bilberry extract 40mg + lutein 10mg + pine bark extract 25mg + zeaxanthin 2mg"
+  },
+  {
+   "name": "Tablet MAHAFLOX 400mg",
+   "form": "Tablet",
+   "composition": "Moxifloxacin 400mg"
+  },
+  {
+   "name": "Suspension MAHACORT DZ 30ml",
+   "form": "Suspension",
+   "composition": "Deflazacort 6mg /5ml"
+  },
+  {
+   "name": "Tablet MAQVUE",
+   "form": "Tablet",
+   "composition": "Maquibright 30mg"
+  },
+  {
+   "name": "Suspension MAC OS 100ml",
+   "form": "Suspension",
+   "composition": "Oxethazaine 10mg + sucralfate 1g"
+  },
+  {
+   "name": "Lozenge MAGNATUSS DX",
+   "form": "Lozenge",
+   "composition": ""
+  },
+  {
+   "name": "Suspension MAC MPS",
+   "form": "Suspension",
+   "composition": "Aluminium hydroxide 250mg + dimethicone 50mg + magnesium hydroxide 250mg + sorbitol 1.25mg"
+  },
+  {
+   "name": "Suspension MACRALFATE O 1000mg/20mg",
+   "form": "Suspension",
+   "composition": "Oxetacaine 20mg + sucralfate 1000mg"
+  },
+  {
+   "name": "Syrup MACBERY",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + chlorpheniramine 2mg + dextromethorphan 10mg + menthol 1.5mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Capsule MACUSAFF",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet MATIZ PLUS",
+   "form": "Tablet",
+   "composition": "Chlordiazepoxide 5mg + mebeverine 135mg"
+  },
+  {
+   "name": "Tablet MASTOWELL M",
+   "form": "Tablet",
+   "composition": "Bilastine 20mg + montelukast 10mg"
+  },
+  {
+   "name": "Capsule MATILDA FORTE",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Syrup MACBERY PD 60ml",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + guaifenesin 50mg + levosalbutamol 0.5mg /5ml"
+  },
+  {
+   "name": "Tablet MAXCEF CV 250mg",
+   "form": "Tablet",
+   "composition": "Cefuroxime 125mg + clavulanic acid 250mg"
+  },
+  {
+   "name": "Capsule MACUCHEK",
+   "form": "Capsule",
+   "composition": "Beta-carotene 6000iu + elemental copper 2mg + elemental zinc 40mg + l-glutamic acid 5mg"
+  },
+  {
+   "name": "Tablet MAX D3 60K",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet MAXSTINE M",
+   "form": "Tablet",
+   "composition": "Bilastine 20mg + montelukast 10mg"
+  },
+  {
+   "name": "Capsule MAKECAL PRO",
+   "form": "Capsule",
+   "composition": "Calcitriol 0.25mcg + calcium carbonate 500mg + docosahexaenoic acid 120mg + eicosapentaenoic acid (epa) 180mg + elemental boron 1.5mg + folic acid 400mcg + methylcobalamin 1500mcg"
+  },
+  {
+   "name": "Capsule MAXGALIN 75",
+   "form": "Capsule",
+   "composition": "Pregabalin 75mg"
+  },
+  {
+   "name": "Syrup MAXTRA 60ml",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 2mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet MAXICAL PLUS",
+   "form": "Tablet",
+   "composition": "Cholecalciferol 400iu + elemental calcium 250mg + folic acid 200mcg + vitamin B6 2mg + vitamin K2-7 45mcg"
+  },
+  {
+   "name": "Tablet MAXICEF O 200",
+   "form": "Tablet",
+   "composition": "Cefixime 200mg"
+  },
+  {
+   "name": "Syrup MAXTRA P 60ml",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 1mg + paracetamol 125mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet MANOXIME 250mg",
+   "form": "Tablet",
+   "composition": "Cefuroxime 250mg"
+  },
+  {
+   "name": "Tablet MAXIFLOX 400mg",
+   "form": "Tablet",
+   "composition": "Moxifloxacin 400mg"
+  },
+  {
+   "name": "Tablet NAXDOM 250",
+   "form": "Tablet",
+   "composition": "Naproxen 250mg + domperidone 10mg"
+  },
+  {
+   "name": "Tablet NAXDOM 500mg/10mg",
+   "form": "Tablet",
+   "composition": "Naproxen 500mg, domperidone 10mg"
+  },
+  {
+   "name": "Tablet NAPROSYN 500",
+   "form": "Tablet",
+   "composition": "Naproxen 500mg"
+  },
+  {
+   "name": "Tablet NAXDOM 500mg",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg + naproxen 500mg"
+  },
+  {
+   "name": "Tablet NAPROSYN 250mg",
+   "form": "Tablet",
+   "composition": "Naproxen 250mg"
+  },
+  {
+   "name": "Tablet NAPROSYN 250 PLUS",
+   "form": "Tablet",
+   "composition": "Naproxen 250mg"
+  },
+  {
+   "name": "Solution NACFIL",
+   "form": "Solution",
+   "composition": "Acetyl cysteine 600mg"
+  },
+  {
+   "name": "Tablet NAPROSYN",
+   "form": "Tablet",
+   "composition": "Naproxen 250mg"
+  },
+  {
+   "name": "Syrup NASDEC DX",
+   "form": "Syrup",
+   "composition": "Dextromethorphan 30mg"
+  },
+  {
+   "name": "Suspension NAPROSYN 125mg",
+   "form": "Suspension",
+   "composition": "Naproxen 125mg/5ml"
+  },
+  {
+   "name": "Tablet NAXIFLOX 200mg",
    "form": "Tablet",
    "composition": "Ofloxacin 200mg"
   },
   {
-   "name": "Capsule OMEZ 20",
+   "name": "Eye drops NATAMET",
+   "form": "Eye drops",
+   "composition": "Natamycin 5%"
+  },
+  {
+   "name": "Nasal drops NASIVION ADULT",
+   "form": "Nasal drops",
+   "composition": "Oxymetazoline (topical) 0.05% w/v"
+  },
+  {
+   "name": "Eye drops NAYL",
+   "form": "Eye drops",
+   "composition": "Nepafenac 0.1%"
+  },
+  {
+   "name": "Drops NASAL SALINE",
+   "form": "Drops",
+   "composition": ""
+  },
+  {
+   "name": "Drops NAYANTOB D 0.3% EYE/EAR",
+   "form": "Drops",
+   "composition": "Tobramycin 0.30%"
+  },
+  {
+   "name": "Nasal drops NASIVION 0.025% PAEDIATRIC",
+   "form": "Nasal drops",
+   "composition": "Oxymetazoline (topical) 0.025% w/w"
+  },
+  {
+   "name": "Nasal drops NASIVION S",
+   "form": "Nasal drops",
+   "composition": "Sodium chloride 0.65% w/v"
+  },
+  {
+   "name": "Nasal drops NASOCLEAR",
+   "form": "Nasal drops",
+   "composition": "Sodium chloride 2%"
+  },
+  {
+   "name": "Eye drops NATACIN 5%",
+   "form": "Eye drops",
+   "composition": "Natamycin 5%"
+  },
+  {
+   "name": "Drops NASOCLEAR NASAL",
+   "form": "Drops",
+   "composition": ""
+  },
+  {
+   "name": "Nasal spray NASIVION CLASSIC",
+   "form": "Nasal spray",
+   "composition": "Oxymetazoline (topical) 0.05% w/v"
+  },
+  {
+   "name": "Nasal drops NASOCLIN",
+   "form": "Nasal drops",
+   "composition": "Xylometazoline 0.1% w/v"
+  },
+  {
+   "name": "Drops NASOMIST X NASAL 10ml",
+   "form": "Drops",
+   "composition": "Xylometazoline 0.1%w/v"
+  },
+  {
+   "name": "Drops NASOCLEAR COLD AF ORAL",
+   "form": "Drops",
+   "composition": "Chlorpheniramine 1mg + phenylephrine 2.5mg"
+  },
+  {
+   "name": "Injection NAD 25mg",
+   "form": "Injection",
+   "composition": "Nandrolone decanoate 25mg"
+  },
+  {
+   "name": "Injection NATUROGEST AQ 25mg",
+   "form": "Injection",
+   "composition": "Progesterone"
+  },
+  {
+   "name": "Capsule NEXPRO RD 40",
    "form": "Capsule",
-   "composition": "Omeprazole 20mg"
+   "composition": "Domperidone 30mg, esomeprazole 40mg"
+  },
+  {
+   "name": "Tablet NEUROBION FORTE",
+   "form": "Tablet",
+   "composition": "Cyanocobalamin 15mcg + vitamin B2 10mg + vitamin B3 45mg + vitamin B6 3mg"
+  },
+  {
+   "name": "Tablet NERVIHENZ PLUS",
+   "form": "Tablet",
+   "composition": "Alpha lipoic acid 100mg + benfotiamine 150mg + calcium carbonate 500mg + elemental chromium 200mcg + folic acid 1.5mg + inositol 100mg + mecobalamin 1500mcg + pyridoxine 3mg + vitamin D3 1000iu"
+  },
+  {
+   "name": "Tablet OAK",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg"
+  },
+  {
+   "name": "Syrup OA M",
+   "form": "Syrup",
+   "composition": "Ofloxacin 50mg/5ml + metronidazole 100mg/5ml"
+  },
+  {
+   "name": "Capsule OACARE",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Syrup OAKASH",
+   "form": "Syrup",
+   "composition": "Levocetirizine 2.5mg + montelukast 4mg"
+  },
+  {
+   "name": "Tablet OAKPAN",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet OASOFT",
+   "form": "Tablet",
+   "composition": "Glucosamine 750mg + diacerein 50mg + methyl sulfonyl methane 250mg"
+  },
+  {
+   "name": "Suspension OA 50mg",
+   "form": "Suspension",
+   "composition": "Ofloxacin 50mg"
+  },
+  {
+   "name": "Tablet OA FLEX",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet OA PLUS",
+   "form": "Tablet",
+   "composition": "Diacerein 50mg + glucosamine sulfate potassium chloride 500mg + methyl sulfonyl methane 200mg + methylcobalamin 200mcg"
+  },
+  {
+   "name": "Tablet OA-KING",
+   "form": "Tablet",
+   "composition": "Multivitamin + multimineral + antioxidant"
+  },
+  {
+   "name": "Tablet OAGEN-D",
+   "form": "Tablet",
+   "composition": "Diacerein 50mg + glucosamine sulfate potassium chloride 750mg + methyl sulfonyl methane 250mg"
+  },
+  {
+   "name": "Syrup OATH-DX",
+   "form": "Syrup",
+   "composition": "Phenylephrine 5mg/5ml + chlorpheniramine maleate 2mg/5ml + dextromethorphan hydrobromide 10mg/5ml"
+  },
+  {
+   "name": "Tablet OA 100mg",
+   "form": "Tablet",
+   "composition": "Ofloxacin 100mg"
+  },
+  {
+   "name": "Tablet OA 200mg",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg"
+  },
+  {
+   "name": "Tablet OA 400mg",
+   "form": "Tablet",
+   "composition": "Ofloxacin 400mg"
+  },
+  {
+   "name": "Tablet OAC 50mg",
+   "form": "Tablet",
+   "composition": "Diacerein 50mg"
+  },
+  {
+   "name": "Tablet OASAR AM",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg + amlodipine 5mg"
+  },
+  {
+   "name": "Tablet OABF 25mg",
+   "form": "Tablet",
+   "composition": "Mirabegron 25mg"
+  },
+  {
+   "name": "Tablet OABF 50mg",
+   "form": "Tablet",
+   "composition": "Mirabegron 50mg"
+  },
+  {
+   "name": "Tablet OACEF 200",
+   "form": "Tablet",
+   "composition": "Cefixime 200mg"
+  },
+  {
+   "name": "Tablet OATH PAIN",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Syrup OATH-VITA",
+   "form": "Syrup",
+   "composition": "Zinc 5mg + vitamin B6 0.5mg + vitamin B12 0.5mcg + selenium 10mcg + vitamin E 2.5iu + iodine 38mcg + copper 25mcg + vitamin A 1250iu + l-lysine 5mg + vitamin B2 0.75mg"
+  },
+  {
+   "name": "Tablet OAXIME-CV",
+   "form": "Tablet",
+   "composition": "Cefpodoxime proxetil 200mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Capsule OAKPAN-DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet OATH GUT D",
+   "form": "Tablet",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet OAXIME 200",
+   "form": "Tablet",
+   "composition": "Cefpodoxime proxetil 200mg"
+  },
+  {
+   "name": "Syrup OA CLAV DRY",
+   "form": "Syrup",
+   "composition": "Amoxycillin 200mg + clavulanic acid 28.5mg"
+  },
+  {
+   "name": "Suspension OACE P ORAL",
+   "form": "Suspension",
+   "composition": "Aceclofenac 50mg + paracetamol 125mg"
+  },
+  {
+   "name": "Tablet OALERGE 5mg",
+   "form": "Tablet",
+   "composition": "Olopatadine 5mg"
+  },
+  {
+   "name": "Syrup OEDOL",
+   "form": "Syrup",
+   "composition": "Ivermectin 1.5mg + albendazole 200mg"
+  },
+  {
+   "name": "Capsule PAN D",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
   },
   {
    "name": "Tablet PAN 40",
@@ -142,14 +2262,314 @@
    "composition": "Pantoprazole 40mg"
   },
   {
-   "name": "Capsule PAN D",
-   "form": "Capsule",
-   "composition": "Pantoprazole 40mg + Domperidone 30mg"
+   "name": "Tablet Paracetamol 500mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 500mg"
   },
   {
-   "name": "Tablet QUTIPIN 25",
+   "name": "Tablet PANTODAC 20mg",
    "form": "Tablet",
-   "composition": "Quetiapine 25mg"
+   "composition": "Pantoprazole 20mg"
+  },
+  {
+   "name": "Tablet PANTOCID",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Capsule PANFLO DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 10mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Syrup PACIMOL MF 125mg 60ml",
+   "form": "Syrup",
+   "composition": "Mefenamic acid 50mg /5ml + paracetamol 125mg /5ml"
+  },
+  {
+   "name": "Tablet PANTODAC 40",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PANTIN RD",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet PANTOP 40",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet Paracetamol 650mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Capsule PALMIGES",
+   "form": "Capsule",
+   "composition": "Diadzein 50mg + genistein 4mg + palmitoylethanolamide 300mg"
+  },
+  {
+   "name": "Capsule PANTOCID DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PANDA 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PANTOCID 20mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 20mg"
+  },
+  {
+   "name": "Tablet PANTOP 20mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 20mg"
+  },
+  {
+   "name": "Capsule PANTOGRA DSR 30/40mg",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet PANBLOC L",
+   "form": "Tablet",
+   "composition": "Levosulpiride 75mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Syrup PACIMOL MF 60ml",
+   "form": "Syrup",
+   "composition": "Mefenamic acid 100mg + paracetamol 250mg"
+  },
+  {
+   "name": "Tablet Pantoprazole 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PAUSE 500mg",
+   "form": "Tablet",
+   "composition": "Tranexamic acid 500mg"
+  },
+  {
+   "name": "Tablet PACIMOL ACTIVE",
+   "form": "Tablet",
+   "composition": "Caffeine 50mg + paracetamol 650mg"
+  },
+  {
+   "name": "Suspension PAN MPS O 200ml",
+   "form": "Suspension",
+   "composition": ""
+  },
+  {
+   "name": "Tablet PAN",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet PAN DSR",
+   "form": "Tablet",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PAN OD 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PANTAB 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Capsule PANTOCID IT",
+   "form": "Capsule",
+   "composition": "Pantoprazole 40mg, itopride 150mg"
+  },
+  {
+   "name": "Capsule PANTODAC DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet PACIMOL 500mg",
+   "form": "Tablet",
+   "composition": "Paracetamol 500mg"
+  },
+  {
+   "name": "Tablet QAIN 300mg",
+   "form": "Tablet",
+   "composition": "Coenzyme q10 300mg"
+  },
+  {
+   "name": "Suspension QAZI 100mg",
+   "form": "Suspension",
+   "composition": "Azithromycin 100mg"
+  },
+  {
+   "name": "Suspension QAZI 200mg",
+   "form": "Suspension",
+   "composition": "Azithromycin 200mg"
+  },
+  {
+   "name": "Tablet QAZI 250mg",
+   "form": "Tablet",
+   "composition": "Azithromycin 250mg"
+  },
+  {
+   "name": "Tablet QAZI 500mg",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Tablet QANZOL PLUS",
+   "form": "Tablet",
+   "composition": "Albendazole (na)"
+  },
+  {
+   "name": "Tablet QALYPAN 40mg",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Suspension QAZI 100mg/5ml",
+   "form": "Suspension",
+   "composition": "Azithromycin 100mg/5ml"
+  },
+  {
+   "name": "Suspension QAZI 200mg/5ml",
+   "form": "Suspension",
+   "composition": "Azithromycin 200mg/5ml"
+  },
+  {
+   "name": "Tablet QALYPRIDE FORTE",
+   "form": "Tablet",
+   "composition": "Glimepiride 2mg + metformin 1000mg"
+  },
+  {
+   "name": "Tablet QALYSARTAN 40mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet QALYSARTAN-H 40mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg + hydrochlorothiazide 12.5mg"
+  },
+  {
+   "name": "Tablet QALYPAN D 30mg/40mg",
+   "form": "Tablet",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet QACE SP 100mg/325mg/15mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Tablet QALYPRIDE PLUS 1mg/500mg",
+   "form": "Tablet",
+   "composition": "Glimepiride 1mg + metformin 500mg"
+  },
+  {
+   "name": "Syrup QAADU RESPRO HERBAL COUGH",
+   "form": "Syrup",
+   "composition": ""
+  },
+  {
+   "name": "Capsule QAADU EXTRACT BASED DYSIAC 500mg",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule QAADU EXTRACT BASED MEMPRO 500mg",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule QAADU EXTRACT BASED 360 BOOST 500mg",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule QAADU EXTRACT BASED IMMUNATURAL 500mg",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "QAB",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAE",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAF",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAG",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAH",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAJ",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAK",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAM",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAO",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "QAP",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Tablet RAPICLAV 625mg",
+   "form": "Tablet",
+   "composition": "Amoxycillin 500mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Tablet RANTAC 150",
+   "form": "Tablet",
+   "composition": "Ranitidine 150mg"
+  },
+  {
+   "name": "Syrup RAPITUS PLUS 100ml",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 2mg + levodropropizine 30mg"
+  },
+  {
+   "name": "Tablet RABITRACK D",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg + rabeprazole 20mg"
   },
   {
    "name": "Tablet RAZO 20",
@@ -157,59 +2577,1329 @@
    "composition": "Rabeprazole 20mg"
   },
   {
-   "name": "Tablet ROSUVAS 10",
+   "name": "Syrup RANTAC 100ml",
+   "form": "Syrup",
+   "composition": "Ranitidine 75mg /5ml"
+  },
+  {
+   "name": "Tablet RAFRON TOTAL",
+   "form": "Tablet",
+   "composition": "Ondansetron 4mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet RAZEL 10mg",
    "form": "Tablet",
    "composition": "Rosuvastatin 10mg"
   },
   {
-   "name": "Tablet SHELCAL 500",
-   "form": "Tablet",
-   "composition": "Calcium 500mg + Vitamin D3 250IU"
+   "name": "Capsule RABEXO L",
+   "form": "Capsule",
+   "composition": ""
   },
   {
-   "name": "Tablet TELMA 40",
+   "name": "Tablet RABONIA-D",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Capsule RAZO D",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Syrup RAPITUS XT",
+   "form": "Syrup",
+   "composition": "Acebrophylline 50mg + guaifenesin 50mg + terbutaline 1.25mg"
+  },
+  {
+   "name": "Tablet RABCITOR DSR",
+   "form": "Tablet",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Capsule RABEKIND-DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet RABICIP 20mg",
+   "form": "Tablet",
+   "composition": "Rabeprazole 20mg"
+  },
+  {
+   "name": "Capsule RAMPRIL 2.5mg",
+   "form": "Capsule",
+   "composition": "Ramipril 2.5mg"
+  },
+  {
+   "name": "Syrup RABEMAC MPS 200ml",
+   "form": "Syrup",
+   "composition": "Aluminium hydroxide 250mg + magnesium hydroxide 250mg + simethicone 50mg /5ml"
+  },
+  {
+   "name": "Syrup RAPICLAV DS FORTE 30ml",
+   "form": "Syrup",
+   "composition": "Amoxycillin 400mg + clavulanic acid 57mg"
+  },
+  {
+   "name": "Suspension RANIDOM O 200ml SUGAR FREE",
+   "form": "Suspension",
+   "composition": "Magaldrate 540mg + oxetacaine 10mg + simethicone 20mg"
+  },
+  {
+   "name": "Syrup RAPITUS",
+   "form": "Syrup",
+   "composition": "Levodropropizine 30mg/5ml"
+  },
+  {
+   "name": "Capsule RABEOZ D",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet RABTAB D",
+   "form": "Tablet",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet RAMISTAR 5",
+   "form": "Tablet",
+   "composition": "Ramipril 5mg"
+  },
+  {
+   "name": "Tablet RANDEC 150",
+   "form": "Tablet",
+   "composition": "Ranitidine 150mg"
+  },
+  {
+   "name": "Suspension RANTAC MPS",
+   "form": "Suspension",
+   "composition": "Magaldrate 400mg + polydimethylsiloxane 20mg"
+  },
+  {
+   "name": "Capsule RABEMAC-DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Capsule RABONIK DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet RAFEL 150mg",
+   "form": "Tablet",
+   "composition": "Fluconazole 150mg"
+  },
+  {
+   "name": "Tablet RAZEL-EZ 10",
+   "form": "Tablet",
+   "composition": "Rosuvastatin 10mg + ezetimibe 10mg"
+  },
+  {
+   "name": "Tablet RAASTEL 40mg",
    "form": "Tablet",
    "composition": "Telmisartan 40mg"
   },
   {
-   "name": "Tablet TELMA H",
+   "name": "Tablet SAFRONAC SP",
    "form": "Tablet",
-   "composition": "Telmisartan 40mg + Hydrochlorothiazide 12.5mg"
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 10mg"
   },
   {
-   "name": "Tablet THYRONORM 50",
+   "name": "Tablet SACUMADA 50mg",
    "form": "Tablet",
-   "composition": "Levothyroxine 50mcg"
+   "composition": "Sacubitril 24mg + valsartan 26mg"
   },
   {
-   "name": "Tablet ULTRACET",
+   "name": "Tablet SAAZ",
    "form": "Tablet",
-   "composition": "Tramadol 37.5mg + Paracetamol 325mg"
+   "composition": "Sulfasalazine 500mg"
   },
   {
-   "name": "Tablet VOLINI",
+   "name": "Tablet SAAZ DS",
    "form": "Tablet",
-   "composition": "Diclofenac"
+   "composition": "Sulphasalazine 1000mg"
   },
   {
-   "name": "Tablet WYSOLONE 10",
+   "name": "Tablet SAGIFLAM",
    "form": "Tablet",
-   "composition": "Prednisolone 10mg"
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
   },
   {
-   "name": "Tablet XYZAL 5",
+   "name": "Tablet SACUTAN 50",
    "form": "Tablet",
-   "composition": "Levocetirizine 5mg"
+   "composition": "Sacubitril 24mg + valsartan 26mg"
+  },
+  {
+   "name": "Syrup SALBID LS",
+   "form": "Syrup",
+   "composition": "Ambroxol 30mg + guaifenesin 50mg + levosalbutamol 1mg /5ml"
+  },
+  {
+   "name": "Capsule SAFEPRAZ DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet SAZO EN 500mg",
+   "form": "Tablet",
+   "composition": "Sulfasalazine 500mg"
+  },
+  {
+   "name": "Tablet SACUMADA 100mg",
+   "form": "Tablet",
+   "composition": "Sacubitril 49mg + valsartan 51mg"
+  },
+  {
+   "name": "Tablet SATROGYL 300mg",
+   "form": "Tablet",
+   "composition": "Satranidazole 300mg"
+  },
+  {
+   "name": "Syrup SALPHYLLIN 15mg/1mg",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + salbutamol 1mg"
+  },
+  {
+   "name": "Tablet SARTEL C 40mg/12.5mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg, chlorthalidone 12.5mg"
+  },
+  {
+   "name": "Ointment SALICURE 17 16g",
+   "form": "Ointment",
+   "composition": "Salicylic acid 17%w/w"
+  },
+  {
+   "name": "Tablet SETOLAC 300 ER",
+   "form": "Tablet",
+   "composition": "Etodolac 300mg"
+  },
+  {
+   "name": "Tablet SERTA 50",
+   "form": "Tablet",
+   "composition": "Sertraline 50mg"
+  },
+  {
+   "name": "Tablet SETOLAC ER 300mg",
+   "form": "Tablet",
+   "composition": "Etodolac 300mg"
+  },
+  {
+   "name": "Tablet SENSIVAL 25",
+   "form": "Tablet",
+   "composition": "Nortriptyline 25mg"
+  },
+  {
+   "name": "Tablet SEMITOR 5mg",
+   "form": "Tablet",
+   "composition": "Torasemide 5mg"
+  },
+  {
+   "name": "Tablet SERTA 100mg",
+   "form": "Tablet",
+   "composition": "Sertraline 100mg"
+  },
+  {
+   "name": "Tablet SEPTIVA",
+   "form": "Tablet",
+   "composition": "Biotin 300mcg + vitamin B1 2mg + vitamin B5 10mg + vitamin C 60mg"
+  },
+  {
+   "name": "Tablet SEGIFLAM",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet SEMALIX 3mg",
+   "form": "Tablet",
+   "composition": "Semaglutide"
+  },
+  {
+   "name": "Tablet SEPTALINE 50",
+   "form": "Tablet",
+   "composition": "Sertraline 50mg"
+  },
+  {
+   "name": "Tablet SERTEE 100mg",
+   "form": "Tablet",
+   "composition": "Sertraline 100mg"
+  },
+  {
+   "name": "Capsule SETFRAC PLUS",
+   "form": "Capsule",
+   "composition": "Cissus quadrangularis extract 500mg + elemental calcium 250mg + vitamin D3 25mcg"
+  },
+  {
+   "name": "Tablet SERENACE 0.25mg",
+   "form": "Tablet",
+   "composition": "Haloperidol 0.25mg"
+  },
+  {
+   "name": "Tablet SEROZ D 50mg/10mg",
+   "form": "Tablet",
+   "composition": "Diclofenac 50mg + serratiopeptidase 10mg"
+  },
+  {
+   "name": "SECADROPS",
+   "form": "",
+   "composition": "Lifetegrast 5%"
+  },
+  {
+   "name": "Eye drops SENZPRED",
+   "form": "Eye drops",
+   "composition": "Prednisolone 1 %"
+  },
+  {
+   "name": "Tablet TAXIM O",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet TAXIM O 400mg",
+   "form": "Tablet",
+   "composition": "Cefixime 400mg"
+  },
+  {
+   "name": "Tablet TAXIM-O 200",
+   "form": "Tablet",
+   "composition": "Cefixime 200mg"
+  },
+  {
+   "name": "Tablet TAZLOC",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TAZLOC-AM",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg + amlodipine 5mg"
+  },
+  {
+   "name": "Tablet TAZLOC-CT 6.25",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg + chlorthalidone 6.25mg"
+  },
+  {
+   "name": "Tablet TAZLOC BETA 50mg",
+   "form": "Tablet",
+   "composition": "Metoprolol 50mg + telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TAZLOC TRIO 40mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg, amlodipine 5mg, hydrochlorothiazide 12.5mg"
+  },
+  {
+   "name": "Syrup TAXIM O FORTE",
+   "form": "Syrup",
+   "composition": "Cefixime 100mg /5ml"
+  },
+  {
+   "name": "Tablet TAZLOC 20mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 20mg"
+  },
+  {
+   "name": "Tablet TAZLOC 80mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 80mg"
+  },
+  {
+   "name": "Capsule TACROCORD 2.0",
+   "form": "Capsule",
+   "composition": "Tacrolimus 2mg"
+  },
+  {
+   "name": "Tablet TAMBAC CV 200mg",
+   "form": "Tablet",
+   "composition": "Cefpodoxime 200mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Tablet TAMBAC DT 200mg",
+   "form": "Tablet",
+   "composition": "Cefpodoxime 200mg"
+  },
+  {
+   "name": "Tablet TANZEN-D 50mg/10mg",
+   "form": "Tablet",
+   "composition": "Diclofenac 50mg + serratiopeptidase 10mg"
+  },
+  {
+   "name": "Ointment TACLIMENT 0.03%W/W",
+   "form": "Ointment",
+   "composition": "Tacrolimus 0.03% w/w"
+  },
+  {
+   "name": "TAB.CIPLOX 500mg",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Ointment TALIMUS LS",
+   "form": "Ointment",
+   "composition": "Tacrolimus na"
+  },
+  {
+   "name": "Ointment TALIMUS 0.1%",
+   "form": "Ointment",
+   "composition": "Tacrolimus 0.10%"
+  },
+  {
+   "name": "TAGAMOX",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Drops TAXIM-O",
+   "form": "Drops",
+   "composition": "Cefixime 25mg"
+  },
+  {
+   "name": "Tafluprost",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Ointment TACROZ FORTE",
+   "form": "Ointment",
+   "composition": "Tacrolimus 0.1% w/w"
+  },
+  {
+   "name": "Injection TAXIM 1000mg",
+   "form": "Injection",
+   "composition": "Cefotaxime 1000mg"
+  },
+  {
+   "name": "Tablet TELMA 40mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TELMIKIND AM 40mg",
+   "form": "Tablet",
+   "composition": "Amlodipine 5mg + telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TELMA 20",
+   "form": "Tablet",
+   "composition": "Telmisartan 20mg"
+  },
+  {
+   "name": "Tablet TELMIKIND 40",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TELGO 40mg",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet Telmisartan 40mg",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet UACE-PT",
+   "form": "Tablet",
+   "composition": "Thiocolchicoside 4mg + aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet UACE-SP",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Tablet UAQ10-LC",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet UAE 100mg",
+   "form": "Tablet",
+   "composition": "Allopurinol 100mg"
+  },
+  {
+   "name": "Tablet UAQ10 MAX",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet UASTA 650",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Syrup UART L DRY",
+   "form": "Syrup",
+   "composition": "Artemether + lumefantrine"
+  },
+  {
+   "name": "Tablet UASTIN 20mg",
+   "form": "Tablet",
+   "composition": "Atorvastatin 20mg"
+  },
+  {
+   "name": "Suspension UATE O ORAL",
+   "form": "Suspension",
+   "composition": "Sucralfate 1mg + oxetacaine 20mg"
+  },
+  {
+   "name": "Tablet UASTA A 100mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg"
+  },
+  {
+   "name": "Tablet UASTA A 200mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 200mg"
+  },
+  {
+   "name": "Suspension UASTA 250mg ORAL",
+   "form": "Suspension",
+   "composition": "Paracetamol 250mg"
+  },
+  {
+   "name": "Tablet UACE-T8 100mg/8mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + thiocolchicoside 8mg"
+  },
+  {
+   "name": "Tablet UART L 80mg/480mg",
+   "form": "Tablet",
+   "composition": "Artemether 80mg + lumefantrine 480mg"
+  },
+  {
+   "name": "Tablet UASTA N 100mg/325mg",
+   "form": "Tablet",
+   "composition": "Nimesulide 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet UASTA AP 100mg/325mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet UASTAFLAM 50mg/325mg/15mg",
+   "form": "Tablet",
+   "composition": "Diclofenac 50mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Tablet UASTA ACE 100mg/325mg/15mg",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "UAA",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAB",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAD",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAF",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAG",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAH",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAI",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAJ",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAK",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAL",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAM",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "UAN",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Tablet VABCLAV 625",
+   "form": "Tablet",
+   "composition": "Amoxycillin 500mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Capsule VASFREE 100",
+   "form": "Capsule",
+   "composition": "Flupirtine 100mg"
+  },
+  {
+   "name": "Tablet VALANEXT 1000mg",
+   "form": "Tablet",
+   "composition": "Valacyclovir 1000mg"
+  },
+  {
+   "name": "Tablet VASOGRAIN",
+   "form": "Tablet",
+   "composition": "Caffeine 100mg + ergotamine 1mg + paracetamol 250mg + prochlorperazine 2.5mg"
+  },
+  {
+   "name": "Tablet VALZAAR 40",
+   "form": "Tablet",
+   "composition": "Valsartan 40mg"
+  },
+  {
+   "name": "Tablet VALGAN 450mg",
+   "form": "Tablet",
+   "composition": "Valganciclovir 450mg"
+  },
+  {
+   "name": "Tablet VALENTAS 50mg",
+   "form": "Tablet",
+   "composition": "Sacubitril 24mg + valsartan 26mg"
+  },
+  {
+   "name": "Tablet VALCIVIR 1000mg",
+   "form": "Tablet",
+   "composition": "Valacyclovir 1000mg"
+  },
+  {
+   "name": "VASAGULUCHYADI KASHAYAM 7.5ml + DASAMULAPANCHAKOLADI KASHAYAM (7.5ml)",
+   "form": "",
+   "composition": ""
+  },
+  {
+   "name": "Injection VARILRIX",
+   "form": "Injection",
+   "composition": "Biotin 30mcg + dibasic calcium phosphate 162mg"
+  },
+  {
+   "name": "Injection VAXIFLU 4",
+   "form": "Injection",
+   "composition": "Influenza vaccine 0.5ml"
+  },
+  {
+   "name": "Valsartan 80mg",
+   "form": "",
+   "composition": "Valsartan 80mg"
+  },
+  {
+   "name": "Capsule VELGUT",
+   "form": "Capsule",
+   "composition": "Bifidobacterium breve + bifidobacterium infantis + bifidobacterium longum + fructooligosaccharides (fos) + lactobacillus casei + lactobacillus plantarum + lactobacillus rhamnosus + streptococcus thermophilus"
+  },
+  {
+   "name": "Tablet VELOZ 20",
+   "form": "Tablet",
+   "composition": "Rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet VENTIDOX M",
+   "form": "Tablet",
+   "composition": "Doxofylline 400mg + montelukast 10mg"
+  },
+  {
+   "name": "Tablet VERTIN 16",
+   "form": "Tablet",
+   "composition": "Betahistine 16mg"
+  },
+  {
+   "name": "Tablet VELTAM PLUS",
+   "form": "Tablet",
+   "composition": "Dutasteride 0.5mg + tamsulosin 0.4mg"
+  },
+  {
+   "name": "Capsule VELOZ IT",
+   "form": "Capsule",
+   "composition": "Itopride 150mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet VERTIGEN",
+   "form": "Tablet",
+   "composition": "Cinnarizine 20mg + dimenhydrinate 40mg"
+  },
+  {
+   "name": "Tablet VERBET 16mg",
+   "form": "Tablet",
+   "composition": "Betahistine 16mg"
+  },
+  {
+   "name": "Tablet VERTIN DT 8",
+   "form": "Tablet",
+   "composition": "Betahistine 8mg"
+  },
+  {
+   "name": "Tablet VERTIN DT 16",
+   "form": "Tablet",
+   "composition": "Betahistine 16mg"
+  },
+  {
+   "name": "Capsule VELOZ D",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet VELTAM 0.4mg",
+   "form": "Tablet",
+   "composition": "Tamsulosin 0.4mg"
+  },
+  {
+   "name": "Tablet VERBET 8mg",
+   "form": "Tablet",
+   "composition": "Betahistine 8mg"
+  },
+  {
+   "name": "Tablet VERTEASE",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet VERTIZAC",
+   "form": "Tablet",
+   "composition": "Cinnarizine 20mg + dimenhydrinate 40mg"
+  },
+  {
+   "name": "Syrup VEGAS 2mg",
+   "form": "Syrup",
+   "composition": "Ondansetron 2mg"
+  },
+  {
+   "name": "Tablet VERTIN 8mg",
+   "form": "Tablet",
+   "composition": "Betahistine 8mg"
+  },
+  {
+   "name": "Tablet VERTIN 10mg",
+   "form": "Tablet",
+   "composition": "Betahistine 10mg"
+  },
+  {
+   "name": "Tablet WALMAX 8mg",
+   "form": "Tablet",
+   "composition": "Betahistine 8mg"
+  },
+  {
+   "name": "Tablet WALMAX 16mg",
+   "form": "Tablet",
+   "composition": "Betahistine 16mg"
+  },
+  {
+   "name": "Tablet WARF 10mg",
+   "form": "Tablet",
+   "composition": "Warfarin 10mg"
+  },
+  {
+   "name": "Tablet Warfarin 2mg",
+   "form": "Tablet",
+   "composition": "Warfarin 2mg"
+  },
+  {
+   "name": "Tablet Warfarin 3mg",
+   "form": "Tablet",
+   "composition": "Warfarin 3mg"
+  },
+  {
+   "name": "Tablet Warfarin 5mg",
+   "form": "Tablet",
+   "composition": "Warfarin 5mg"
+  },
+  {
+   "name": "Syrup WAA",
+   "form": "Syrup",
+   "composition": "Cetirizine 5mg"
+  },
+  {
+   "name": "Tablet WAF 5",
+   "form": "Tablet",
+   "composition": "Warfarin 5mg"
+  },
+  {
+   "name": "Tablet WAN-D",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet WARFY",
+   "form": "Tablet",
+   "composition": "Warfarin 5mg"
+  },
+  {
+   "name": "Tablet WAG-SP",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Capsule WAGNER",
+   "form": "Capsule",
+   "composition": "Ammonium chloride 7mg + sodium citrate 0.67mg"
+  },
+  {
+   "name": "Capsule WAHGUT",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet WAHRAB",
+   "form": "Tablet",
+   "composition": "Rabeprazole 20mg"
+  },
+  {
+   "name": "Capsule WAL D3",
+   "form": "Capsule",
+   "composition": "Cholecalciferol 60000iu"
+  },
+  {
+   "name": "Tablet WAP CF",
+   "form": "Tablet",
+   "composition": "Caffeine 30mg + chlorpheniramine maleate 4mg + paracetamol 500mg + phenylephrine 10mg"
+  },
+  {
+   "name": "Tablet WARF 1",
+   "form": "Tablet",
+   "composition": "Warfarin 1mg"
+  },
+  {
+   "name": "Tablet WARF 2",
+   "form": "Tablet",
+   "composition": "Warfarin 2mg"
+  },
+  {
+   "name": "Tablet WARF 3",
+   "form": "Tablet",
+   "composition": "Warfarin 3mg"
+  },
+  {
+   "name": "Tablet WARF 5",
+   "form": "Tablet",
+   "composition": "Warfarin 5mg"
+  },
+  {
+   "name": "Solution WATNIL",
+   "form": "Solution",
+   "composition": "Salicylic acid 16.7% w/v + lactic acid 16.7% w/v"
+  },
+  {
+   "name": "Syrup WAYVIT",
+   "form": "Syrup",
+   "composition": "Biotin 150mcg + lycopene 9mg"
+  },
+  {
+   "name": "Syrup WAGA-NT",
+   "form": "Syrup",
+   "composition": "Nitazoxanide 125mg/5ml + ofloxacin 50mg/5ml"
+  },
+  {
+   "name": "Tablet WAITROL",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet WAJUFLU",
+   "form": "Tablet",
+   "composition": "Fluconazole 150mg"
+  },
+  {
+   "name": "Tablet WAKDI 5",
+   "form": "Tablet",
+   "composition": "Apixaban 5mg"
+  },
+  {
+   "name": "Tablet WAKFREE",
+   "form": "Tablet",
+   "composition": "Diacerein 50mg + glucosamine 750mg + methylsulfonylmethane 250mg"
+  },
+  {
+   "name": "Tablet WAKMATE",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Capsule WELLMAN",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Capsule WELPAN DSR",
+   "form": "Capsule",
+   "composition": "Domperidone 30mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Eye drops XALACOM 0.005%/0.5%",
+   "form": "Eye drops",
+   "composition": "Latanoprost (topical) 0.01%, timolol (topical) 0.50%"
+  },
+  {
+   "name": "Eye drops XALATAN 50mcg",
+   "form": "Eye drops",
+   "composition": "Latanoprost (topical) 50mcg"
+  },
+  {
+   "name": "Tablet XARTA",
+   "form": "Tablet",
+   "composition": "Loratadine 10mg"
+  },
+  {
+   "name": "Tablet XAF OZ",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg + ornidazole 500mg"
+  },
+  {
+   "name": "Tablet XAIO-P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Suspension XAL OZ",
+   "form": "Suspension",
+   "composition": "Ofloxacin 50mg + ornidazole 125mg"
+  },
+  {
+   "name": "Tablet XALCAL",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet XAMCAL",
+   "form": "Tablet",
+   "composition": "Calcium citrate 1g + elemental zinc 4mg + magnesium hydroxide 100mg + vitamin D3 200iu"
+  },
+  {
+   "name": "Tablet XAMDOL",
+   "form": "Tablet",
+   "composition": "Tramadol 37.5mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet XAMRON",
+   "form": "Tablet",
+   "composition": "Ramosetron 5mcg"
+  },
+  {
+   "name": "Tablet XANPHO",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet XANTID",
+   "form": "Tablet",
+   "composition": "Ranitidine 150mg"
+  },
+  {
+   "name": "Capsule XANTOX",
+   "form": "Capsule",
+   "composition": "Astaxanthin 4mg"
+  },
+  {
+   "name": "Tablet XARB H",
+   "form": "Tablet",
+   "composition": "Irbesartan 150mg + hydrochlorothiazide 12.5mg"
+  },
+  {
+   "name": "Tablet XAIO-SP",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Syrup XALPHEN",
+   "form": "Syrup",
+   "composition": "Ambroxol 15mg + menthol 1mg + salbutamol 1mg + guaifenesin 50mg"
+  },
+  {
+   "name": "Tablet XAVE-CV",
+   "form": "Tablet",
+   "composition": "Cefixime 200mg + clavulanic acid 125mg"
+  },
+  {
+   "name": "Tablet XAVE-OF",
+   "form": "Tablet",
+   "composition": "Cefixime 200mg + ofloxacin 200mg"
+  },
+  {
+   "name": "Suspension XAL 50mg",
+   "form": "Suspension",
+   "composition": "Ofloxacin 50mg"
+  },
+  {
+   "name": "Tablet XALDINAC",
+   "form": "Tablet",
+   "composition": "Diclofenac 50mg + metaxalone 400mg"
+  },
+  {
+   "name": "Solution XALIDERM",
+   "form": "Solution",
+   "composition": "Coal tar 4.25% w/w + salicylic acid 2% w/w"
+  },
+  {
+   "name": "Capsule XAMAGOLD",
+   "form": "Capsule",
+   "composition": ""
+  },
+  {
+   "name": "Tablet XAMIC MF",
+   "form": "Tablet",
+   "composition": "Mefenamic acid 250mg + tranexamic acid 500mg"
+  },
+  {
+   "name": "Tablet XANFEINE",
+   "form": "Tablet",
+   "composition": "Caffeine 100mg"
+  },
+  {
+   "name": "Tablet XAP 50mg",
+   "form": "Tablet",
+   "composition": "Amoxapine 50mg"
+  },
+  {
+   "name": "Tablet XAPPY-SP",
+   "form": "Tablet",
+   "composition": "Nimesulide 100mg + paracetamol 500mg + serratiopeptidase 10mg"
+  },
+  {
+   "name": "Tablet XARB 150",
+   "form": "Tablet",
+   "composition": "Irbesartan 150mg"
+  },
+  {
+   "name": "Tablet XARB 300",
+   "form": "Tablet",
+   "composition": "Irbesartan 300mg"
+  },
+  {
+   "name": "Tablet XENADOM 500",
+   "form": "Tablet",
+   "composition": "Naproxen 500mg + domperidone 10mg"
+  },
+  {
+   "name": "Tablet XEED",
+   "form": "Tablet",
+   "composition": "Isoniazid 75mg + rifampicin 150mg + ethambutol 275mg + pyrazinamide 400mg"
+  },
+  {
+   "name": "Tablet YAZ",
+   "form": "Tablet",
+   "composition": "Ethinyl estradiol 0.02mg + drospirenone 3mg"
+  },
+  {
+   "name": "Tablet YACCA",
+   "form": "Tablet",
+   "composition": "Chlorpheniramine na, paracetamol 2mg, phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet YAMOO",
+   "form": "Tablet",
+   "composition": "Aspirin 150mg + glycine 75mg"
+  },
+  {
+   "name": "Tablet YANCI",
+   "form": "Tablet",
+   "composition": "Ethinyl estradiol 0.03mg + drospirenone 3mg"
+  },
+  {
+   "name": "Syrup YANIC",
+   "form": "Syrup",
+   "composition": "Azithromycin 100mg"
+  },
+  {
+   "name": "Tablet YAW 5",
+   "form": "Tablet",
+   "composition": "Tadalafil 5mg"
+  },
+  {
+   "name": "Tablet YAMINI",
+   "form": "Tablet",
+   "composition": "Ethinyl estradiol 0.03mg + drospirenone 3mg"
+  },
+  {
+   "name": "Tablet YANA P",
+   "form": "Tablet",
+   "composition": "Nimesulide 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet YANELA",
+   "form": "Tablet",
+   "composition": "Dienogest 2mg"
+  },
+  {
+   "name": "Tablet YASMIN",
+   "form": "Tablet",
+   "composition": "Ethinyl estradiol 0.03mg + drospirenone 3mg"
+  },
+  {
+   "name": "Tablet YAW 10",
+   "form": "Tablet",
+   "composition": "Tadalafil 10mg"
+  },
+  {
+   "name": "Tablet YANOSET",
+   "form": "Tablet",
+   "composition": "Tramadol 37.5mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet YAW 2.5",
+   "form": "Tablet",
+   "composition": "Tadalafil 2.5mg"
+  },
+  {
+   "name": "Tablet YAZ 28S",
+   "form": "Tablet",
+   "composition": "Drospirenone + ethinyl estradiol"
+  },
+  {
+   "name": "Tablet YAMNAC-P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet YAMNAC-T",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + thiocolchicoside 4mg"
+  },
+  {
+   "name": "Tablet YANO 500",
+   "form": "Tablet",
+   "composition": "Paracetamol 500mg"
+  },
+  {
+   "name": "Tablet YANO 650",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Tablet YASHCOLD",
+   "form": "Tablet",
+   "composition": "Caffeine 15mg + chlorpheniramine maleate 2mg + paracetamol 500mg + phenylephrine 5mg"
+  },
+  {
+   "name": "Tablet YAW PLUS",
+   "form": "Tablet",
+   "composition": "Dapoxetine 30mg + tadalafil 10mg"
+  },
+  {
+   "name": "Syrup YACCALYTE",
+   "form": "Syrup",
+   "composition": "Guaifenesin 50mg + terbutaline 1.25mg + bromhexine 4mg"
+  },
+  {
+   "name": "Tablet YALFLAM-D",
+   "form": "Tablet",
+   "composition": "Trypsin 48mg + bromelain 90mg + rutoside 100mg + diclofenac 50mg"
+  },
+  {
+   "name": "Syrup YAMCOF LS",
+   "form": "Syrup",
+   "composition": "Levosalbutamol 1mg/5ml + ambroxol 30mg/5ml + guaifenesin 50mg/5ml"
+  },
+  {
+   "name": "Tablet YAMNAC-MR",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + chlorzoxazone 250mg"
+  },
+  {
+   "name": "Tablet YAMNAC-SP",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
+  },
+  {
+   "name": "Tablet YANG 10mg",
+   "form": "Tablet",
+   "composition": "Ilaprazole 10mg"
+  },
+  {
+   "name": "Syrup YAXOLIZER",
+   "form": "Syrup",
+   "composition": "Disodium hydrogen citrate 1.37g/5ml"
+  },
+  {
+   "name": "Tablet YAKA 250mg",
+   "form": "Tablet",
+   "composition": "Azithromycin 250mg"
+  },
+  {
+   "name": "Tablet YAKA 500mg",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Tablet YAKRIT 150",
+   "form": "Tablet",
+   "composition": "Ursodeoxycholic acid 150mg"
+  },
+  {
+   "name": "Tablet ZATHRIN 500",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Tablet ZALFED 6mg",
+   "form": "Tablet",
+   "composition": "Deflazacort 6mg"
+  },
+  {
+   "name": "Tablet ZANOCIN 200mg",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg"
+  },
+  {
+   "name": "Tablet ZARIVIT",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet ZADY 500",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Tablet ZAPIZ 0.25",
+   "form": "Tablet",
+   "composition": "Clonazepam 0.25mg"
+  },
+  {
+   "name": "Syrup ZATHRIN RED.200",
+   "form": "Syrup",
+   "composition": "Azithromycin 200mg/5ml"
+  },
+  {
+   "name": "Ointment ZAHA 10mg",
+   "form": "Ointment",
+   "composition": "Azithromycin 10mg"
+  },
+  {
+   "name": "Eye drops ZAHA",
+   "form": "Eye drops",
+   "composition": "Azithromycin 1%w/v"
+  },
+  {
+   "name": "Eye drops ZAHA 1% W/V",
+   "form": "Eye drops",
+   "composition": "Azithromycin 1% w/v"
+  },
+  {
+   "name": "Tablet ZAP",
+   "form": "Tablet",
+   "composition": "Nimesulide (na)"
+  },
+  {
+   "name": "Tablet ZACH",
+   "form": "Tablet",
+   "composition": "Paracetamol 325mg + thiocolchicoside 4mg + tramadol 37.5mg"
+  },
+  {
+   "name": "Tablet ZAPI",
+   "form": "Tablet",
+   "composition": ""
+  },
+  {
+   "name": "Tablet ZAVA",
+   "form": "Tablet",
+   "composition": "Vildagliptin 50mg"
+  },
+  {
+   "name": "Tablet ZAC 6",
+   "form": "Tablet",
+   "composition": "Deflazacort 6mg"
+  },
+  {
+   "name": "Tablet ZAC D",
+   "form": "Tablet",
+   "composition": "Cholecalciferol 1000iu + vitamin A 600mcg + vitamin C 100mg + zinc 40mg"
+  },
+  {
+   "name": "Tablet ZAN P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 500mg"
+  },
+  {
+   "name": "Suspension ZAPPY",
+   "form": "Suspension",
+   "composition": "Acetaminophen 250mg"
+  },
+  {
+   "name": "Tablet ZAQ L",
+   "form": "Tablet",
+   "composition": "Levosulpiride 75mg + pantoprazole 40mg"
+  },
+  {
+   "name": "Tablet ZATUL",
+   "form": "Tablet",
+   "composition": "Elemental zinc 10mg + vitamin C 150mg"
+  },
+  {
+   "name": "Tablet ZAXID",
+   "form": "Tablet",
+   "composition": "Tranexamic acid (na) + mefenamic acid (na)"
+  },
+  {
+   "name": "Tablet ZABRIL",
+   "form": "Tablet",
+   "composition": "Guaifenesin 100mg + bromhexine 8mg + chlorpheniramine maleate 2mg + dextromethorphan hydrobromide 10mg"
+  },
+  {
+   "name": "Tablet ZAC 30",
+   "form": "Tablet",
+   "composition": "Deflazacort 30mg"
+  },
+  {
+   "name": "Tablet ZACFIT",
+   "form": "Tablet",
+   "composition": "Deflazacort 6mg"
+  },
+  {
+   "name": "Tablet ZACY P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Tablet ZADIPA",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
+  },
+  {
+   "name": "Syrup ZAFKOF",
+   "form": "Syrup",
+   "composition": "Phenylephrine 5mg + chlorpheniramine maleate 2mg + dextromethorphan hydrobromide 10mg"
+  },
+  {
+   "name": "Tablet ZERODOL P",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + paracetamol 325mg"
   },
   {
    "name": "Tablet ZERODOL SP",
    "form": "Tablet",
-   "composition": "Aceclofenac 100mg + Paracetamol 325mg + Serratiopeptidase 15mg"
+   "composition": "Aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg"
   },
   {
-   "name": "Tablet ZYLORIC 100",
-   "form": "Tablet",
-   "composition": "Allopurinol 100mg"
+   "name": "Syrup ZEDEX LDP",
+   "form": "Syrup",
+   "composition": "Chlorpheniramine 2mg + levodropropizine 30mg"
   }
  ]
 }

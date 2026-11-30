@@ -28,7 +28,9 @@ Return JSON only, with this shape:
 
 export function draftUserMessage(transcript: string, catalogue: string, isFinal: boolean): string {
   return [
-    `Doctor's usual medicines (use these spellings when one is clearly meant):\n${catalogue}`,
+    catalogue ? `Doctor's usual medicines (use these spellings when one is clearly meant):\n${catalogue}` : "",
     `Transcript so far${isFinal ? " (consultation ended)" : " (consultation still going)"}:\n${transcript}`,
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }

@@ -16,6 +16,10 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 900 
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
+const failed = [];
+page.on("response", async (r) => {
+  if (r.url().includes("/api/") && r.status() >= 400) failed.push(`${r.status()} ${new URL(r.url()).pathname} ${(await r.text().catch(() => "")).slice(0, 120)}`);
+});
 const check = (ok, what) => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${what}`);
   if (!ok) process.exitCode = 1;
@@ -62,7 +66,6 @@ try {
       if (!firstTextAt && !/appears here/.test(text)) firstTextAt = Date.now() - t0;
       if (!firstMedAt && meds > 0) firstMedAt = Date.now() - t0;
       if (await page.getByText("Final pass done").isVisible()) break;
-      if (await page.getByTestId("error").isVisible()) break;
       await page.waitForTimeout(1000);
     }
     const doneAt = Date.now() - t0;
@@ -81,6 +84,7 @@ try {
     console.log(`INFO  ${badge}`);
     await page.screenshot({ path: `${shots}/${mode}.png` });
   }
+  if (failed.length) console.log(`INFO  failed API calls (a retry may have recovered them):\n      ${failed.join("\n      ")}`);
   check(errors.length === 0, `no page errors${errors.length ? `: ${errors.join(" | ")}` : ""}`);
 } finally {
   await context.close();

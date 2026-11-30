@@ -1,0 +1,215 @@
+{
+ "source": "common brands, kept next to the A-Z list",
+ "items": [
+  {
+   "name": "Tablet AUGMENTIN 625 DUO",
+   "form": "Tablet",
+   "composition": "Amoxicillin 500mg + Clavulanic Acid 125mg"
+  },
+  {
+   "name": "Tablet AZITHRAL 500",
+   "form": "Tablet",
+   "composition": "Azithromycin 500mg"
+  },
+  {
+   "name": "Tablet ALLEGRA 120",
+   "form": "Tablet",
+   "composition": "Fexofenadine 120mg"
+  },
+  {
+   "name": "Tablet AMLONG 5",
+   "form": "Tablet",
+   "composition": "Amlodipine 5mg"
+  },
+  {
+   "name": "Tablet BRUFEN 400",
+   "form": "Tablet",
+   "composition": "Ibuprofen 400mg"
+  },
+  {
+   "name": "Tablet BECOSULES",
+   "form": "Tablet",
+   "composition": "Vitamin B complex"
+  },
+  {
+   "name": "Tablet CALPOL 650",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Tablet CETZINE 10",
+   "form": "Tablet",
+   "composition": "Cetirizine 10mg"
+  },
+  {
+   "name": "Tablet CIPLOX 500",
+   "form": "Tablet",
+   "composition": "Ciprofloxacin 500mg"
+  },
+  {
+   "name": "Tablet DOLO 650",
+   "form": "Tablet",
+   "composition": "Paracetamol 650mg"
+  },
+  {
+   "name": "Tablet DOMSTAL 10",
+   "form": "Tablet",
+   "composition": "Domperidone 10mg"
+  },
+  {
+   "name": "Tablet ECOSPRIN 75",
+   "form": "Tablet",
+   "composition": "Aspirin 75mg"
+  },
+  {
+   "name": "Tablet ELTROXIN 50",
+   "form": "Tablet",
+   "composition": "Levothyroxine 50mcg"
+  },
+  {
+   "name": "Tablet FEBUGET 40",
+   "form": "Tablet",
+   "composition": "Febuxostat 40mg"
+  },
+  {
+   "name": "Tablet GLYCOMET 500",
+   "form": "Tablet",
+   "composition": "Metformin 500mg"
+  },
+  {
+   "name": "Tablet GLUCONORM SR 500",
+   "form": "Tablet",
+   "composition": "Metformin 500mg"
+  },
+  {
+   "name": "Tablet HCQS 200",
+   "form": "Tablet",
+   "composition": "Hydroxychloroquine 200mg"
+  },
+  {
+   "name": "Tablet IVERMECTOL 12",
+   "form": "Tablet",
+   "composition": "Ivermectin 12mg"
+  },
+  {
+   "name": "Tablet JANUVIA 100",
+   "form": "Tablet",
+   "composition": "Sitagliptin 100mg"
+  },
+  {
+   "name": "Tablet KETOROL DT",
+   "form": "Tablet",
+   "composition": "Ketorolac 10mg"
+  },
+  {
+   "name": "Tablet LEVOCET 5",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg"
+  },
+  {
+   "name": "Tablet LIMCEE 500",
+   "form": "Tablet",
+   "composition": "Vitamin C 500mg"
+  },
+  {
+   "name": "Tablet MONTAIR LC",
+   "form": "Tablet",
+   "composition": "Montelukast 10mg + Levocetirizine 5mg"
+  },
+  {
+   "name": "Tablet METROGYL 400",
+   "form": "Tablet",
+   "composition": "Metronidazole 400mg"
+  },
+  {
+   "name": "Tablet NEUROBION FORTE",
+   "form": "Tablet",
+   "composition": "Vitamin B complex"
+  },
+  {
+   "name": "Tablet OFLOX 200",
+   "form": "Tablet",
+   "composition": "Ofloxacin 200mg"
+  },
+  {
+   "name": "Capsule OMEZ 20",
+   "form": "Capsule",
+   "composition": "Omeprazole 20mg"
+  },
+  {
+   "name": "Tablet PAN 40",
+   "form": "Tablet",
+   "composition": "Pantoprazole 40mg"
+  },
+  {
+   "name": "Capsule PAN D",
+   "form": "Capsule",
+   "composition": "Pantoprazole 40mg + Domperidone 30mg"
+  },
+  {
+   "name": "Tablet QUTIPIN 25",
+   "form": "Tablet",
+   "composition": "Quetiapine 25mg"
+  },
+  {
+   "name": "Tablet RAZO 20",
+   "form": "Tablet",
+   "composition": "Rabeprazole 20mg"
+  },
+  {
+   "name": "Tablet ROSUVAS 10",
+   "form": "Tablet",
+   "composition": "Rosuvastatin 10mg"
+  },
+  {
+   "name": "Tablet SHELCAL 500",
+   "form": "Tablet",
+   "composition": "Calcium 500mg + Vitamin D3 250IU"
+  },
+  {
+   "name": "Tablet TELMA 40",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg"
+  },
+  {
+   "name": "Tablet TELMA H",
+   "form": "Tablet",
+   "composition": "Telmisartan 40mg + Hydrochlorothiazide 12.5mg"
+  },
+  {
+   "name": "Tablet THYRONORM 50",
+   "form": "Tablet",
+   "composition": "Levothyroxine 50mcg"
+  },
+  {
+   "name": "Tablet ULTRACET",
+   "form": "Tablet",
+   "composition": "Tramadol 37.5mg + Paracetamol 325mg"
+  },
+  {
+   "name": "Tablet VOLINI",
+   "form": "Tablet",
+   "composition": "Diclofenac"
+  },
+  {
+   "name": "Tablet WYSOLONE 10",
+   "form": "Tablet",
+   "composition": "Prednisolone 10mg"
+  },
+  {
+   "name": "Tablet XYZAL 5",
+   "form": "Tablet",
+   "composition": "Levocetirizine 5mg"
+  },
+  {
+   "name": "Tablet ZERODOL SP",
+   "form": "Tablet",
+   "composition": "Aceclofenac 100mg + Paracetamol 325mg + Serratiopeptidase 15mg"
+  },
+  {
+   "name": "Tablet ZYLORIC 100",
+   "form": "Tablet",
+   "composition": "Allopurinol 100mg"
+  }
+ ]
+}

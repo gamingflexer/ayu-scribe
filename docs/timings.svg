@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Measured seconds per step: pause detected 0.45, a 23-second chunk transcribed 0.9, one live draft 2.2, Stop to final note 3.5">
+  <style>
+    .bg { fill: #ffffff; }
+    .t { fill: #16181d; font-size: 15px; font-weight: 600; }
+    .l { fill: #16181d; font-size: 13px; }
+    .s { fill: #5b636d; font-size: 11.5px; }
+    .v { fill: #16181d; font-size: 13px; font-weight: 600; }
+    .bar { fill: #0d7a6a; }
+    .bar2 { fill: #d08a1d; }
+    .grid { stroke: #e2e5e9; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .t, .l, .v { fill: #e6edf3; }
+      .s { fill: #9aa4ae; }
+      .bar { fill: #2bb39d; }
+      .bar2 { fill: #e0a04a; }
+      .grid { stroke: #30363d; }
+    }
+  </style>
+  <rect class="bg" width="880" height="300" rx="14"/>
+  <text class="t" x="24" y="36">Seconds per step, measured</text>
+  <text class="s" x="24" y="56">Sample consult through the hosted demo, 30 Nov 2026. Shorter is better.</text>
+
+  <!-- scale: 0..4 s over 520 px starting at x=300 -->
+  <line class="grid" x1="300" y1="72" x2="300" y2="262"/>
+  <line class="grid" x1="430" y1="72" x2="430" y2="262"/>
+  <line class="grid" x1="560" y1="72" x2="560" y2="262"/>
+  <line class="grid" x1="690" y1="72" x2="690" y2="262"/>
+  <line class="grid" x1="820" y1="72" x2="820" y2="262"/>
+  <text class="s" x="296" y="280">0</text>
+  <text class="s" x="426" y="280">1</text>
+  <text class="s" x="556" y="280">2</text>
+  <text class="s" x="686" y="280">3</text>
+  <text class="s" x="812" y="280">4 s</text>
+
+  <text class="l" x="24" y="98">Pause noticed, chunk cut</text>
+  <rect class="bar" x="300" y="84" width="58.5" height="22" rx="4"/>
+  <text class="v" x="366" y="100">0.45</text>
+
+  <text class="l" x="24" y="142">23 s chunk to text</text>
+  <rect class="bar" x="300" y="128" width="117" height="22" rx="4"/>
+  <text class="v" x="425" y="144">0.9</text>
+
+  <text class="l" x="24" y="186">One live draft (note so far)</text>
+  <rect class="bar" x="300" y="172" width="286" height="22" rx="4"/>
+  <text class="v" x="594" y="188">2.2</text>
+
+  <text class="l" x="24" y="230">Stop to final prescription</text>
+  <rect class="bar2" x="300" y="216" width="455" height="22" rx="4"/>
+  <text class="v" x="763" y="232">3.5</text>
+</svg>

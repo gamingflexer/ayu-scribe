@@ -3,6 +3,7 @@
 // and is marked for the doctor to check. The model is never asked to guess.
 
 import catalogue from "@/data/medicines.json";
+import common from "@/data/common-medicines.json";
 import { medicineKey, type Medicine } from "./note";
 
 export interface CatalogueItem {
@@ -11,7 +12,16 @@ export interface CatalogueItem {
   composition?: string;
 }
 
-export const CATALOGUE: CatalogueItem[] = (catalogue as { items: CatalogueItem[] }).items;
+// The A-Z list (25-30 per letter) plus a short list of everyday brands.
+export const CATALOGUE: CatalogueItem[] = (() => {
+  const seen = new Set<string>();
+  return [...(common as { items: CatalogueItem[] }).items, ...(catalogue as { items: CatalogueItem[] }).items].filter((c) => {
+    const k = medicineKey(c.name);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+})();
 
 const byKey = new Map(CATALOGUE.map((c) => [medicineKey(c.name), c]));
 
@@ -75,6 +85,8 @@ export function checkMedicines(meds: Medicine[]): Medicine[] {
       ...m,
       heard: m.name,
       name: hit.item.name,
+      // The catalogue name carries the strength ("DOLO 650"); a misheard one ("651 mg") must not ride along.
+      strength: /\d/.test(hit.item.name) ? undefined : m.strength,
       form: m.form || hit.item.form,
       catalogueMatch: hit.match,
     };

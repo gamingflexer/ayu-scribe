@@ -20,6 +20,30 @@ interface DemoStatus {
 }
 type Phase = "idle" | "recording" | "finishing" | "done";
 
+/** POST and read JSON; one retry on a network error or a 5xx. Never throws on an empty body. */
+async function postJson(url: string, init: RequestInit): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
+  let last = { ok: false, status: 0, data: { error: "Network error" } as Record<string, unknown> };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, init);
+      const text = await res.text();
+      let data: Record<string, unknown>;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { error: `Server error (${res.status})` };
+      }
+      if (!res.ok && !data.error) data.error = `Server error (${res.status})`;
+      last = { ok: res.ok, status: res.status, data };
+      if (res.ok || res.status < 500) return last;
+    } catch {
+      /* network error: retry once */
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  return last;
+}
+
 const DRAFT_MIN_NEW_WORDS = 12;
 const DRAFT_MIN_GAP_MS = 20000;
 const STORE = "ayu-scribe:settings";
@@ -101,9 +125,9 @@ export default function Scribe() {
     return h;
   }, []);
 
-  const noteBudget = (data: { left_rupees?: number; open?: boolean }) => {
+  const noteBudget = (data: { left_rupees?: unknown; open?: unknown }) => {
     if (typeof data.left_rupees === "number")
-      setDemo((d) => (d ? { ...d, left_rupees: data.left_rupees, open: data.open ?? d.open } : d));
+      setDemo((d) => (d ? { ...d, left_rupees: data.left_rupees as number, open: typeof data.open === "boolean" ? data.open : d.open } : d));
   };
 
   const renderPdf = useCallback(async (n: Note, live: boolean) => {
@@ -142,14 +166,13 @@ export default function Scribe() {
       setDrafting(true);
       const t0 = performance.now();
       try {
-        const res = await fetch("/api/draft", {
+        const { ok, data } = await postJson("/api/draft", {
           method: "POST",
           headers: { ...headers(), "content-type": "application/json" },
           body: JSON.stringify({ transcript, final }),
         });
-        const data = await res.json();
         noteBudget(data);
-        if (!res.ok) throw new Error(data.error || `Draft failed (${res.status})`);
+        if (!ok) throw new Error(String(data.error));
         const draft = toNote(data.note);
         draft.medicines = checkMedicines(draft.medicines);
         const merged = mergeDraft(noteRef.current, draft);
@@ -186,11 +209,10 @@ export default function Scribe() {
         const form = new FormData();
         form.append("audio", chunk.wav, `chunk_${chunk.index}.wav`);
         try {
-          const res = await fetch("/api/transcribe", { method: "POST", headers: headers(), body: form });
-          const data = await res.json();
+          const { ok, data } = await postJson("/api/transcribe", { method: "POST", headers: headers(), body: form });
           noteBudget(data);
-          if (!res.ok) throw new Error(data.error || `Speech-to-text failed (${res.status})`);
-          texts.current[chunk.index] = data.text || "";
+          if (!ok) throw new Error(String(data.error));
+          texts.current[chunk.index] = String(data.text || "");
           setSegments([...texts.current]);
           maybeDraft();
         } catch (e) {
