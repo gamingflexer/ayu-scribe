@@ -6,7 +6,7 @@
 // anything the doctor types stays as typed.
 
 import { useState } from "react";
-import { AlertTriangle, Users, X } from "lucide-react";
+import { AlertTriangle, Check, Download, Printer, Users, X } from "lucide-react";
 import type { Medicine, Note, PadField, Vitals } from "@/lib/note";
 
 type ListField = "complaints" | "diagnosis" | "history" | "familyHistory" | "tests" | "advice" | "findings";
@@ -16,6 +16,8 @@ export interface PadProps {
   note: Note;
   onEdit: (field: PadField, value: string) => void;
   onRemoveMedicine: (index: number) => void;
+  onPrint: () => void;
+  onDownload: () => void;
 }
 
 const VITALS: { key: keyof Vitals; label: string; unit: string }[] = [
@@ -24,8 +26,10 @@ const VITALS: { key: keyof Vitals; label: string; unit: string }[] = [
   { key: "spo2", label: "SpO2", unit: "%" },
   { key: "temperature", label: "Temp", unit: "°F" },
   { key: "weight", label: "Weight", unit: "kg" },
-  { key: "sugar", label: "Sugar", unit: "mg/dL" },
+  { key: "height", label: "Height", unit: "cm" },
 ];
+// Not on the dashboard's default row; shown once Ayu hears it.
+const EXTRA_VITALS: { key: keyof Vitals; label: string; unit: string }[] = [{ key: "sugar", label: "Sugar", unit: "mg/dL" }];
 
 const FOLLOW_UP_CHIPS = ["3 days", "1 week", "2 weeks", "1 month"];
 
@@ -119,9 +123,14 @@ function MedicineRow({ m, onRemove }: { m: Medicine; onRemove: () => void }) {
     <div className="rx-filled grid grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))_28px] items-start gap-0 border-t border-charcoal/[0.07] px-2 py-2.5 text-shortnote">
       <div className="min-w-0 px-2">
         <p className="font-semibold text-charcoal">{m.name}</p>
-        {m.catalogueMatch === "none" && (
+        {m.composition && <p className="text-body text-charcoal/50">{m.composition}</p>}
+        {m.catalogueMatch === "none" ? (
           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
-            <AlertTriangle size={11} /> Verify name
+            <AlertTriangle size={11} /> Not in the list · verify name
+          </span>
+        ) : (
+          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
+            heard · verify <Check size={11} />
           </span>
         )}
         {m.quote && <p className="mt-0.5 truncate text-body text-charcoal/40" title={m.quote}>“{m.quote}”</p>}
@@ -138,7 +147,7 @@ function MedicineRow({ m, onRemove }: { m: Medicine; onRemove: () => void }) {
   );
 }
 
-export default function Pad({ note, onEdit, onRemoveMedicine }: PadProps) {
+export default function Pad({ note, onEdit, onRemoveMedicine, onPrint, onDownload }: PadProps) {
   const list = (field: ListField, label: string, placeholder: string, rows = 1) => (
     <Section label={label}>
       <Box label={label} value={joinList(field, note[field])} placeholder={placeholder} rows={rows} onCommit={(v) => onEdit(field, v)} />
@@ -153,7 +162,7 @@ export default function Pad({ note, onEdit, onRemoveMedicine }: PadProps) {
       <section aria-label="Vitals and Lab Findings" className="rounded-[16px] bg-white px-3 py-2.5">
         <p className="mb-1.5 text-description font-semibold tracking-[-0.05em] text-charcoal/50">Vitals and Lab Findings</p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {VITALS.map((v) => (
+          {[...VITALS, ...EXTRA_VITALS.filter((v) => note.vitals[v.key])].map((v) => (
             <VitalBox key={v.key} label={v.label} unit={v.unit} value={note.vitals[v.key] || ""} onCommit={(val) => onEdit(`vitals.${v.key}`, val)} />
           ))}
         </div>
@@ -188,7 +197,7 @@ export default function Pad({ note, onEdit, onRemoveMedicine }: PadProps) {
       <div className="flex flex-col gap-1 rounded-[20px] bg-white p-2">
         {list("tests", "Tests", "Type 2–3 letters · comma for another")}
         <Section
-          label="Follow up"
+          label="Follow-up"
           right={
             <span className="flex flex-wrap gap-1">
               {FOLLOW_UP_CHIPS.map((c) => (
@@ -204,11 +213,23 @@ export default function Pad({ note, onEdit, onRemoveMedicine }: PadProps) {
             </span>
           }
         >
-          {text("followUp", "Follow up", "7 days, 2 weeks, 10 Nov… or tap for your usual")}
+          {text("followUp", "Follow-up", "7 days, 2 weeks, 30 Nov… or tap for your usual")}
         </Section>
         {list("advice", "Advice", "Tap for your usual advice · Return for another", 2)}
         <Section label="Referred to">{text("referredTo", "Referred to", "Dr. name, specialty")}</Section>
-        {list("findings", "Notes", "History, on examination · type freely", 2)}
+        {list("findings", "Notes", "Tap for your past notes, or type", 2)}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 rounded-[16px] bg-white px-4 py-2.5" data-testid="rx-bottom-bar">
+        <p className="mr-auto text-description font-semibold text-charcoal/50">
+          {note.medicines.length > 0 && <span className="text-amber-dark">{note.medicines.length} to verify · </span>}1 page
+        </p>
+        <button type="button" onClick={onPrint} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-shortnote font-semibold text-charcoal/70 hover:bg-gray/60">
+          <Printer size={15} /> Print
+        </button>
+        <button type="button" onClick={onDownload} className="inline-flex items-center gap-1.5 rounded-[32px] bg-charcoal px-4 py-2 text-shortnote font-semibold text-white hover:opacity-90">
+          <Download size={15} /> Download PDF
+        </button>
       </div>
 
       {note.otherPeople.length > 0 && (

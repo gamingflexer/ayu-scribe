@@ -24,6 +24,7 @@ export interface Vitals {
   spo2?: string;
   weight?: string;
   sugar?: string;
+  height?: string;
 }
 
 export interface Note {
@@ -137,6 +138,7 @@ export function toNote(raw: unknown): Note {
       spo2: s(vit.spo2),
       weight: s(vit.weight),
       sugar: s(vit.sugar),
+      height: s(vit.height),
     },
     findings: arr(r.findings),
     diagnosis: arr(r.diagnosis),
@@ -171,4 +173,38 @@ export function hasContent(n: Note): boolean {
     Object.values(n.vitals).some(Boolean) ||
     !!n.followUp
   );
+}
+
+const SECTION_NAMES: [keyof Note, string][] = [
+  ["complaints", "symptoms"],
+  ["diagnosis", "diagnosis"],
+  ["history", "past history"],
+  ["familyHistory", "family history"],
+  ["tests", "tests"],
+  ["advice", "advice"],
+  ["followUp", "follow-up"],
+];
+const VITAL_NAMES: Record<string, string> = { pulse: "pulse", bp: "BP", spo2: "SpO2", temperature: "temp", weight: "weight", height: "height", sugar: "sugar" };
+
+const list = (items: string[], max = 2) => (items.length > max ? `${items.slice(0, max).join(", ")} +${items.length - max} more` : items.join(", "));
+
+/** What a draft changed on the pad, said the way the dashboard's status line says it. */
+export function fillSummary(before: Note, after: Note): string {
+  const added = after.medicines.filter((m) => !before.medicines.some((b) => b.name === m.name)).map((m) => m.name.replace(/^(Tablet|Capsule|Syrup)\s+/i, ""));
+  const filled: string[] = [];
+  const updated: string[] = [];
+  for (const [k, v] of Object.entries(after.vitals)) if (v && !before.vitals[k as keyof Vitals]) filled.push(VITAL_NAMES[k] || k);
+  for (const [key, name] of SECTION_NAMES) {
+    const a = JSON.stringify(after[key] ?? "");
+    const b = JSON.stringify(before[key] ?? "");
+    if (a === b) continue;
+    const wasEmpty = !before[key] || (Array.isArray(before[key]) && (before[key] as string[]).length === 0);
+    (wasEmpty ? filled : updated).push(name);
+  }
+  const parts = [
+    added.length ? `Added ${list(added)}` : "",
+    filled.length ? `Filled ${list(filled)}` : "",
+    updated.length ? `Updated ${list(updated)}` : "",
+  ].filter(Boolean);
+  return parts.join(" · ");
 }

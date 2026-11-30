@@ -21,7 +21,7 @@ Return JSON only, with this shape:
 {"patient":{"name":"","age":"","sex":""},
  "complaints":["Fever for 2 days"],
  "history":["Known diabetic for 5 years","No cough"],
- "vitals":{"bp":"130/80","pulse":"","temperature":"","spo2":"","weight":"","sugar":""},
+ "vitals":{"bp":"130/80","pulse":"","temperature":"","spo2":"","weight":"","height":"","sugar":""},
  "findings":[], "diagnosis":[],
  "medicines":[{"name":"Tablet DOLO 650","form":"Tablet","strength":"650 mg","morning":"1","afternoon":"1","night":"1",
    "frequency":"","duration":"5 days","instructions":"After food","quote":"Dolo 650 दिन में तीन बार पाँच दिन"}],

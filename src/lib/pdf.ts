@@ -90,6 +90,7 @@ export async function renderPrescription(note: Note, meta: PdfMeta): Promise<Uin
     v.spo2 && `SpO2 ${v.spo2}`,
     v.weight && `Wt ${v.weight}`,
     v.sugar && `Sugar ${v.sugar}`,
+    v.height && `Ht ${v.height}`,
   ].filter(Boolean);
   if (vitals.length) {
     text("Vitals:", M, 10, bold);

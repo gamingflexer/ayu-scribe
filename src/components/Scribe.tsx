@@ -17,7 +17,7 @@ import {
   Square,
   X,
 } from "lucide-react";
-import { emptyNote, hasContent, medicineKey, mergeDraft, toNote, type Note, type PadField } from "@/lib/note";
+import { emptyNote, fillSummary, hasContent, medicineKey, mergeDraft, toNote, type Note, type PadField } from "@/lib/note";
 import Pad from "./Pad";
 import { checkMedicines, CATALOGUE, tidyMedicines } from "@/lib/medicines";
 import { renderPrescription } from "@/lib/pdf";
@@ -94,6 +94,7 @@ export default function Scribe() {
   const [stats, setStats] = useState({ chunks: 0, drafts: 0, lastDraftMs: 0 });
   const [drafting, setDrafting] = useState(false);
   const [today, setToday] = useState("");
+  const [lastFill, setLastFill] = useState("");
 
   const recorder = useRef<PauseRecorder | null>(null);
   const sampleRef = useRef<HTMLAudioElement | null>(null);
@@ -199,6 +200,8 @@ export default function Scribe() {
         draft.advice = [...draft.advice, ...tidy.advice.filter((a) => !draft.advice.some((x) => x.toLowerCase() === a.toLowerCase()))];
         draft.medicines = draft.medicines.filter((m) => !removed.current.has(medicineKey(m.name)));
         const merged = mergeDraft(noteRef.current, draft, typed.current);
+        const summary = fillSummary(noteRef.current, merged);
+        if (summary) setLastFill(summary);
         noteRef.current = merged;
         setNote(merged);
         await renderPdf(merged, !final);
@@ -276,6 +279,7 @@ export default function Scribe() {
   const reset = () => {
     typed.current = new Set();
     removed.current = new Set();
+    setLastFill("");
     texts.current = [];
     noteRef.current = emptyNote();
     draftState.current = { running: false, lastAt: Date.now(), wordsAtLast: 0, again: false };
@@ -330,6 +334,15 @@ export default function Scribe() {
     setPhase("done");
   };
 
+  const printPdf = () => {
+    const frame = document.querySelector<HTMLIFrameElement>('[data-testid="pdf"]');
+    try {
+      frame?.contentWindow?.print();
+    } catch {
+      if (pdfUrl) window.open(pdfUrl, "_blank");
+    }
+  };
+
   const download = () => {
     if (!pdfUrl) return;
     const a = document.createElement("a");
@@ -345,9 +358,7 @@ export default function Scribe() {
   const fillText =
     phase === "idle"
       ? "Press Start and talk. Ayu fills this pad at each pause."
-      : `${stats.chunks} piece${stats.chunks === 1 ? "" : "s"} heard · ${stats.drafts} draft${stats.drafts === 1 ? "" : "s"}${
-          stats.lastDraftMs ? ` · last ${(stats.lastDraftMs / 1000).toFixed(1)} s` : ""
-        }`;
+      : lastFill || `${stats.chunks} piece${stats.chunks === 1 ? "" : "s"} heard · listening for the first details`
 
   return (
     <div className="flex h-dvh flex-col bg-offwhite text-charcoal">
@@ -415,7 +426,10 @@ export default function Scribe() {
           <div className="flex flex-col gap-3 pb-6">
             <div className="flex min-h-10 items-center gap-2 rounded-[16px] bg-white py-1.5 pl-3 pr-2" role="status" data-testid="rx-fill-strip">
               <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${recording ? "bg-coral motion-safe:animate-pulse" : "bg-charcoal/30"}`} />
-              <p className="min-w-0 flex-1 truncate text-description font-semibold tracking-[-0.03em] text-charcoal">
+              <p
+                className="min-w-0 flex-1 truncate text-description font-semibold tracking-[-0.03em] text-charcoal"
+                title={`${stats.chunks} pieces heard · ${stats.drafts} drafts${stats.lastDraftMs ? ` · last draft ${(stats.lastDraftMs / 1000).toFixed(1)} s` : ""}`}
+              >
                 <span className="text-charcoal/50">{fillLead}</span> · {fillText}
               </p>
               {drafting && <Loader2 size={14} className="shrink-0 animate-spin text-charcoal/40" />}
@@ -455,7 +469,7 @@ export default function Scribe() {
               </p>
             )}
 
-            <Pad note={note} onEdit={editNote} onRemoveMedicine={removeMedicine} />
+            <Pad note={note} onEdit={editNote} onRemoveMedicine={removeMedicine} onPrint={printPdf} onDownload={download} />
 
             <details className="rounded-[16px] bg-white px-4 py-3" open={transcript.length > 0}>
               <summary className="flex cursor-pointer items-center gap-2 text-shortnote font-semibold text-charcoal/70">
