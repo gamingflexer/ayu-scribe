@@ -10,6 +10,7 @@ import {
   KeyRound,
   Loader2,
   Mic,
+  Plus,
   PlayCircle,
   Printer,
   Settings2,
@@ -19,6 +20,8 @@ import {
 } from "lucide-react";
 import { emptyNote, fillSummary, hasContent, medicineKey, mergeDraft, toNote, type Note, type PadField } from "@/lib/note";
 import Pad from "./Pad";
+import { toast, Toaster } from "sonner";
+import { CLINIC } from "@/lib/clinic";
 import { checkMedicines, CATALOGUE, tidyMedicines } from "@/lib/medicines";
 import { renderPrescription } from "@/lib/pdf";
 
@@ -186,6 +189,7 @@ export default function Scribe() {
       ds.running = true;
       setDrafting(true);
       const t0 = performance.now();
+      toast.loading(final ? "Final pass · writing the prescription" : "Writing the prescription draft…", { id: "draft" });
       try {
         const { ok, data } = await postJson("/api/draft", {
           method: "POST",
@@ -202,6 +206,7 @@ export default function Scribe() {
         const merged = mergeDraft(noteRef.current, draft, typed.current);
         const summary = fillSummary(noteRef.current, merged);
         if (summary) setLastFill(summary);
+        toast.success(summary || (final ? "Prescription ready" : "Draft checked · nothing new"), { id: "draft", duration: 2500 });
         noteRef.current = merged;
         setNote(merged);
         await renderPdf(merged, !final);
@@ -210,6 +215,7 @@ export default function Scribe() {
         setStats((s) => ({ ...s, drafts: s.drafts + 1, lastDraftMs: Math.round(performance.now() - t0) }));
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
+        toast.error("The draft failed; it will try again at the next pause", { id: "draft" });
       } finally {
         ds.running = false;
         setDrafting(false);
@@ -231,6 +237,8 @@ export default function Scribe() {
   const onChunk = useCallback(
     (chunk: Chunk) => {
       setStats((s) => ({ ...s, chunks: s.chunks + 1 }));
+      const tid = `stt-${chunk.index}`;
+      toast.loading("Processing audio · transcript incoming", { id: tid, description: `${Math.round(chunk.durationMs / 1000)} s piece, cut at a ${chunk.cutReason === "pause" ? "pause" : "long stretch"}` });
       const job = (async () => {
         const form = new FormData();
         form.append("audio", chunk.wav, `chunk_${chunk.index}.wav`);
@@ -239,11 +247,14 @@ export default function Scribe() {
           noteBudget(data);
           if (!ok) throw new Error(String(data.error));
           texts.current[chunk.index] = String(data.text || "");
+          const words = (String(data.text || "").match(/\S+/g) || []).length;
+          toast.success(words ? `Transcript in · ${words} words` : "Nothing said in that piece", { id: tid, description: undefined, duration: 1800 });
           setSegments([...texts.current]);
           maybeDraft();
         } catch (e) {
           texts.current[chunk.index] = "";
           setError(e instanceof Error ? e.message : String(e));
+          toast.error("That piece could not be transcribed", { id: tid, description: undefined });
         }
       })();
       pending.current.add(job);
@@ -262,6 +273,23 @@ export default function Scribe() {
     else if (field === "advice" || field === "findings") n[field] = split(value, /\n/);
     else if (field === "followUp" || field === "referredTo" || field === "notes") n[field] = value.trim() || undefined;
     else n[field as "complaints" | "diagnosis" | "history" | "familyHistory" | "tests"] = split(value, /[,;\n]/);
+    noteRef.current = n;
+    setNote(n);
+    renderPdf(n, phase === "recording");
+  };
+  const addMedicine = (item: { name: string; form?: string; composition?: string }) => {
+    const key = medicineKey(item.name);
+    removed.current.delete(key);
+    if (noteRef.current.medicines.some((m) => medicineKey(m.name) === key)) return;
+    const row: Note["medicines"][number] = { name: item.name, form: item.form, composition: item.composition, catalogueMatch: "exact", source: "typed" };
+    const n = { ...noteRef.current, medicines: [...noteRef.current.medicines, row] };
+    noteRef.current = n;
+    setNote(n);
+    renderPdf(n, phase === "recording");
+  };
+  const editMedicine = (index: number, patch: Partial<Note["medicines"][number]>) => {
+    const medicines = noteRef.current.medicines.map((m, i) => (i === index ? { ...m, ...patch, source: "typed" as const } : m));
+    const n = { ...noteRef.current, medicines };
     noteRef.current = n;
     setNote(n);
     renderPdf(n, phase === "recording");
@@ -312,6 +340,7 @@ export default function Scribe() {
       }
       await rec.start(sample);
       setPhase("recording");
+      toast(useSample ? "Playing the sample consult" : "Listening", { description: "Ayu cuts the audio at each pause and fills the pad as you talk." });
     } catch (e) {
       setError(e instanceof Error && e.name === "NotAllowedError" ? "Microphone permission was denied" : String(e));
       setPhase("idle");
@@ -362,6 +391,25 @@ export default function Scribe() {
 
   return (
     <div className="flex h-dvh flex-col bg-offwhite text-charcoal">
+      <Toaster position="bottom-right" richColors closeButton toastOptions={{ style: { fontFamily: "var(--font-inter)", letterSpacing: "-0.02em" } }} />
+      {/* Clinic bar: the sample clinic's logo and the signed-in doctor. */}
+      <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-2">
+        <span className="grid size-8 place-items-center rounded-full bg-coral text-white" aria-hidden>
+          <Plus size={18} strokeWidth={3} />
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-shortnote font-semibold">{CLINIC.name}</p>
+          <p className="truncate text-body text-charcoal/50">{CLINIC.tagline}</p>
+        </div>
+        <span className="ml-1 hidden rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark sm:inline">Sample clinic</span>
+        <div className="ml-auto flex items-center gap-2">
+          <div className="hidden text-right sm:block">
+            <p className="text-description font-semibold">{CLINIC.doctor}</p>
+            <p className="text-body text-charcoal/50">{CLINIC.degrees}</p>
+          </div>
+          <span className="grid size-8 place-items-center rounded-full bg-blue-light text-description font-semibold text-charcoal">{CLINIC.initials}</span>
+        </div>
+      </div>
       {/* Header: title, the one next step, keys and download. */}
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-2.5">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-gray/70 px-3 py-1.5 text-shortnote font-semibold text-charcoal">
@@ -369,8 +417,11 @@ export default function Scribe() {
           <span className="font-medium text-charcoal/50">· draft</span>
         </span>
         <div className="min-w-0">
-          <p className="truncate text-headline font-semibold">Demo Patient</p>
-          <p className="text-body text-charcoal/50">{today} · Ayu Scribe demo</p>
+          <p className="truncate text-headline font-semibold">
+            {note.patient.name || "Walk-in patient"}
+            {(note.patient.age || note.patient.sex) && <span className="font-medium text-charcoal/50"> · {[note.patient.age, note.patient.sex].filter(Boolean).join(" ")}</span>}
+          </p>
+          <p className="text-body text-charcoal/50">{CLINIC.patientId} · {today}</p>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-gray/70 px-3 py-1.5 text-description font-semibold text-charcoal/70" data-testid="mode-badge">
@@ -469,7 +520,7 @@ export default function Scribe() {
               </p>
             )}
 
-            <Pad note={note} onEdit={editNote} onRemoveMedicine={removeMedicine} onPrint={printPdf} onDownload={download} />
+            <Pad note={note} onEdit={editNote} onRemoveMedicine={removeMedicine} onAddMedicine={addMedicine} onEditMedicine={editMedicine} onPrint={printPdf} onDownload={download} />
 
             <details className="rounded-[16px] bg-white px-4 py-3" open={transcript.length > 0}>
               <summary className="flex cursor-pointer items-center gap-2 text-shortnote font-semibold text-charcoal/70">

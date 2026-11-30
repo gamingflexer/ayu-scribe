@@ -6,7 +6,9 @@
 // anything the doctor types stays as typed.
 
 import { useState } from "react";
-import { AlertTriangle, Check, Download, Printer, Users, X } from "lucide-react";
+import { AlertTriangle, Check, Download, Plus, Printer, Search, Users, X } from "lucide-react";
+import { CATALOGUE, searchCatalogue, type CatalogueItem } from "@/lib/medicines";
+import SUGGESTIONS from "@/data/suggestions.json";
 import type { Medicine, Note, PadField, Vitals } from "@/lib/note";
 
 type ListField = "complaints" | "diagnosis" | "history" | "familyHistory" | "tests" | "advice" | "findings";
@@ -16,6 +18,8 @@ export interface PadProps {
   note: Note;
   onEdit: (field: PadField, value: string) => void;
   onRemoveMedicine: (index: number) => void;
+  onAddMedicine: (item: CatalogueItem) => void;
+  onEditMedicine: (index: number, patch: Partial<Medicine>) => void;
   onPrint: () => void;
   onDownload: () => void;
 }
@@ -40,28 +44,54 @@ export function joinList(field: ListField, items: string[]): string {
   return items.join(field === "advice" || field === "findings" ? "\n" : ", ");
 }
 
-/** A box that shows what Ayu filled, and becomes the doctor's own text once he types in it. */
+/** A box that shows what Ayu filled, and becomes the doctor's own text once he types in it.
+ *  On focus it offers suggestions, as the dashboard does; a tap adds one. */
 function Box({
   value,
   placeholder,
   rows = 1,
   label,
   onCommit,
+  suggestions = [],
+  sep = ", ",
 }: {
   value: string;
   placeholder: string;
   rows?: number;
   label: string;
   onCommit: (value: string) => void;
+  suggestions?: string[];
+  sep?: ", " | "\n" | "replace";
 }) {
   const [editing, setEditing] = useState<string | null>(null);
+  const text = editing ?? value;
+  const splitter = sep === "\n" ? /\n/ : /,/;
+  const parts = sep === "replace" ? [text] : text.split(splitter);
+  const partial = (parts[parts.length - 1] || "").trim().toLowerCase();
+  const have = new Set(parts.map((p) => p.trim().toLowerCase()).filter(Boolean));
+  const shown =
+    editing === null
+      ? []
+      : suggestions
+          .filter((x) => !have.has(x.toLowerCase()))
+          .filter((x) => !partial || x.toLowerCase().includes(partial) || have.has(partial))
+          .slice(0, 10);
+  const add = (item: string) => {
+    let next: string;
+    if (sep === "replace") next = item;
+    else {
+      const keep = have.has(partial) || !partial ? parts : parts.slice(0, -1);
+      next = [...keep.map((p) => p.trim()).filter(Boolean), item].join(sep === "\n" ? "\n" : ", ");
+    }
+    setEditing(next);
+  };
   return (
     <div className="relative">
       {editing === null && value && <span key={value} aria-hidden className="rx-filled pointer-events-none absolute inset-0 rounded-[12px]" />}
       <textarea
         aria-label={label}
-        rows={Math.max(rows, editing === null ? Math.min(6, value.split("\n").length) : rows)}
-        value={editing ?? value}
+        rows={Math.max(rows, Math.min(6, text.split("\n").length))}
+        value={text}
         placeholder={placeholder}
         onFocus={() => setEditing(value)}
         onChange={(e) => setEditing(e.target.value)}
@@ -71,6 +101,23 @@ function Box({
         }}
         className={boxClass}
       />
+      {shown.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap gap-1.5 px-1" data-testid="suggestions">
+          {shown.map((x) => (
+            <button
+              key={x}
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault(); // keep the box focused so taps add up
+                add(x);
+              }}
+              className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-description font-semibold text-charcoal ring-1 ring-charcoal/15 hover:bg-offwhite"
+            >
+              <Plus size={12} className="text-charcoal/40" /> {x}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -117,29 +164,57 @@ function frequency(m: Medicine): string {
   return m.frequency || "";
 }
 
-function MedicineRow({ m, onRemove }: { m: Medicine; onRemove: () => void }) {
+/** One editable cell in a medicine row; commits on blur or Enter. */
+function Cell({ value, label, onCommit, bold }: { value: string; label: string; onCommit: (v: string) => void; bold?: boolean }) {
+  const [editing, setEditing] = useState<string | null>(null);
+  return (
+    <input
+      aria-label={label}
+      value={editing ?? value}
+      onFocus={() => setEditing(value)}
+      onChange={(e) => setEditing(e.target.value)}
+      onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+      onBlur={() => {
+        if (editing !== null && editing !== value) onCommit(editing.trim());
+        setEditing(null);
+      }}
+      className={`w-full min-w-0 rounded-[8px] bg-transparent px-2 py-0.5 text-shortnote outline-none hover:bg-gray/50 focus:bg-gray/70 ${bold ? "font-semibold" : "text-charcoal/70"}`}
+    />
+  );
+}
+
+function MedicineRow({ m, onRemove, onEdit }: { m: Medicine; onRemove: () => void; onEdit: (patch: Partial<Medicine>) => void }) {
   const dose = [m.morning, m.afternoon, m.night].find((x) => x && x !== "0") || "";
+  const setFrequency = (v: string) => {
+    const pattern = v.match(/^\s*([\d½/.]+)\s*-\s*([\d½/.]+)\s*-\s*([\d½/.]+)\s*$/);
+    onEdit(pattern ? { morning: pattern[1], afternoon: pattern[2], night: pattern[3], frequency: undefined } : { morning: undefined, afternoon: undefined, night: undefined, frequency: v });
+  };
   return (
     <div className="rx-filled grid grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))_28px] items-start gap-0 border-t border-charcoal/[0.07] px-2 py-2.5 text-shortnote">
       <div className="min-w-0 px-2">
         <p className="font-semibold text-charcoal">{m.name}</p>
         {m.composition && <p className="text-body text-charcoal/50">{m.composition}</p>}
-        {m.catalogueMatch === "none" ? (
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
-            <AlertTriangle size={11} /> Not in the list · verify name
-          </span>
-        ) : (
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
-            heard · verify <Check size={11} />
-          </span>
-        )}
-        {m.quote && <p className="mt-0.5 truncate text-body text-charcoal/40" title={m.quote}>“{m.quote}”</p>}
+        {m.source !== "typed" &&
+          (m.catalogueMatch === "none" ? (
+            <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
+              <AlertTriangle size={11} /> Not in the list · verify name
+            </span>
+          ) : (
+            <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-light px-2 py-0.5 text-body font-semibold text-amber-dark">
+              heard · verify <Check size={11} />
+            </span>
+          ))}
+        {m.quote && m.source !== "typed" && <p className="mt-0.5 truncate text-body text-charcoal/40" title={m.quote}>“{m.quote}”</p>}
       </div>
-      <span className="px-2 font-semibold">{dose}</span>
-      <span className="px-2 text-charcoal/70">{m.form || ""}</span>
-      <span className="px-2 text-charcoal/70">{m.instructions || ""}</span>
-      <span className="px-2 font-semibold">{frequency(m)}</span>
-      <span className="px-2 text-charcoal/70">{m.duration || ""}</span>
+      <Cell label={`${m.name} dosage`} value={dose} bold onCommit={(v) => {
+        const parts = [m.morning, m.afternoon, m.night];
+        if (parts.some((x) => x && x !== "0")) onEdit({ morning: m.morning && m.morning !== "0" ? v : m.morning, afternoon: m.afternoon && m.afternoon !== "0" ? v : m.afternoon, night: m.night && m.night !== "0" ? v : m.night });
+        else onEdit({ morning: v });
+      }} />
+      <Cell label={`${m.name} unit`} value={m.form || ""} onCommit={(v) => onEdit({ form: v })} />
+      <Cell label={`${m.name} when`} value={m.instructions || ""} onCommit={(v) => onEdit({ instructions: v })} />
+      <Cell label={`${m.name} frequency`} value={frequency(m)} bold onCommit={setFrequency} />
+      <Cell label={`${m.name} duration`} value={m.duration || ""} onCommit={(v) => onEdit({ duration: v })} />
       <button type="button" onClick={onRemove} aria-label={`Remove ${m.name}`} className="grid size-6 place-items-center rounded-full text-charcoal/35 hover:bg-gray hover:text-charcoal">
         <X size={14} />
       </button>
@@ -147,14 +222,100 @@ function MedicineRow({ m, onRemove }: { m: Medicine; onRemove: () => void }) {
   );
 }
 
-export default function Pad({ note, onEdit, onRemoveMedicine, onPrint, onDownload }: PadProps) {
+/** "+ Add row": type 2-3 letters, pick from the doctor's catalogue. */
+function MedicineSearch({ onPick, heard }: { onPick: (item: CatalogueItem) => void; heard: boolean }) {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  // Empty box: the everyday medicines first, as the dashboard shows the doctor's usual ones.
+  const results = query.trim() ? searchCatalogue(query) : CATALOGUE.slice(0, 8);
+  const pick = (item: CatalogueItem) => {
+    onPick(item);
+    setQuery("");
+    setActive(0);
+  };
+  return (
+    <div className="relative border-t border-charcoal/[0.07] px-4 py-2.5">
+      <label className="flex items-center gap-2">
+        {query ? <Search size={14} className="text-charcoal/40" /> : <Plus size={14} className="text-charcoal/50" />}
+        <input
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+            setActive(0);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+          onKeyDown={(e) => {
+            if (!results.length) return;
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive((a) => (a + 1) % results.length);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive((a) => (a - 1 + results.length) % results.length);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              pick(results[active]);
+            } else if (e.key === "Escape") setOpen(false);
+          }}
+          placeholder={heard ? "Add row · type 2–3 letters of a medicine" : "Medicines appear here as they are said · or type 2–3 letters to add one"}
+          aria-label="Add a medicine"
+          role="combobox"
+          aria-expanded={open && results.length > 0}
+          aria-controls="rx-medicine-suggestions"
+          className="w-full bg-transparent text-shortnote font-semibold text-charcoal outline-none placeholder:font-semibold placeholder:text-charcoal/40"
+          data-testid="medicine-search"
+        />
+      </label>
+      {open && results.length > 0 && (
+        <ul id="rx-medicine-suggestions" role="listbox" className="absolute left-3 right-3 top-full z-10 mt-1 max-h-72 overflow-y-auto rounded-[16px] bg-white p-1.5 shadow-lg ring-1 ring-charcoal/10">
+          {results.map((r, i) => (
+            <li
+              key={r.name}
+              role="option"
+              aria-selected={i === active}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(r);
+              }}
+              onMouseEnter={() => setActive(i)}
+              className={`cursor-pointer rounded-[10px] px-3 py-2 ${i === active ? "bg-gray/70" : ""}`}
+            >
+              <p className="text-shortnote font-semibold text-charcoal">{r.name}</p>
+              {r.composition && <p className="text-body text-charcoal/50">{r.composition}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default function Pad({ note, onEdit, onRemoveMedicine, onAddMedicine, onEditMedicine, onPrint, onDownload }: PadProps) {
   const list = (field: ListField, label: string, placeholder: string, rows = 1) => (
     <Section label={label}>
-      <Box label={label} value={joinList(field, note[field])} placeholder={placeholder} rows={rows} onCommit={(v) => onEdit(field, v)} />
+      <Box
+        label={label}
+        value={joinList(field, note[field])}
+        placeholder={placeholder}
+        rows={rows}
+        suggestions={(SUGGESTIONS as Record<string, string[]>)[field]}
+        sep={field === "advice" || field === "findings" ? "\n" : ", "}
+        onCommit={(v) => onEdit(field, v)}
+      />
     </Section>
   );
   const text = (field: TextField, label: string, placeholder: string) => (
-    <Box label={label} value={note[field] || ""} placeholder={placeholder} onCommit={(v) => onEdit(field, v)} />
+    <Box
+      label={label}
+      value={note[field] || ""}
+      placeholder={placeholder}
+      suggestions={(SUGGESTIONS as Record<string, string[]>)[field]}
+      sep="replace"
+      onCommit={(v) => onEdit(field, v)}
+    />
   );
 
   return (
@@ -186,11 +347,9 @@ export default function Pad({ note, onEdit, onRemoveMedicine, onPrint, onDownloa
             <span />
           </div>
           {note.medicines.map((m, i) => (
-            <MedicineRow key={`${m.name}-${i}`} m={m} onRemove={() => onRemoveMedicine(i)} />
+            <MedicineRow key={`${m.name}-${i}`} m={m} onRemove={() => onRemoveMedicine(i)} onEdit={(patch) => onEditMedicine(i, patch)} />
           ))}
-          <p className="border-t border-charcoal/[0.07] px-4 py-3 text-shortnote font-semibold text-charcoal/40">
-            {note.medicines.length ? "Medicines heard so far. Remove any that are wrong." : "Medicines appear here as they are said."}
-          </p>
+          <MedicineSearch onPick={onAddMedicine} heard={note.medicines.length > 0} />
         </div>
       </div>
 

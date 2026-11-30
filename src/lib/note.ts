@@ -15,6 +15,7 @@ export interface Medicine {
   quote?: string; // the words in the transcript this row comes from
   composition?: string; // from the catalogue, when the name matched
   catalogueMatch?: "exact" | "close" | "none";
+  source?: "heard" | "typed"; // typed = the doctor added or edited it; drafts leave it alone
 }
 
 export interface Vitals {
@@ -98,7 +99,7 @@ export function mergeDraft(current: Note, draft: Note, typed: Set<PadField> = ne
     const k = medicineKey(m.name);
     const i = meds.findIndex((x) => medicineKey(x.name) === k);
     if (i === -1) meds.push(m);
-    else meds[i] = { ...meds[i], ...Object.fromEntries(Object.entries(m).filter(([, v]) => v)) };
+    else if (meds[i].source !== "typed") meds[i] = { ...meds[i], ...Object.fromEntries(Object.entries(m).filter(([, v]) => v)) };
   }
   return {
     patient: { ...current.patient, ...Object.fromEntries(Object.entries(draft.patient).filter(([, v]) => v)) },

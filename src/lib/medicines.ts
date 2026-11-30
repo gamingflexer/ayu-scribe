@@ -125,3 +125,20 @@ export function tidyMedicines(meds: Medicine[]): { medicines: Medicine[]; advice
   });
   return { medicines, advice };
 }
+
+/** Suggestions while the doctor types a medicine: brand starts with the text first, then brand or composition contains it. */
+export function searchCatalogue(query: string, limit = 8): CatalogueItem[] {
+  const q = query.trim().toLowerCase().replace(/\s+/g, " ");
+  if (q.length < 2) return [];
+  const brand = (c: CatalogueItem) => c.name.toLowerCase().replace(/^(tablet|capsule|syrup|suspension|injection|drops?|cream|gel|ointment|spray|tab|cap|syp|inj)\s+/, "");
+  const starts: CatalogueItem[] = [];
+  const contains: CatalogueItem[] = [];
+  const byComposition: CatalogueItem[] = [];
+  for (const c of CATALOGUE) {
+    const b = brand(c);
+    if (b.startsWith(q)) starts.push(c);
+    else if (b.includes(q)) contains.push(c);
+    else if ((c.composition || "").toLowerCase().includes(q)) byComposition.push(c);
+  }
+  return [...starts, ...contains, ...byComposition].slice(0, limit);
+}
