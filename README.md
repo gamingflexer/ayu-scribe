@@ -16,10 +16,7 @@ cd ayu-scribe
 docker compose up
 ```
 
-Open <http://localhost:3000>. The app asks how to run:
-
-- **Use my own keys.** Paste a [Sarvam](https://dashboard.sarvam.ai) key (speech) and a [Gemini](https://aistudio.google.com/apikey) key (note). They stay in your browser and pass through the app server with each request. They are never stored. A missing key shows **"key not set"** and nothing breaks.
-- **Try the demo.** Uses the hosted demo, with a small shared budget, until 3 Dec 2026. It works only where the server has `AYU_DEMO_KEY` set, as on the live demo. Elsewhere it shows "Demo key not set on this server".
+Open <http://localhost:3000>. The app asks for your keys: a [Sarvam](https://dashboard.sarvam.ai) key (speech) and a [Gemini](https://aistudio.google.com/apikey) key (note). They stay in your browser and pass through the app server with each request. They are never stored. A missing key shows **"key not set"** and nothing breaks.
 
 No microphone? Press **Sample consult**. It plays a recorded mock consultation (about 4 minutes, acted, no real patient) through the same pipeline.
 
@@ -53,7 +50,7 @@ pnpm dev
 
 ![Timings from one run of the sample consult](docs/timings.svg)
 
-From one browser run of an earlier 73-second test consult (`e2e/scribe.e2e.mjs demo`). The first text showed 12.5 s after Play. The prescription was complete 3.5 s after the audio ended.
+From one browser run of an earlier 73-second test consult. The first text showed 12.5 s after Play. The prescription was complete 3.5 s after the audio ended.
 
 ## Project layout
 
@@ -62,7 +59,6 @@ src/
   app/page.tsx            the screen
   app/api/transcribe      speech for one chunk
   app/api/draft           transcript so far -> note
-  app/api/demo            is the hosted demo open?
   components/Scribe.tsx   recorder, live transcript, PDF panel
   lib/recorder.ts         pause cutting and WAV encoding
   lib/medicines.ts        catalogue matching

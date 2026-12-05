@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: the browser records and cuts audio, the app server routes speech and drafting calls to your keys or the hosted demo, and the browser checks medicines and renders the PDF">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: the browser records and cuts audio, the app server passes speech and drafting calls through to the providers with your keys, and the browser checks medicines and renders the PDF">
   <style>
     .bg { fill: #ffffff; }
     .box { fill: #f6f8f9; stroke: #d5dbe0; }
@@ -47,32 +47,23 @@
   <text class="s" x="394" y="160">Next.js route handlers</text>
   <text class="s" x="394" y="196">/api/transcribe</text>
   <text class="s" x="394" y="218">/api/draft</text>
-  <text class="s" x="394" y="240">/api/demo</text>
   <text class="lbl" x="394" y="282">keys pass through,</text>
   <text class="lbl" x="394" y="298">never stored</text>
 
   <!-- Providers -->
-  <rect class="box" x="624" y="40" width="232" height="150" rx="12"/>
-  <text class="t" x="644" y="70">Your keys</text>
-  <text class="s" x="644" y="98">Speech: Sarvam (Indian languages,</text>
-  <text class="s" x="644" y="116">code-mixed)</text>
-  <text class="s" x="644" y="142">Note: Gemini Flash-Lite,</text>
-  <text class="s" x="644" y="160">JSON out</text>
-
-  <rect class="alt" x="624" y="230" width="232" height="150" rx="12"/>
-  <text class="t" x="644" y="260">Hosted demo</text>
-  <text class="s" x="644" y="288">Same two steps on Ayu's</text>
-  <text class="s" x="644" y="306">servers, one shared budget,</text>
-  <text class="s" x="644" y="324">for the hackathon only</text>
+  <rect class="box" x="624" y="135" width="232" height="150" rx="12"/>
+  <text class="t" x="644" y="165">Your keys</text>
+  <text class="s" x="644" y="193">Speech: Sarvam (Indian languages,</text>
+  <text class="s" x="644" y="211">code-mixed)</text>
+  <text class="s" x="644" y="237">Note: Gemini Flash-Lite,</text>
+  <text class="s" x="644" y="255">JSON out</text>
 
   <!-- Arrows -->
   <path class="arr" d="M304 104 H340 V170 H372" marker-end="url(#a)"/>
   <text class="lbl" x="312" y="96">chunk</text>
   <path class="arr" d="M372 250 H340 V184 H304" marker-end="url(#a)"/>
   <text class="lbl" x="346" y="268">note</text>
-  <path class="arr" d="M574 170 H600 V115 H622" marker-end="url(#a)"/>
-  <path class="arr" d="M574 250 H600 V305 H622" marker-end="url(#a)"/>
-  <text class="lbl" x="582" y="94">or</text>
+  <path class="arr" d="M574 210 H622" marker-end="url(#a)"/>
   <path class="arr" d="M174 216 V230" marker-end="url(#a)"/>
   <path class="arr" d="M174 296 V310" marker-end="url(#a)"/>
 </svg>

@@ -14,7 +14,6 @@ import {
   PlayCircle,
   Printer,
   Settings2,
-  Sparkles,
   Square,
   X,
 } from "lucide-react";
@@ -25,17 +24,9 @@ import { CLINIC } from "@/lib/clinic";
 import { checkMedicines, CATALOGUE, tidyMedicines } from "@/lib/medicines";
 import { renderPrescription } from "@/lib/pdf";
 
-type Mode = "demo" | "own";
 interface Keys {
   sarvam: string;
   gemini: string;
-}
-interface DemoStatus {
-  configured: boolean;
-  open: boolean;
-  left_rupees?: number;
-  budget_rupees?: number;
-  reason?: string;
 }
 type Phase = "idle" | "recording" | "finishing" | "done";
 
@@ -67,14 +58,14 @@ const DRAFT_MIN_NEW_WORDS = 12;
 const DRAFT_MIN_GAP_MS = 20000;
 const STORE = "ayu-scribe:settings";
 
-function load(): { mode?: Mode; keys?: Keys } {
+function load(): { keys?: Keys } {
   try {
     return JSON.parse(localStorage.getItem(STORE) || "{}");
   } catch {
     return {};
   }
 }
-function save(v: { mode: Mode; keys: Keys }) {
+function save(v: { keys: Keys }) {
   try {
     localStorage.setItem(STORE, JSON.stringify(v));
   } catch {
@@ -83,9 +74,7 @@ function save(v: { mode: Mode; keys: Keys }) {
 }
 
 export default function Scribe() {
-  const [mode, setMode] = useState<Mode>("demo");
   const [keys, setKeys] = useState<Keys>({ sarvam: "", gemini: "" });
-  const [demo, setDemo] = useState<DemoStatus | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [segments, setSegments] = useState<string[]>([]);
@@ -107,7 +96,6 @@ export default function Scribe() {
   const typed = useRef<Set<PadField>>(new Set());
   const removed = useRef<Set<string>>(new Set());
   const draftState = useRef({ running: false, lastAt: 0, wordsAtLast: 0, again: false });
-  const modeRef = useRef<Mode>("demo");
   const keysRef = useRef<Keys>({ sarvam: "", gemini: "" });
 
   useEffect(() => {
@@ -115,44 +103,20 @@ export default function Scribe() {
     const s = load();
     /* eslint-disable react-hooks/set-state-in-effect */
     setToday(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }));
-    if (s.mode) setMode(s.mode);
     if (s.keys) setKeys(s.keys);
-    if (!s.mode) setShowSettings(true); // first visit: ask how to run it
-    fetch("/api/demo")
-      .then((r) => r.json())
-      .then(setDemo)
-      .catch(() => setDemo({ configured: false, open: false, reason: "Demo API unreachable" }));
+    else setShowSettings(true); // first visit: ask for the keys
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   useEffect(() => {
-    modeRef.current = mode;
     keysRef.current = keys;
-  }, [mode, keys]);
+  }, [keys]);
 
-  const missing =
-    mode === "own"
-      ? [!keys.sarvam && "Sarvam key not set", !keys.gemini && "Gemini key not set"].filter(Boolean).join(" · ")
-      : !demo
-        ? ""
-        : !demo.configured
-          ? "Demo key not set on this server"
-          : !demo.open
-            ? demo.reason || "The demo budget is used up"
-            : "";
+  const missing = [!keys.sarvam && "Sarvam key not set", !keys.gemini && "Gemini key not set"].filter(Boolean).join(" · ");
 
-  const headers = useCallback((): Record<string, string> => {
-    const h: Record<string, string> = { "x-mode": modeRef.current };
-    if (modeRef.current === "own") {
-      h["x-sarvam-key"] = keysRef.current.sarvam;
-      h["x-gemini-key"] = keysRef.current.gemini;
-    }
-    return h;
-  }, []);
-
-  const noteBudget = (data: { left_rupees?: unknown; open?: unknown }) => {
-    if (typeof data.left_rupees === "number")
-      setDemo((d) => (d ? { ...d, left_rupees: data.left_rupees as number, open: typeof data.open === "boolean" ? data.open : d.open } : d));
-  };
+  const headers = useCallback(
+    (): Record<string, string> => ({ "x-sarvam-key": keysRef.current.sarvam, "x-gemini-key": keysRef.current.gemini }),
+    [],
+  );
 
   const renderPdf = useCallback(async (n: Note, live: boolean) => {
     const bytes = await renderPrescription(n, { date: new Date(), live });
@@ -196,7 +160,6 @@ export default function Scribe() {
           headers: { ...headers(), "content-type": "application/json" },
           body: JSON.stringify({ transcript, final }),
         });
-        noteBudget(data);
         if (!ok) throw new Error(String(data.error));
         const draft = toNote(data.note);
         const tidy = tidyMedicines(checkMedicines(draft.medicines));
@@ -244,7 +207,6 @@ export default function Scribe() {
         form.append("audio", chunk.wav, `chunk_${chunk.index}.wav`);
         try {
           const { ok, data } = await postJson("/api/transcribe", { method: "POST", headers: headers(), body: form });
-          noteBudget(data);
           if (!ok) throw new Error(String(data.error));
           texts.current[chunk.index] = String(data.text || "");
           const words = (String(data.text || "").match(/\S+/g) || []).length;
@@ -424,12 +386,6 @@ export default function Scribe() {
           <p className="text-body text-charcoal/50">{CLINIC.patientId} · {today}</p>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gray/70 px-3 py-1.5 text-description font-semibold text-charcoal/70" data-testid="mode-badge">
-            {mode === "demo" ? <Sparkles size={13} /> : <KeyRound size={13} />}
-            {mode === "demo"
-              ? `Demo${typeof demo?.left_rupees === "number" ? ` · ₹${demo.left_rupees.toFixed(2)} left` : ""}`
-              : "Your keys"}
-          </span>
           <button
             onClick={() => setShowSettings(true)}
             disabled={busy}
@@ -554,14 +510,11 @@ export default function Scribe() {
 
       {showSettings && (
         <Settings
-          mode={mode}
           keys={keys}
-          demo={demo}
           onClose={() => setShowSettings(false)}
-          onSave={(m, k) => {
-            setMode(m);
+          onSave={(k) => {
             setKeys(k);
-            save({ mode: m, keys: k });
+            save({ keys: k });
             setShowSettings(false);
           }}
         />
@@ -570,69 +523,38 @@ export default function Scribe() {
   );
 }
 
-function Settings(props: {
-  mode: Mode;
-  keys: Keys;
-  demo: DemoStatus | null;
-  onClose: () => void;
-  onSave: (m: Mode, k: Keys) => void;
-}) {
-  const [mode, setMode] = useState<Mode>(props.mode);
+function Settings(props: { keys: Keys; onClose: () => void; onSave: (k: Keys) => void }) {
   const [keys, setKeys] = useState<Keys>(props.keys);
-  const demoNote = !props.demo
-    ? "Checking…"
-    : !props.demo.configured
-      ? "Not available here: demo key not set on this server."
-      : props.demo.open
-        ? `Runs on Ayu's hosted models. Shared budget: ₹${(props.demo.left_rupees ?? 0).toFixed(2)} of ₹${props.demo.budget_rupees ?? 20} left.`
-        : props.demo.reason || "The demo budget is used up.";
   return (
-    <div className="fixed inset-0 z-10 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="How should Ayu Scribe run?">
+    <div className="fixed inset-0 z-10 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Your API keys">
       <div className="w-full max-w-md rounded-[20px] bg-white p-5 shadow-xl">
-        <h2 className="text-lg font-semibold">How should it run?</h2>
-        <div className="mt-4 space-y-3">
-          <label className={`block cursor-pointer rounded-[16px] border p-4 ${mode === "demo" ? "border-coral" : "border-line"}`}>
-            <div className="flex items-center gap-2">
-              <input type="radio" name="mode" checked={mode === "demo"} onChange={() => setMode("demo")} data-testid="mode-demo" />
-              <span className="font-medium">Try the demo</span>
-            </div>
-            <p className="mt-1 text-sm text-charcoal/50">{demoNote}</p>
-          </label>
-          <label className={`block cursor-pointer rounded-[16px] border p-4 ${mode === "own" ? "border-coral" : "border-line"}`}>
-            <div className="flex items-center gap-2">
-              <input type="radio" name="mode" checked={mode === "own"} onChange={() => setMode("own")} data-testid="mode-own" />
-              <span className="font-medium">Use my own keys</span>
-            </div>
-            <p className="mt-1 text-sm text-charcoal/50">Kept in this browser only and sent with each request. Never stored on a server.</p>
-            {mode === "own" && (
-              <div className="mt-3 space-y-2">
-                <input
-                  type="password"
-                  placeholder="Sarvam API key"
-                  value={keys.sarvam}
-                  onChange={(e) => setKeys({ ...keys, sarvam: e.target.value.trim() })}
-                  className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
-                  autoComplete="off"
-                  data-testid="sarvam-key"
-                />
-                <input
-                  type="password"
-                  placeholder="Gemini API key"
-                  value={keys.gemini}
-                  onChange={(e) => setKeys({ ...keys, gemini: e.target.value.trim() })}
-                  className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
-                  autoComplete="off"
-                  data-testid="gemini-key"
-                />
-              </div>
-            )}
-          </label>
+        <h2 className="text-lg font-semibold">Your API keys</h2>
+        <p className="mt-1 text-sm text-charcoal/50">Kept in this browser only and sent with each request. Never stored on a server.</p>
+        <div className="mt-4 space-y-2">
+          <input
+            type="password"
+            placeholder="Sarvam API key"
+            value={keys.sarvam}
+            onChange={(e) => setKeys({ ...keys, sarvam: e.target.value.trim() })}
+            className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
+            autoComplete="off"
+            data-testid="sarvam-key"
+          />
+          <input
+            type="password"
+            placeholder="Gemini API key"
+            value={keys.gemini}
+            onChange={(e) => setKeys({ ...keys, gemini: e.target.value.trim() })}
+            className="w-full rounded-[12px] bg-gray/70 px-3 py-2 text-shortnote font-semibold outline-none focus:bg-white focus:ring-1 focus:ring-charcoal/20"
+            autoComplete="off"
+            data-testid="gemini-key"
+          />
         </div>
         <div className="mt-5 flex justify-end gap-2">
-          <button onClick={props.onClose} className="rounded-[32px] px-4 py-2 text-shortnote font-semibold hover:bg-gray/60">
+          <button onClick={props.onClose} className="rounded-[32px] px-4 py-2 text-shortnote font-semibold hover:bg-gray/60" data-testid="close-settings">
             Cancel
           </button>
-          <button onClick={() => props.onSave(mode, keys)} className="rounded-[32px] bg-coral px-4 py-2 text-shortnote font-semibold text-white" data-testid="save-settings">
+          <button onClick={() => props.onSave(keys)} className="rounded-[32px] bg-coral px-4 py-2 text-shortnote font-semibold text-white" data-testid="save-settings">
             Continue
           </button>
         </div>

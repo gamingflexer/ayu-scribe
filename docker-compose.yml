@@ -1,12 +1,9 @@
 # One command: docker compose up  ->  http://localhost:3000
 # No keys needed to start. Visitors can paste their own Sarvam and Gemini keys
-# in the app. AYU_DEMO_KEY (optional) turns on the hosted "Try the demo" mode.
+# in the app.
 services:
   web:
     build: .
     ports:
       - "3000:3000"
-    environment:
-      AYU_DEMO_KEY: ${AYU_DEMO_KEY:-}
-      AYU_DEMO_API: ${AYU_DEMO_API:-https://api.ayuapp.com}
     restart: unless-stopped

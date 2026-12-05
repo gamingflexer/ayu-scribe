@@ -1,7 +1,6 @@
 // End-to-end check in a real browser.
 //   node e2e/scribe.e2e.mjs nokeys   main screen works and says "key not set"
-//   node e2e/scribe.e2e.mjs demo     plays the sample consult through the hosted demo
-//   node e2e/scribe.e2e.mjs own      same, with SARVAM_KEY and GEMINI_KEY from the environment
+//   node e2e/scribe.e2e.mjs own      plays the sample consult, with SARVAM_KEY and GEMINI_KEY from the environment
 // APP_URL (default http://127.0.0.1:3123). CDP_URL: attach to a running Chrome instead of launching one.
 import { chromium } from "playwright-core";
 
@@ -27,32 +26,23 @@ const check = (ok, what) => {
 
 try {
   await page.goto(appUrl, { waitUntil: "networkidle" });
-  check(await page.getByRole("dialog").isVisible(), "first visit asks how to run it");
+  check(await page.getByRole("dialog").isVisible(), "first visit asks for the keys");
 
   if (mode === "nokeys") {
-    await page.getByTestId("mode-own").check();
     await page.getByTestId("save-settings").click();
     await page.getByTestId("key-missing").waitFor();
     const msg = await page.getByTestId("key-missing").innerText();
-    check(/Sarvam key not set/.test(msg) && /Gemini key not set/.test(msg), `own mode without keys says: "${msg.split(".")[0]}"`);
+    check(/Sarvam key not set/.test(msg) && /Gemini key not set/.test(msg), `without keys it says: "${msg.split(".")[0]}"`);
     await page.getByTestId("start").click();
     check(await page.getByRole("dialog").isVisible(), "Start without keys opens the keys dialog instead of recording");
-    await page.getByTestId("mode-demo").check();
-    await page.getByTestId("save-settings").click();
-    await page.waitForTimeout(500);
-    const demoMsg = (await page.getByTestId("key-missing").innerText().catch(() => "")) || "(none)";
-    console.log(`INFO  demo mode on this server says: ${demoMsg}`);
+    await page.getByTestId("close-settings").click();
+    check(!(await page.getByRole("dialog").isVisible()), "the keys dialog closes");
     check(await page.getByTestId("pdf").isVisible(), "prescription panel is on screen");
     check((await page.getByTestId("start").innerText()).includes("Start"), "Start button is on screen");
     await page.screenshot({ path: `${shots}/nokeys.png` });
   } else {
-    if (mode === "own") {
-      await page.getByTestId("mode-own").check();
-      await page.getByTestId("sarvam-key").fill(process.env.SARVAM_KEY || "");
-      await page.getByTestId("gemini-key").fill(process.env.GEMINI_KEY || "");
-    } else {
-      await page.getByTestId("mode-demo").check();
-    }
+    await page.getByTestId("sarvam-key").fill(process.env.SARVAM_KEY || "");
+    await page.getByTestId("gemini-key").fill(process.env.GEMINI_KEY || "");
     await page.getByTestId("save-settings").click();
     const t0 = Date.now();
     await page.getByTestId("sample").click();
@@ -80,8 +70,6 @@ try {
     check(drafts >= 2, `${drafts} drafts (live + final)`);
     check(meds >= 1, `${meds} medicines on the prescription`);
     console.log(`TIME  first text ${(firstTextAt / 1000).toFixed(1)} s · first medicine ${(firstMedAt / 1000).toFixed(1)} s · final note ${(doneAt / 1000).toFixed(1)} s (audio 230 s)`);
-    const badge = await page.getByTestId("mode-badge").innerText();
-    console.log(`INFO  ${badge}`);
     await page.screenshot({ path: `${shots}/${mode}.png` });
   }
   if (failed.length) console.log(`INFO  failed API calls (a retry may have recovered them):\n      ${failed.join("\n      ")}`);
