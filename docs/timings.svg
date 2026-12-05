@@ -19,7 +19,7 @@
   </style>
   <rect class="bg" width="880" height="300" rx="14"/>
   <text class="t" x="24" y="36">Seconds per step, measured</text>
-  <text class="s" x="24" y="56">Sample consult through the hosted demo, 30 Nov 2026. Shorter is better.</text>
+  <text class="s" x="24" y="56">Sample consult, run of 30 Nov 2026. Shorter is better.</text>
 
   <!-- scale: 0..4 s over 520 px starting at x=300 -->
   <line class="grid" x1="300" y1="72" x2="300" y2="262"/>
